@@ -24,7 +24,8 @@ All stages are built, 12 tests pass, and the full pipeline runs end-to-end on **
 | 2026-12-04 | Models: naive, 7-day moving average, LightGBM (direct, one model per horizon, log-return target, quantile bands), Prophet (home district + region only) | Baselines first. LightGBM uses lag/volatility/seasonality features. Prophet is slow, so it only runs where it matters. |
 | 2026-12-04 | Evaluation: rolling-origin backtest, 24 cutoffs (12 proved too noisy) × 14 days apart, horizons 7 and 14; MAE, MAPE, 80 % band coverage, **skill vs naive** | The honest way to validate time series: the model never sees data after its cutoff. |
 | 2026-12-04 | Signal rule: **HOLD only if** best model skill ≥ 5 % AND 14-day expected rise ≥ 3 %; otherwise SELL | Holding costs money (storage, interest, weight loss, risk). Without a proven edge, waiting is gambling. |
-| 2026-12-04 | GitHub Actions cron 04:30 UTC (10:00 IST), commits `data/mandi.db` | Free, visible, versioned history of the data. Fails the job when every fetch fails, so outages are noticed. |
+| 2026-12-04 | ~~GitHub Actions cron~~ → **Windows Task Scheduler on a PC in India** (`scripts/run_daily.ps1`), which commits and pushes `data/mandi.db`; GitHub Actions runs tests only, plus a manual pipeline button | GitHub's runners got `ConnectTimeout` to api.data.gov.in (likely geo-block). The DB is still versioned on GitHub. |
+| 2026-12-04 | Circuit breaker: stop a fetch run after the first 3 requests fail | During an outage each request costs ~5 min of retries; 35 requests would exceed any job limit. |
 | 2026-12-04 | Secrets via `.env` locally, GitHub secrets in CI; keys redacted from all error output | `requests` puts the full URL (with key) in exceptions. |
 
 ## Open questions / risks
@@ -32,7 +33,7 @@ All stages are built, 12 tests pass, and the full pipeline runs end-to-end on **
 - **API reliability**: 502s all of 2026-12-04. Retry logic and the 7-day overlap handle short outages; long ones need a manual `backfill`.
 - **Date filter format**: we send `dd/mm/yyyy` for `filters[Arrival_Date]`, which is unverified until the API works. If daily fetches return 0 rows while backfill works, this is the first suspect.
 - **Field names**: `normalize_record` accepts several known spellings; check the first real response.
-- **Geo-blocking**: some Indian government servers block non-Indian IPs. If GitHub's US runners can't reach the API, run the same command daily from Windows Task Scheduler on a home PC instead.
+- **Geo-blocking (confirmed for GitHub runners)**: the schedule depends on the home PC being on; `-StartWhenAvailable` catches up after downtime. Alternative: a GitHub self-hosted runner on the same PC.
 - **History depth**: unknown until backfill. If it's shorter than ~1 year, consider a CEDA (Ashoka) backfill (non-commercial, credit required).
 
 ## Done
@@ -52,7 +53,7 @@ All stages are built, 12 tests pass, and the full pipeline runs end-to-end on **
 ## Next
 
 1. When the API responds: `python -m mandi.pipeline backfill`, then `transform`. Check field names, history depth and the date format, and record the real backtest results in the README.
-2. Create the GitHub repo, add the 3 secrets, push, and trigger the daily workflow once by hand.
+2. ~~GitHub repo + secret~~ done: https://github.com/tejas1d/mandi-price-intelligence (tests green). Register the `MandiDaily` scheduled task on the home PC.
 3. Telegram bot via @BotFather; add the token and chat id.
 4. Deploy the dashboard on Streamlit Community Cloud (reads `data/mandi.db` from the repo).
 5. Ideas once real data exists: pool LightGBM across markets; add arrivals volume and MSP as features; per-crop thresholds.
