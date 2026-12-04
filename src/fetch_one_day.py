@@ -32,6 +32,11 @@ BASE_URL = f"https://api.data.gov.in/resource/{RESOURCE_ID}"
 PAGE_SIZE = 1000  # records per request; we page through with `offset`
 RAW_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
 
+# The API is sometimes slow or down (gateway 502s after ~60 s), so we retry.
+TIMEOUT = (10, 90)  # (seconds to connect, seconds to wait for the answer)
+MAX_ATTEMPTS = 3
+RETRY_STATUSES = {429, 500, 502, 503, 504}  # "try again later" kinds of errors
+
 
 def get_api_key() -> str:
     load_dotenv()  # reads .env into environment variables
@@ -39,6 +44,29 @@ def get_api_key() -> str:
     if not key:
         sys.exit("No API key found. Copy .env.example to .env and paste your key into it.")
     return key
+
+
+def get_with_retry(params: dict, api_key: str) -> requests.Response:
+    """GET with retries and exponential backoff (wait 5 s, then 10 s, ...).
+
+    Error messages from `requests` contain the full URL, which includes the
+    api-key. We replace the key with <KEY> before printing, so it never ends up
+    in a terminal, a log file, or (later) public GitHub Actions logs.
+    """
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            resp = requests.get(BASE_URL, params=params, timeout=TIMEOUT)
+            if resp.status_code not in RETRY_STATUSES:
+                return resp
+            problem = f"HTTP {resp.status_code}"
+        except (requests.Timeout, requests.ConnectionError) as e:
+            problem = f"{type(e).__name__}: {str(e).replace(api_key, '<KEY>')[:150]}"
+        if attempt < MAX_ATTEMPTS:
+            wait = 5 * 2 ** (attempt - 1)
+            print(f"  attempt {attempt} failed ({problem}); retrying in {wait}s")
+            time.sleep(wait)
+    sys.exit(f"API still failing after {MAX_ATTEMPTS} attempts ({problem}). "
+             "The server is probably down; try again later.")
 
 
 def fetch_day(api_key: str, arrival_date: str) -> list[dict]:
@@ -55,9 +83,11 @@ def fetch_day(api_key: str, arrival_date: str) -> list[dict]:
             "filters[District]": "Wardha",
             "filters[Arrival_Date]": arrival_date,
         }
-        resp = requests.get(BASE_URL, params=params, timeout=60)
+        resp = get_with_retry(params, api_key)
         print(f"GET offset={offset} -> HTTP {resp.status_code}")
-        resp.raise_for_status()  # turn 4xx/5xx into a Python error instead of ignoring it
+        if resp.status_code != 200:
+            # Don't use raise_for_status(): its message would include the key.
+            sys.exit(f"API error HTTP {resp.status_code}: {resp.text[:300].replace(api_key, '<KEY>')}")
         body = resp.json()
 
         if offset == 0:

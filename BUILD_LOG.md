@@ -21,3 +21,24 @@ Problems hit, what was tried, what worked. (Interview material: for each one, be
   - The folder `pip\_internal\utils` did not exist.
 - **Fix:** Moved the project to a short path, `C:\dev\mandi-price-intelligence`, and recreated the venv. pip installed fine. (Alternative: enable `LongPathsEnabled` in the registry. Rejected because it changes the whole system and some tools ignore it anyway.)
 - **Lesson:** When an installer reports a module missing *from the tool itself*, check the files on disk (paths, permissions, disk space) before blaming code.
+
+## 2026-12-04 — First real API call: `ReadTimeout` after 60 s
+
+- **Symptom:** `fetch_one_day.py 03/12/2026` crashed with `requests.exceptions.ReadTimeout ... Read timed out. (read timeout=60)`.
+- **Reading the traceback:** The connection and the TLS handshake succeeded (it failed in `recv`, i.e. while *waiting for the answer*). So the network was fine, and the server accepted the request but didn't reply in time.
+- **Method: shrink the problem.** Timed four requests, from tiny to full-size:
+
+  | Request | Result |
+  |---|---|
+  | No key | HTTP 400 in 0.6 s (the gateway works) |
+  | Key, no filters, `limit=1` | HTTP 502 after 61 s |
+  | Key + State/District filters, `limit=10` | HTTP 502 after 61 s |
+  | Key + filters + date, `limit=1000` | HTTP 502 after 61 s |
+  | Key, the *other* mandi dataset | Connection dropped |
+
+- **Conclusion:** Even the smallest request fails, so the cause is not our filters or page size. A 502 arriving after almost exactly 60 s is a gateway timeout: data.gov.in's front server gave up waiting for its backend. Remaining question: is the backend down for everyone, or is it our brand-new key? (TODO: confirm.)
+- **Code changes (true whatever the cause):**
+  - Retry timeouts and 429/5xx errors up to 3 times, with exponential backoff (5 s, 10 s).
+  - Separate connect and read timeouts.
+  - **Security fix:** `requests` error messages include the full URL, *including the api-key*. `raise_for_status()` would have printed the key into the terminal, and later into public GitHub Actions logs. Errors are now printed with the key replaced by `<KEY>`.
+- **Design lesson:** Government data sources go down. The daily pipeline must not assume every run succeeds: it should retry, and later be able to backfill days it missed.
