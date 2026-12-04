@@ -53,7 +53,7 @@ All stages are built, 12 tests pass, and the full pipeline runs end-to-end on **
 ## Next
 
 1. When the API responds: `python -m mandi.pipeline backfill`, then `transform`. Check field names, history depth and the date format, and record the real backtest results in the README.
-2. ~~GitHub repo + secret~~ done: https://github.com/tejas1d/mandi-price-intelligence (tests green). `MandiDaily` scheduled task registered 2026-12-05 (10:00 daily, runs when logged in, catches up after downtime). Check `dataogs` after the first run.
+2. ~~GitHub repo + secret~~ done: https://github.com/tejas1d/mandi-price-intelligence (tests green). `MandiDaily` scheduled task registered 2026-12-05 (10:00 daily, runs when logged in, catches up after downtime). Check `data/logs/` after the first run.
 3. Telegram bot via @BotFather; add the token and chat id.
 4. Deploy the dashboard on Streamlit Community Cloud (reads `data/mandi.db` from the repo).
 5. Ideas once real data exists: pool LightGBM across markets; add arrivals volume and MSP as features; per-crop thresholds.
