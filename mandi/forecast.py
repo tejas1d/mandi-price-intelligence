@@ -19,11 +19,11 @@ def decide(last_price: float, forecast_price: float, best_model: str,
         return "SELL", ("No model beat 'price stays the same' in backtests, so there "
                         "is no reliable reason to wait.")
     if skill < config.MIN_SKILL:
-        return "SELL", (f"Best model ({best_model}) was only {skill:.0%} more accurate "
-                        f"than 'price stays the same' (needs {config.MIN_SKILL:.0%}), "
+        return "SELL", (f"Best model ({best_model}) was only {skill:.2%} more accurate "
+                        f"than 'price stays the same' (needs {config.MIN_SKILL:.1%}), "
                         "too weak to justify waiting.")
     pct = f"{change:+.1%}"
-    edge = f"{best_model} was {skill:.0%} more accurate than naive in backtests"
+    edge = f"{best_model} was {skill:.1%} more accurate than naive in backtests"
     if change >= config.HOLD_THRESHOLD:
         return "HOLD", f"{pct} expected in {config.SIGNAL_HORIZON} days; {edge}."
     if change <= -config.HOLD_THRESHOLD:
