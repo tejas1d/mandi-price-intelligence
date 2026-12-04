@@ -1,5 +1,7 @@
 # 🌾 Mandi Price Intelligence
 
+[![tests](https://github.com/tejas1d/mandi-price-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/tejas1d/mandi-price-intelligence/actions/workflows/tests.yml) [![daily-pipeline](https://github.com/tejas1d/mandi-price-intelligence/actions/workflows/daily.yml/badge.svg)](https://github.com/tejas1d/mandi-price-intelligence/actions/workflows/daily.yml)
+
 **Should a farmer near Wardha sell cotton, soybean or tur today, or hold for two weeks?**
 This project collects daily government mandi prices, cleans them, forecasts 7 and 14 days ahead, checks honestly whether the forecasts beat a naive baseline, and turns them into a conservative **SELL / HOLD** signal. The results go to a Streamlit dashboard and a Telegram alert, and the whole pipeline runs every day on GitHub Actions.
 
