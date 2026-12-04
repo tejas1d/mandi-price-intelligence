@@ -32,8 +32,13 @@ def cmd_transform(conn) -> None:
     raw = db.read_table(conn, "raw_prices")
     prices, report = clean.clean_raw(raw)
     print("cleaning report:", json.dumps(report))
-    db.replace_table(conn, "prices_clean", prices.assign(date=prices["date"].dt.date.astype(str)))
     db.replace_table(conn, "cleaning_report", _report_df(report))
+    if prices.empty:
+        # First run with the API down: nothing to clean or forecast yet.
+        # Leave any earlier derived tables untouched rather than crashing.
+        print("transform: no clean prices yet; skipping forecasting.")
+        return
+    db.replace_table(conn, "prices_clean", prices.assign(date=prices["date"].dt.date.astype(str)))
 
     fc, bt, sig = forecast.run(prices)
     for name, df in (("forecasts", fc), ("backtest", bt), ("signals", sig)):
