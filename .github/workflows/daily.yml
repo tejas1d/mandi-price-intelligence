@@ -28,6 +28,7 @@ jobs:
 
       - name: Fetch last 7 days, clean, forecast, alert
         env:
+          PYTHONUNBUFFERED: "1"   # show log lines live, not all at the end
           DATA_GOV_IN_API_KEY: ${{ secrets.DATA_GOV_IN_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -40,4 +41,4 @@ jobs:
           git config user.email "mandi-bot@users.noreply.github.com"
           git add data/mandi.db
           git diff --cached --quiet || git commit -m "data: daily update $(date -u +%F)"
-          git push
+          git pull --rebase --autostash && git push
