@@ -42,3 +42,14 @@ Problems hit, what was tried, what worked. (Interview material: for each one, be
   - Separate connect and read timeouts.
   - **Security fix:** `requests` error messages include the full URL, *including the api-key*. `raise_for_status()` would have printed the key into the terminal, and later into public GitHub Actions logs. Errors are now printed with the key replaced by `<KEY>`.
 - **Design lesson:** Government data sources go down. The daily pipeline must not assume every run succeeds: it should retry, and later be able to backfill days it missed.
+- **Follow-up (same day, hours later):** Same 4 probes → still HTTP 502 after ~62 s on every keyed request; keyless still 400 in < 1 s. The outage lasted hours, so it's unlikely to be our query. Still unconfirmed: whether a brand-new key needs activation time.
+- **What we did about it:** Built and tested the whole pipeline against a **synthetic** dataset (`mandi/demo.py`) that has the same record shape and the same known mess (name variants, per-kg typos, extra zeros, swapped min/max, missing Sundays). This kept the work unblocked without ever pretending synthetic numbers are real: the dashboard shows a DEMO banner whenever it reads them.
+
+## 2026-12-04 — Design notes worth explaining in an interview
+
+- **Idempotent loads:** `raw_prices` has a natural primary key and every write is an UPSERT. Re-running a day, or overlapping the daily window by 7 days, can never create duplicates. A test proves it.
+- **Leakage, twice:**
+  1. Backtests use rolling origins: each model is trained only on data up to its cutoff. A test spies on `fit()` to prove no training window extends past its cutoff.
+  2. The outlier filter in cleaning compares each price with the *trailing* median of earlier reports. A centred window would quietly use future prices to clean past ones, making the backtest look better than reality.
+- **Why the naive baseline matters:** short-horizon commodity prices are close to a random walk. Any model must show positive *skill* (lower MAE than "price stays the same") before its forecast is allowed to trigger a HOLD.
+- **Two pip installs at once:** a `pip install` left running in the background plus a second one started later both wrote into the same venv. Lesson: check for running installers (`tasklist | findstr python`) before starting another; concurrent installs into one environment can corrupt it.
