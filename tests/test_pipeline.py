@@ -159,6 +159,15 @@ def test_naive_skill_is_zero_and_lightgbm_runs():
     assert pred[1] <= pred[0] <= pred[2]
 
 
+# ---------- whole pipeline ----------
+def test_transform_on_empty_database_does_not_crash(tmp_path):
+    # The first scheduled run may happen while the API is down: no raw rows at all.
+    from mandi import pipeline
+    assert pipeline.main(["transform", "--db", str(tmp_path / "empty.db")]) == 0
+    conn = sqlite3.connect(tmp_path / "empty.db")
+    assert db.read_table(conn, "signals").empty
+
+
 # ---------- signal ----------
 def test_decide_rules():
     assert decide(7000, 7500, "lightgbm", 0.20)[0] == "HOLD"
