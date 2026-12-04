@@ -88,6 +88,16 @@ def test_errors_never_contain_the_key():
     assert "SECRET" not in str(e.value)
 
 
+def test_circuit_breaker_stops_when_api_is_down(tmp_path):
+    conn = db.connect(tmp_path / "t.db")
+    s = FakeSession([FakeResp(502)] * 100)
+    c = api.DataGovClient("SECRET", session=s, max_attempts=1, backoff=0, pause=0)
+    stats = ingest.daily(c, conn, days=7)
+    assert stats["failed"] == ingest.BREAKER_FAILURES
+    assert stats["skipped"] == 7 * len(config.DISTRICTS) - ingest.BREAKER_FAILURES
+    assert s.calls == ingest.BREAKER_FAILURES
+
+
 # ---------- clean ----------
 def frame(rows):
     df = pd.DataFrame([ingest.normalize_record(r, NOW) for r in rows])

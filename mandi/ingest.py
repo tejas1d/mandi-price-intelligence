@@ -115,29 +115,42 @@ def _fetch_and_store(client, conn, filters: dict, mode: str, tag: str,
     return n
 
 
-def backfill(client: DataGovClient, conn, districts=None) -> dict:
-    stats = {"ok": 0, "failed": 0, "rows": 0}
-    for district in districts or config.DISTRICTS:
-        for commodity in all_commodity_names():
-            filters = {"State": config.STATE, "District": district, "Commodity": commodity}
-            tag = f"backfill_{district}_{_canon(commodity)}"
-            n = _fetch_and_store(client, conn, filters, "backfill", tag, False)
-            stats["failed" if n < 0 else "ok"] += 1
-            stats["rows"] += max(n, 0)
+BREAKER_FAILURES = 3   # this many failures before any success => API is down, stop
+
+
+def _run_jobs(client, conn, jobs, mode: str, keep_only_targets: bool) -> dict:
+    """Fetch each (filters, tag) job, with a circuit breaker: if the first
+    BREAKER_FAILURES requests all fail, the API is down, so stop instead of
+    spending ~5 minutes of retries on every remaining request."""
+    stats = {"ok": 0, "failed": 0, "skipped": 0, "rows": 0}
+    for i, (filters, tag) in enumerate(jobs):
+        if stats["ok"] == 0 and stats["failed"] >= BREAKER_FAILURES:
+            stats["skipped"] = len(jobs) - i
+            print(f"  circuit breaker: first {stats['failed']} requests failed, API looks "
+                  f"down; skipping {stats['skipped']} more. The next run will retry them.")
+            break
+        n = _fetch_and_store(client, conn, filters, mode, tag, keep_only_targets)
+        stats["failed" if n < 0 else "ok"] += 1
+        stats["rows"] += max(n, 0)
     return stats
+
+
+def backfill(client: DataGovClient, conn, districts=None) -> dict:
+    jobs = [({"State": config.STATE, "District": district, "Commodity": commodity},
+             f"backfill_{district}_{_canon(commodity)}")
+            for district in districts or config.DISTRICTS
+            for commodity in all_commodity_names()]
+    return _run_jobs(client, conn, jobs, "backfill", False)
 
 
 def daily(client: DataGovClient, conn, days: int = 7, end: date | None = None,
           districts=None) -> dict:
     end = end or date.today()
-    stats = {"ok": 0, "failed": 0, "rows": 0}
+    jobs = []
     for i in range(days):
         d = end - timedelta(days=i)
         for district in districts or config.DISTRICTS:
-            filters = {"State": config.STATE, "District": district,
-                       "Arrival_Date": d.strftime("%d/%m/%Y")}
-            tag = f"daily_{d.isoformat()}_{district}"
-            n = _fetch_and_store(client, conn, filters, "daily", tag, True)
-            stats["failed" if n < 0 else "ok"] += 1
-            stats["rows"] += max(n, 0)
-    return stats
+            jobs.append(({"State": config.STATE, "District": district,
+                          "Arrival_Date": d.strftime("%d/%m/%Y")},
+                         f"daily_{d.isoformat()}_{district}"))
+    return _run_jobs(client, conn, jobs, "daily", True)
