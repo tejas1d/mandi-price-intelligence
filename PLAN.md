@@ -2,42 +2,56 @@
 
 Daily cotton / soybean / tur prices for mandis around Wardha (Vidarbha): collect → store → clean → forecast 1–2 weeks ahead → dashboard → Telegram "sell or hold" alert → run daily.
 
+## Status (2026-12-04)
+
+All stages are built and tested end-to-end on **synthetic** data (`python -m mandi.pipeline demo`).
+**Real data has not been loaded yet**: every keyed data.gov.in request returned HTTP 502 after ~60 s all day (see BUILD_LOG). As soon as the API answers, run `backfill` then `transform`.
+
 ## Decisions (and why)
 
 | Date | Decision | Why |
 |---|---|---|
-| 2026-12-04 | Main source: data.gov.in **"Variety-wise Daily Market Prices Data of Commodity"** (resource `35985678-0d79-46b4-9ed6-6f13308a1d24`) | Official API, has an `Arrival_Date` filter, so it serves both history (backfill) and daily updates. Updated daily (last update seen 03/12/2026). |
-| 2026-12-04 | Not using "Current Daily Price…" (`9ef84268-…`) as the main source | Holds only today's snapshot, so no history. |
-| 2026-12-04 | Not scraping the Agmarknet 2.0 portal | Relaunched Nov 2025 with no documented public API; scraping a website is fragile. Use it only to spot-check numbers by hand. |
-| 2026-12-04 | Python 3.12 in `.venv` | Prophet/LightGBM wheels often lag on the newest Python (3.14). |
-| 2026-12-04 | Project lives at `C:\dev\mandi-price-intelligence` | A long folder path broke pip on Windows (260-char limit, see BUILD_LOG). Short paths avoid it. |
-| 2026-12-04 | Fetch the whole of Wardha district first, not just our 3 crops | Learn which mandis and commodity spellings actually exist before filtering. |
+| 2026-12-04 | Source: data.gov.in **"Variety-wise Daily Market Prices Data of Commodity"** (`35985678-0d79-46b4-9ed6-6f13308a1d24`) | Official API with an `Arrival_Date` filter, so one source serves both backfill and daily updates. |
+| 2026-12-04 | Not the "Current Daily Price" resource (`9ef84268-…`), not scraping Agmarknet 2.0 | The first has no history; the second has no documented API, and scrapers break. |
+| 2026-12-04 | Python 3.12, project at `C:\dev\mandi-price-intelligence` | 3.12 has wheels for Prophet/LightGBM; a long path broke pip (MAX_PATH). |
+| 2026-12-04 | Scope: Wardha + Nagpur, Amravati, Yavatmal, Chandrapur districts | The farmer's home mandis plus the big neighbouring Vidarbha markets that set prices. Easy to change in `mandi/config.py`. |
+| 2026-12-04 | **SQLite** (not DuckDB / PostgreSQL) | Built into Python, zero setup, one file the GitHub Action can commit. Data is small (thousands of rows/year). Move to PostgreSQL only if many users write at once. |
+| 2026-12-04 | Raw table + UPSERT on natural key `(date, district, market, commodity, variety, grade)` | Idempotent pipeline: re-running or overlapping fetches never duplicate rows. Raw is never edited; all derived tables are rebuilt from it. |
+| 2026-12-04 | Daily job re-fetches the **last 7 days** | Catches late uploads and days missed while the API was down. |
+| 2026-12-04 | Cleaning rules: canonical crop/market names, per-kg → per-quintal repair, plausible ranges, min/max repair, duplicates, **trailing** 15-report median outlier filter (> 40 % jump) | Each rule targets a known Agmarknet problem. The trailing window keeps future prices out of the past (no leakage). |
+| 2026-12-04 | One price per (date, crop, market) = median across varieties; plus a regional "Vidarbha (median)" series | Varieties differ in quality; the median is robust. The regional series is steadier and covers markets with gaps. |
+| 2026-12-04 | Calendar-daily series, forward-fill gaps ≤ 7 days | Bridges Sundays/holidays without inventing data across long gaps. |
+| 2026-12-04 | Models: naive, 7-day moving average, LightGBM (direct, one model per horizon, log-return target, quantile bands), Prophet (home district + region only) | Baselines first. LightGBM uses lag/volatility/seasonality features. Prophet is slow, so it only runs where it matters. |
+| 2026-12-04 | Evaluation: rolling-origin backtest, 12 cutoffs × 14 days apart, horizons 7 and 14; MAE, MAPE, 80 % band coverage, **skill vs naive** | The honest way to validate time series: the model never sees data after its cutoff. |
+| 2026-12-04 | Signal rule: **HOLD only if** best model skill ≥ 5 % AND 14-day expected rise ≥ 3 %; otherwise SELL | Holding costs money (storage, interest, weight loss, risk). Without a proven edge, waiting is gambling. |
+| 2026-12-04 | GitHub Actions cron 04:30 UTC (10:00 IST), commits `data/mandi.db` | Free, visible, versioned history of the data. Fails the job when every fetch fails, so outages are noticed. |
+| 2026-12-04 | Secrets via `.env` locally, GitHub secrets in CI; keys redacted from all error output | `requests` puts the full URL (with key) in exceptions. |
 
-## Source facts (from the API docs page)
+## Open questions / risks
 
-- Filters: `filters[State]`, `filters[District]`, `filters[Commodity]`, `filters[Arrival_Date]`; paging with `offset` + `limit`; `format=json|csv|xml`.
-- Key: personal key from data.gov.in → My Account. The public sample key returns at most 10 records.
-- No official rate limit published: page politely (1 s between calls) and measure.
-- Prices are ₹ per quintal (100 kg). Mandis don't report on Sundays and holidays.
-- Commodity names are messy already: `Arhar (Tur/Red Gram)(Whole)` and `Arhar(Tur/Red Gram)(Whole)` both exist; soybean is `Soyabean`.
-- Licence: Government Open Data License – India.
-
-## Open questions
-
-- How far back does the API's history go for Wardha? (The dataset was published 02/06/2024; older history may or may not be included.)
-- Which Wardha-district mandis report cotton / soybean / tur, and how regularly?
-- Do we need a CEDA (Ashoka) bulk backfill for 2000+ history? Conditions: non-commercial use only, credit to CEDA required. Decide at the storage step.
-- Storage: SQLite vs DuckDB. Decide at the storage step.
+- **API reliability**: 502s all of 2026-12-04. Retry logic and the 7-day overlap handle short outages; long ones need a manual `backfill`.
+- **Date filter format**: we send `dd/mm/yyyy` for `filters[Arrival_Date]`, which is unverified until the API works. If daily fetches return 0 rows while backfill works, this is the first suspect.
+- **Field names**: `normalize_record` accepts several known spellings; check the first real response.
+- **Geo-blocking**: some Indian government servers block non-Indian IPs. If GitHub's US runners can't reach the API, run the same command daily from Windows Task Scheduler on a home PC instead.
+- **History depth**: unknown until backfill. If it's shorter than ~1 year, consider a CEDA (Ashoka) backfill (non-commercial, credit required).
 
 ## Done
 
 - [x] Researched data sources and API limits
-- [x] Project folder, Python 3.12 venv, git repo, `.gitignore`, `.env.example`
-- [x] `src/fetch_one_day.py`: fetches one day for Wardha district and saves the raw JSON
+- [x] Project folder, venv, git, `.gitignore`, `.env.example`
+- [x] API client: paging, retry + backoff, key redaction
+- [x] SQLite store with idempotent upserts; backfill + daily ingest
+- [x] Cleaning layer with a data-quality report
+- [x] Naive / moving-average / LightGBM / Prophet models, rolling backtest, SELL/HOLD rule
+- [x] Streamlit dashboard (real + synthetic demo sources)
+- [x] Telegram alerts (prints the message when not configured)
+- [x] pytest suite, GitHub Actions for tests + daily pipeline
+- [x] README
 
 ## Next
 
-1. Tejas: get a data.gov.in API key, put it in `.env`, set git name/email.
-2. Run `fetch_one_day.py` for a recent weekday and look at the data together (columns, mandis, commodity names, units).
-3. Find out how far back history goes (query older dates).
-4. Choose storage (SQLite vs DuckDB) and design the table.
+1. When the API responds: `python -m mandi.pipeline backfill`, then `transform`. Check field names, history depth and the date format, and record the real backtest results in the README.
+2. Create the GitHub repo, add the 3 secrets, push, and trigger the daily workflow once by hand.
+3. Telegram bot via @BotFather; add the token and chat id.
+4. Deploy the dashboard on Streamlit Community Cloud (reads `data/mandi.db` from the repo).
+5. Ideas once real data exists: pool LightGBM across markets; add arrivals volume and MSP as features; per-crop thresholds.
