@@ -1,8 +1,12 @@
 name: daily-pipeline
 
+# The daily schedule runs on a PC in India (scripts/run_daily.ps1 via Windows
+# Task Scheduler): GitHub's runners can't even open a connection to
+# api.data.gov.in (ConnectTimeout, 2026-12-04), most likely a geo-block.
+# This workflow stays as a manual button; re-enable the cron if that changes:
+#   schedule:
+#     - cron: "30 4 * * *"      # 04:30 UTC = 10:00 IST
 on:
-  schedule:
-    - cron: "30 4 * * *"      # 04:30 UTC = 10:00 IST, every day
   workflow_dispatch:            # "Run workflow" button for manual runs
 
 permissions:

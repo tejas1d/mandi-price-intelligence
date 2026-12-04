@@ -1,6 +1,6 @@
 # 🌾 Mandi Price Intelligence
 
-[![tests](https://github.com/tejas1d/mandi-price-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/tejas1d/mandi-price-intelligence/actions/workflows/tests.yml) [![daily-pipeline](https://github.com/tejas1d/mandi-price-intelligence/actions/workflows/daily.yml/badge.svg)](https://github.com/tejas1d/mandi-price-intelligence/actions/workflows/daily.yml)
+[![tests](https://github.com/tejas1d/mandi-price-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/tejas1d/mandi-price-intelligence/actions/workflows/tests.yml)
 
 **Should a farmer near Wardha sell cotton, soybean or tur today, or hold for two weeks?**
 This project collects daily government mandi prices, cleans them, forecasts 7 and 14 days ahead, checks honestly whether the forecasts beat a naive baseline, and turns them into a conservative **SELL / HOLD** signal. The results go to a Streamlit dashboard and a Telegram alert, and the whole pipeline runs every day on GitHub Actions.
@@ -22,7 +22,7 @@ flowchart LR
     G --> H[(forecasts, backtest,<br/>signals)]
     H --> I[Streamlit dashboard]
     H --> J[Telegram alert]
-    K[GitHub Actions cron<br/>10:00 IST daily] -.runs.-> B
+    K[Windows Task Scheduler<br/>10:00 IST daily, PC in India] -.runs, then git push.-> B
 ```
 
 | Stage | What it does | Key idea |
@@ -33,7 +33,7 @@ flowchart LR
 | **Forecast** ([mandi/models.py](mandi/models.py), [mandi/backtest.py](mandi/backtest.py)) | Naive, 7-day moving average, LightGBM (lag, volatility and seasonality features; log-return target; quantile bands) and Prophet. | Rolling-origin backtest: 12 cutoffs, train only on the past, score MAE, MAPE, 80 % band coverage and **skill vs naive**. |
 | **Decide** ([mandi/forecast.py](mandi/forecast.py)) | HOLD only if the best model beats naive by ≥ 5 % **and** expects a ≥ 3 % rise in 14 days; otherwise SELL. | A forecast without proven skill is not a reason to take a risk. |
 | **Serve** ([app/dashboard.py](app/dashboard.py), [mandi/alerts.py](mandi/alerts.py)) | Price history with forecast bands, a backtest table, signals for all markets, a data-quality report; a Telegram message for Wardha. | |
-| **Automate** ([.github/workflows](.github/workflows)) | Daily cron (fetch → transform → alert → commit DB) plus pytest on every push. | The job fails loudly when the API is down. |
+| **Automate** ([scripts/run_daily.ps1](scripts/run_daily.ps1), [.github/workflows](.github/workflows)) | Task Scheduler runs fetch → transform → alert daily, then commits and pushes the DB. GitHub Actions runs pytest on every push; the pipeline workflow is a manual button. | GitHub's runners can't connect to data.gov.in (likely geo-blocked), so the schedule runs from India. A circuit breaker stops a run within minutes when the API is down. |
 
 ## Results
 
@@ -96,7 +96,7 @@ Copy-Item .env.example .env      # then paste your data.gov.in key into .env
 .venv\Scripts\python.exe -m mandi.report
 ```
 
-**Automation:** push to GitHub, then add repository secrets `DATA_GOV_IN_API_KEY` (and optionally `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`) under *Settings → Secrets and variables → Actions*. The `daily-pipeline` workflow runs at 10:00 IST and can also be started by hand.
+**Automation:** register the daily task once (commands at the top of [scripts/run_daily.ps1](scripts/run_daily.ps1)). It runs at 10:00 IST, or as soon as the PC is on, and pushes `data/mandi.db` to GitHub. Tests run on GitHub Actions on every push. The `daily-pipeline` workflow (needs the `DATA_GOV_IN_API_KEY` repository secret) is kept as a manual button in case GitHub's runners can reach the API again.
 
 **Dashboard hosting:** Streamlit Community Cloud → New app → this repo → `app/dashboard.py`. It reads the committed `data/mandi.db`.
 
@@ -115,7 +115,7 @@ PLAN.md           decisions and why · BUILD_LOG.md  problems hit and how they w
 
 - Mandi prices are close to a random walk over 1–2 weeks, so **naive is a hard baseline to beat**. The signal defaults to SELL unless a model has proven skill.
 - Modal price varies with quality (variety/grade); a single daily median hides that.
-- The source API was unreliable during development, and some Indian government servers block foreign IPs. If GitHub's runners can't reach it, schedule [scripts/run_daily.ps1](scripts/run_daily.ps1) with Windows Task Scheduler instead (instructions are in the file).
+- The source API was unreliable during development (HTTP 502 from India), and GitHub's US runners couldn't connect to it at all, so the daily job runs on a PC in India.
 - Not financial advice.
 
 ## Data and licence
