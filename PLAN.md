@@ -4,7 +4,7 @@ Daily cotton / soybean / tur prices for mandis around Wardha (Vidarbha): collect
 
 ## Status (2026-12-04)
 
-All stages are built and tested end-to-end on **synthetic** data (`python -m mandi.pipeline demo`).
+All stages are built, 12 tests pass, and the full pipeline runs end-to-end on **synthetic** data (`python -m mandi.pipeline demo`, ~7 min). The dashboard was checked headlessly and in a browser.
 **Real data has not been loaded yet**: every keyed data.gov.in request returned HTTP 502 after ~60 s all day (see BUILD_LOG). As soon as the API answers, run `backfill` then `transform`.
 
 ## Decisions (and why)
@@ -22,7 +22,7 @@ All stages are built and tested end-to-end on **synthetic** data (`python -m man
 | 2026-12-04 | One price per (date, crop, market) = median across varieties; plus a regional "Vidarbha (median)" series | Varieties differ in quality; the median is robust. The regional series is steadier and covers markets with gaps. |
 | 2026-12-04 | Calendar-daily series, forward-fill gaps ≤ 7 days | Bridges Sundays/holidays without inventing data across long gaps. |
 | 2026-12-04 | Models: naive, 7-day moving average, LightGBM (direct, one model per horizon, log-return target, quantile bands), Prophet (home district + region only) | Baselines first. LightGBM uses lag/volatility/seasonality features. Prophet is slow, so it only runs where it matters. |
-| 2026-12-04 | Evaluation: rolling-origin backtest, 12 cutoffs × 14 days apart, horizons 7 and 14; MAE, MAPE, 80 % band coverage, **skill vs naive** | The honest way to validate time series: the model never sees data after its cutoff. |
+| 2026-12-04 | Evaluation: rolling-origin backtest, 24 cutoffs (12 proved too noisy) × 14 days apart, horizons 7 and 14; MAE, MAPE, 80 % band coverage, **skill vs naive** | The honest way to validate time series: the model never sees data after its cutoff. |
 | 2026-12-04 | Signal rule: **HOLD only if** best model skill ≥ 5 % AND 14-day expected rise ≥ 3 %; otherwise SELL | Holding costs money (storage, interest, weight loss, risk). Without a proven edge, waiting is gambling. |
 | 2026-12-04 | GitHub Actions cron 04:30 UTC (10:00 IST), commits `data/mandi.db` | Free, visible, versioned history of the data. Fails the job when every fetch fails, so outages are noticed. |
 | 2026-12-04 | Secrets via `.env` locally, GitHub secrets in CI; keys redacted from all error output | `requests` puts the full URL (with key) in exceptions. |
@@ -46,7 +46,8 @@ All stages are built and tested end-to-end on **synthetic** data (`python -m man
 - [x] Streamlit dashboard (real + synthetic demo sources)
 - [x] Telegram alerts (prints the message when not configured)
 - [x] pytest suite, GitHub Actions for tests + daily pipeline
-- [x] README
+- [x] README with results table (`python -m mandi.report`)
+- [x] Task Scheduler fallback script (`scripts/run_daily.ps1`)
 
 ## Next
 

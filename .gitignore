@@ -13,6 +13,7 @@ __pycache__/
 # data/mandi.db IS committed: it is the project's database, updated by the daily job.
 data/raw/
 data/demo.db
+data/logs/
 
 # --- Editor / OS clutter ---
 .vscode/

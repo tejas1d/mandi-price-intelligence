@@ -39,7 +39,38 @@ flowchart LR
 
 **Pipeline check on synthetic data** (`python -m mandi.pipeline demo`): random-walk prices with seasonality and deliberately injected mess. *These are not real market results.* They only prove the stages work together:
 
-<!-- DEMO_RESULTS -->
+| Crop | Horizon | Model | Series | Mean MAPE | Median skill vs naive | Series where it beats naive |
+|---|---|---|---|---|---|---|
+| cotton | 7d | naive | 7 | 1.80 % | +0% | 0% |
+| cotton | 7d | moving_avg_7 | 7 | 1.97 % | -10% | 0% |
+| cotton | 7d | lightgbm | 7 | 2.04 % | -18% | 14% |
+| cotton | 7d | prophet | 4 | 2.49 % | -38% | 0% |
+| cotton | 14d | lightgbm | 7 | 2.60 % | +3% | 57% |
+| cotton | 14d | naive | 7 | 2.61 % | +0% | 0% |
+| cotton | 14d | moving_avg_7 | 7 | 2.79 % | -8% | 43% |
+| cotton | 14d | prophet | 4 | 3.40 % | -32% | 0% |
+| soybean | 7d | naive | 7 | 1.97 % | +0% | 0% |
+| soybean | 7d | moving_avg_7 | 7 | 2.05 % | -6% | 29% |
+| soybean | 7d | lightgbm | 7 | 2.16 % | -9% | 29% |
+| soybean | 7d | prophet | 4 | 2.36 % | -23% | 0% |
+| soybean | 14d | prophet | 4 | 2.74 % | -9% | 25% |
+| soybean | 14d | naive | 7 | 2.76 % | +0% | 0% |
+| soybean | 14d | lightgbm | 7 | 2.78 % | +1% | 57% |
+| soybean | 14d | moving_avg_7 | 7 | 2.85 % | -6% | 43% |
+| tur | 7d | naive | 7 | 2.25 % | +0% | 0% |
+| tur | 7d | lightgbm | 7 | 2.29 % | -1% | 43% |
+| tur | 7d | moving_avg_7 | 7 | 2.32 % | -1% | 43% |
+| tur | 7d | prophet | 4 | 2.99 % | -39% | 0% |
+| tur | 14d | naive | 7 | 2.53 % | +0% | 0% |
+| tur | 14d | moving_avg_7 | 7 | 2.54 % | -3% | 29% |
+| tur | 14d | lightgbm | 7 | 2.84 % | -10% | 14% |
+| tur | 14d | prophet | 4 | 3.77 % | -53% | 0% |
+
+Backtest: 24 rolling cutoffs, 14 days apart, per series.
+Signals today: {'SELL': 21}.
+Cleaning: raw_rows=12435, dropped_other_commodity=0, dropped_missing_or_zero=0, fixed_per_kg_units=37, dropped_out_of_range=35, fixed_min_max_swapped=34, dropped_duplicates=0, dropped_outliers=0, clean_rows=14755.
+
+**What this shows:** the synthetic prices are mostly a random walk, so the naive forecast is close to optimal, and the backtest correctly refuses to credit any model with skill (median skill ≈ 0 or negative). Every signal comes out SELL, which is the conservative rule doing its job. Prophet is the worst model here: its smooth trend and seasonality curve overreacts on noisy daily prices. With real data, rerun `python -m mandi.report` to regenerate this table.
 
 ## How to run
 
@@ -58,8 +89,9 @@ Copy-Item .env.example .env      # then paste your data.gov.in key into .env
 .venv\Scripts\python.exe -m mandi.pipeline transform    # clean + backtest + forecast
 .venv\Scripts\python.exe -m mandi.pipeline run          # what the daily job runs
 
-# 4. Tests
+# 4. Tests and results table
 .venv\Scripts\python.exe -m pytest -q
+.venv\Scripts\python.exe -m mandi.report
 ```
 
 **Automation:** push to GitHub, then add repository secrets `DATA_GOV_IN_API_KEY` (and optionally `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`) under *Settings → Secrets and variables → Actions*. The `daily-pipeline` workflow runs at 10:00 IST and can also be started by hand.
@@ -69,7 +101,8 @@ Copy-Item .env.example .env      # then paste your data.gov.in key into .env
 ## Project structure
 
 ```
-mandi/            pipeline package (config, api, ingest, db, clean, models, backtest, forecast, alerts, demo, pipeline CLI)
+mandi/            pipeline package (config, api, ingest, db, clean, models, backtest, forecast, alerts, demo, report, pipeline CLI)
+scripts/          run_daily.ps1 for Windows Task Scheduler
 app/dashboard.py  Streamlit app
 tests/            pytest suite (ingest, retries, key redaction, cleaning, leakage, signal rule)
 data/mandi.db     the database (committed by the daily job); data/raw/ is git-ignored
@@ -80,7 +113,7 @@ PLAN.md           decisions and why · BUILD_LOG.md  problems hit and how they w
 
 - Mandi prices are close to a random walk over 1–2 weeks, so **naive is a hard baseline to beat**. The signal defaults to SELL unless a model has proven skill.
 - Modal price varies with quality (variety/grade); a single daily median hides that.
-- The source API was unreliable during development, and some Indian government servers block foreign IPs. If GitHub's runners can't reach it, run `python -m mandi.pipeline run` daily from Windows Task Scheduler instead.
+- The source API was unreliable during development, and some Indian government servers block foreign IPs. If GitHub's runners can't reach it, schedule [scripts/run_daily.ps1](scripts/run_daily.ps1) with Windows Task Scheduler instead (instructions are in the file).
 - Not financial advice.
 
 ## Data and licence
