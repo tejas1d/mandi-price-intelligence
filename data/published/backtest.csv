@@ -1,0 +1,772 @@
+crop,market,model,horizon,mae,mape,coverage,n,skill
+cotton,Akola,lightgbm,7,79.7872,0.9431,0.5000,8,-0.8885
+cotton,Akola,lightgbm,14,240.3494,2.6783,0.5000,8,-0.0894
+cotton,Akola,moving_avg_7,7,112.9286,1.2435,0.8750,8,-1.6729
+cotton,Akola,moving_avg_7,14,275.5893,2.9887,0.7500,8,-0.2491
+cotton,Akola,naive,7,42.2500,0.4747,1.0000,8,0.0000
+cotton,Akola,naive,14,220.6250,2.4287,0.8750,8,0.0000
+cotton,Akot,lightgbm,7,190.1204,2.2216,1.0000,3,-1.8518
+cotton,Akot,lightgbm,14,625.9212,6.6652,0.3333,3,-0.0432
+cotton,Akot,moving_avg_7,7,261.9048,3.0721,0.6667,3,-2.9286
+cotton,Akot,moving_avg_7,14,623.8095,6.6887,0.6667,3,-0.0397
+cotton,Akot,naive,7,66.6667,0.8333,1.0000,3,0.0000
+cotton,Akot,naive,14,600.0000,6.4458,0.6667,3,0.0000
+cotton,Amravati,lightgbm,7,124.2898,1.4645,0.6667,18,-0.0406
+cotton,Amravati,lightgbm,14,226.9883,2.6525,0.5294,17,-0.0429
+cotton,Amravati,moving_avg_7,7,161.2778,1.8985,0.7222,18,-0.3502
+cotton,Amravati,moving_avg_7,14,271.2521,3.1946,0.7059,17,-0.2463
+cotton,Amravati,naive,7,119.4444,1.4103,0.7222,18,0.0000
+cotton,Amravati,naive,14,217.6471,2.5756,0.7647,17,0.0000
+cotton,Arvi,lightgbm,7,186.6080,2.1675,0.6875,16,-0.1203
+cotton,Arvi,lightgbm,14,329.5199,3.8927,0.5000,16,0.0290
+cotton,Arvi,moving_avg_7,7,177.0536,2.1182,0.6875,16,-0.0630
+cotton,Arvi,moving_avg_7,14,322.9911,3.8289,0.5625,16,0.0483
+cotton,Arvi,naive,7,166.5625,1.9671,0.7500,16,0.0000
+cotton,Arvi,naive,14,339.3750,3.9616,0.5000,16,0.0000
+cotton,Arvi,prophet,7,153.9128,1.7923,0.8750,16,0.0759
+cotton,Arvi,prophet,14,354.8296,4.1103,0.5625,16,-0.0455
+cotton,Ashti,lightgbm,7,166.5760,1.7816,1.0000,1,-0.1105
+cotton,Ashti,lightgbm,14,963.9338,10.4655,0.5000,2,0.1237
+cotton,Ashti,moving_avg_7,7,1292.8571,13.8273,0.0000,1,-7.6190
+cotton,Ashti,moving_avg_7,14,1671.4286,18.0550,0.0000,2,-0.5195
+cotton,Ashti,naive,7,150.0000,1.6043,1.0000,1,0.0000
+cotton,Ashti,naive,14,1100.0000,11.9434,0.5000,2,0.0000
+cotton,Ashti,prophet,7,226.6797,2.4244,1.0000,1,-0.5112
+cotton,Ashti,prophet,14,1153.8756,12.5043,0.5000,2,-0.0490
+cotton,Bhadrawati,lightgbm,7,227.6740,2.9329,0.9167,12,-0.2202
+cotton,Bhadrawati,lightgbm,14,584.1412,7.2299,0.3846,13,-0.5479
+cotton,Bhadrawati,moving_avg_7,7,188.0952,2.4933,0.9167,12,-0.0081
+cotton,Bhadrawati,moving_avg_7,14,342.4945,4.2732,0.8462,13,0.0925
+cotton,Bhadrawati,naive,7,186.5833,2.5751,0.9167,12,0.0000
+cotton,Bhadrawati,naive,14,377.3846,4.7000,0.6923,13,0.0000
+cotton,Bhiwapur,lightgbm,7,152.8226,1.9147,0.6429,14,-0.0348
+cotton,Bhiwapur,lightgbm,14,252.2749,3.1613,0.6000,15,0.0893
+cotton,Bhiwapur,moving_avg_7,7,207.1939,2.5193,0.7857,14,-0.4030
+cotton,Bhiwapur,moving_avg_7,14,315.0238,3.8554,0.6000,15,-0.1373
+cotton,Bhiwapur,naive,7,147.6786,1.8564,0.9286,14,0.0000
+cotton,Bhiwapur,naive,14,277.0000,3.4397,0.6667,15,0.0000
+cotton,Chimur,lightgbm,7,1684.8773,18.3139,0.0000,1,-0.0211
+cotton,Chimur,lightgbm,14,930.8522,10.6300,0.0000,2,0.0919
+cotton,Chimur,moving_avg_7,7,1650.0000,17.9348,0.0000,1,0.0000
+cotton,Chimur,moving_avg_7,14,1025.0000,11.8277,0.0000,2,0.0000
+cotton,Chimur,naive,7,1650.0000,17.9348,0.0000,1,0.0000
+cotton,Chimur,naive,14,1025.0000,11.8277,0.0000,2,0.0000
+cotton,Dhamngaon-Railway,lightgbm,7,109.1136,1.3110,0.8000,5,-1.2732
+cotton,Dhamngaon-Railway,lightgbm,14,558.8084,6.5001,0.2500,8,-0.0772
+cotton,Dhamngaon-Railway,moving_avg_7,7,75.5714,0.9389,1.0000,5,-0.5744
+cotton,Dhamngaon-Railway,moving_avg_7,14,468.4821,5.3357,0.6250,8,0.0969
+cotton,Dhamngaon-Railway,naive,7,48.0000,0.5483,1.0000,5,0.0000
+cotton,Dhamngaon-Railway,naive,14,518.7500,5.9736,0.6250,8,0.0000
+cotton,Dharni,lightgbm,7,652.3762,8.0407,0.3333,3,-0.1513
+cotton,Dharni,lightgbm,14,566.9345,7.5355,0.0000,4,0.0551
+cotton,Dharni,moving_avg_7,7,604.7619,7.3627,0.6667,3,-0.0672
+cotton,Dharni,moving_avg_7,14,628.5714,8.0893,0.7500,4,-0.0476
+cotton,Dharni,naive,7,566.6667,6.7628,0.6667,3,0.0000
+cotton,Dharni,naive,14,600.0000,7.6303,0.7500,4,0.0000
+cotton,Ghatanji,lightgbm,7,198.7008,2.3594,0.6667,12,-0.1090
+cotton,Ghatanji,lightgbm,14,306.0433,3.6943,0.4167,12,0.0335
+cotton,Ghatanji,moving_avg_7,7,217.8571,2.6086,0.8333,12,-0.2159
+cotton,Ghatanji,moving_avg_7,14,300.0000,3.6337,1.0000,12,0.0526
+cotton,Ghatanji,naive,7,179.1667,2.1213,0.8333,12,0.0000
+cotton,Ghatanji,naive,14,316.6667,3.8134,1.0000,12,0.0000
+cotton,Hinganghat,lightgbm,7,174.6488,2.0087,0.9333,15,-0.0105
+cotton,Hinganghat,lightgbm,14,239.5082,2.8589,0.7143,14,-0.0696
+cotton,Hinganghat,moving_avg_7,7,187.9048,2.1883,0.8667,15,-0.0872
+cotton,Hinganghat,moving_avg_7,14,237.3214,2.8738,0.7857,14,-0.0598
+cotton,Hinganghat,naive,7,172.8333,1.9937,0.9333,15,0.0000
+cotton,Hinganghat,naive,14,223.9286,2.6979,0.7857,14,0.0000
+cotton,Hinganghat,prophet,7,191.5780,2.2082,0.9333,15,-0.1085
+cotton,Hinganghat,prophet,14,224.7259,2.6673,0.7857,14,-0.0036
+cotton,Kalmeshwar,lightgbm,7,169.0235,2.0411,0.8667,15,-0.3631
+cotton,Kalmeshwar,lightgbm,14,179.2126,2.2059,0.7857,14,0.1212
+cotton,Kalmeshwar,moving_avg_7,7,155.4286,1.8444,0.8000,15,-0.2535
+cotton,Kalmeshwar,moving_avg_7,14,232.5000,2.8696,0.6429,14,-0.1401
+cotton,Kalmeshwar,naive,7,124.0000,1.4337,0.8667,15,0.0000
+cotton,Kalmeshwar,naive,14,203.9286,2.4919,0.7143,14,0.0000
+cotton,Katol,lightgbm,7,149.6019,1.8284,0.6667,15,-0.0732
+cotton,Katol,lightgbm,14,229.9849,2.7797,0.5333,15,0.0801
+cotton,Katol,moving_avg_7,7,180.1810,2.2120,0.6667,15,-0.2925
+cotton,Katol,moving_avg_7,14,285.0667,3.4464,0.4667,15,-0.1403
+cotton,Katol,naive,7,139.4000,1.6933,0.6667,15,0.0000
+cotton,Katol,naive,14,250.0000,3.0116,0.5333,15,0.0000
+cotton,Korpana,lightgbm,7,340.2568,3.9850,0.7778,9,-0.0745
+cotton,Korpana,lightgbm,14,322.8136,4.0166,0.7500,8,0.0435
+cotton,Korpana,moving_avg_7,7,321.4286,3.7267,0.8889,9,-0.0150
+cotton,Korpana,moving_avg_7,14,316.0714,3.9047,0.8750,8,0.0635
+cotton,Korpana,naive,7,316.6667,3.6774,0.8889,9,0.0000
+cotton,Korpana,naive,14,337.5000,4.1457,0.7500,8,0.0000
+cotton,Mahagaon,lightgbm,7,891.5216,11.3862,0.5000,2,0.0616
+cotton,Mahagaon,lightgbm,14,661.5597,7.5811,0.0000,2,0.0549
+cotton,Mahagaon,moving_avg_7,7,950.0000,12.1474,0.5000,2,0.0000
+cotton,Mahagaon,moving_avg_7,14,700.0000,7.9220,1.0000,2,0.0000
+cotton,Mahagaon,naive,7,950.0000,12.1474,0.5000,2,0.0000
+cotton,Mahagaon,naive,14,700.0000,7.9220,1.0000,2,0.0000
+cotton,Mandhal,lightgbm,7,303.4377,3.5686,0.8333,12,-0.1857
+cotton,Mandhal,lightgbm,14,406.4102,4.9584,0.6667,12,-0.1823
+cotton,Mandhal,moving_avg_7,7,269.3690,3.2511,0.8333,12,-0.0526
+cotton,Mandhal,moving_avg_7,14,372.6786,4.6411,0.8333,12,-0.0842
+cotton,Mandhal,naive,7,255.9167,3.0587,0.8333,12,0.0000
+cotton,Mandhal,naive,14,343.7500,4.2426,0.8333,12,0.0000
+cotton,Ner Parasopant,lightgbm,7,310.7622,4.3460,0.4000,5,0.0583
+cotton,Ner Parasopant,lightgbm,14,664.4947,7.9736,0.5000,6,0.2182
+cotton,Ner Parasopant,moving_avg_7,7,374.2857,5.2970,0.8000,5,-0.1342
+cotton,Ner Parasopant,moving_avg_7,14,820.2381,10.1799,0.5000,6,0.0350
+cotton,Ner Parasopant,naive,7,330.0000,4.5956,0.8000,5,0.0000
+cotton,Ner Parasopant,naive,14,850.0000,10.6245,0.5000,6,0.0000
+cotton,Parshiwani,lightgbm,7,126.3258,1.5250,0.7500,12,-0.0419
+cotton,Parshiwani,lightgbm,14,237.4893,2.9080,0.5385,13,-0.0040
+cotton,Parshiwani,moving_avg_7,7,165.8929,2.0149,0.6667,12,-0.3682
+cotton,Parshiwani,moving_avg_7,14,250.1648,3.0738,0.6154,13,-0.0576
+cotton,Parshiwani,naive,7,121.2500,1.4731,0.7500,12,0.0000
+cotton,Parshiwani,naive,14,236.5385,2.9114,0.5385,13,0.0000
+cotton,Pulgaon,lightgbm,7,375.3089,4.2944,0.7273,11,-0.1357
+cotton,Pulgaon,lightgbm,14,373.8821,4.5439,0.5455,11,0.0006
+cotton,Pulgaon,moving_avg_7,7,466.1364,5.4866,0.5455,11,-0.4106
+cotton,Pulgaon,moving_avg_7,14,389.1883,4.7297,0.5455,11,-0.0404
+cotton,Pulgaon,naive,7,330.4545,3.6337,0.7273,11,0.0000
+cotton,Pulgaon,naive,14,374.0909,4.5217,0.6364,11,0.0000
+cotton,Pulgaon,prophet,7,330.8081,3.6334,0.7273,11,-0.0011
+cotton,Pulgaon,prophet,14,361.5113,4.3634,0.7273,11,0.0336
+cotton,Ralegaon,lightgbm,7,244.5749,2.9402,0.4444,9,-0.0329
+cotton,Ralegaon,lightgbm,14,488.3455,5.7337,0.5455,11,-0.0307
+cotton,Ralegaon,moving_avg_7,7,415.8571,4.9268,0.5556,9,-0.7563
+cotton,Ralegaon,moving_avg_7,14,556.7013,6.4668,0.4545,11,-0.1749
+cotton,Ralegaon,naive,7,236.7778,2.9427,0.7778,9,0.0000
+cotton,Ralegaon,naive,14,473.8182,5.5201,0.5455,11,0.0000
+cotton,Samudrapur,lightgbm,7,406.0964,4.9302,0.5625,16,-0.0480
+cotton,Samudrapur,lightgbm,14,340.7800,4.0351,0.7143,14,-0.0372
+cotton,Samudrapur,moving_avg_7,7,375.8929,4.5651,0.5625,16,0.0300
+cotton,Samudrapur,moving_avg_7,14,375.5102,4.4851,0.5000,14,-0.1429
+cotton,Samudrapur,naive,7,387.5000,4.7604,0.5625,16,0.0000
+cotton,Samudrapur,naive,14,328.5714,3.9167,0.7143,14,0.0000
+cotton,Samudrapur,prophet,7,579.1071,6.8377,0.6875,16,-0.4945
+cotton,Samudrapur,prophet,14,715.2069,8.2391,0.7143,14,-1.1767
+cotton,Savner,lightgbm,7,172.5352,2.0789,0.6875,16,-0.8716
+cotton,Savner,lightgbm,14,321.9698,3.8415,0.6875,16,-0.6098
+cotton,Savner,moving_avg_7,7,120.8482,1.4752,0.6875,16,-0.3109
+cotton,Savner,moving_avg_7,14,236.2500,2.8400,0.5625,16,-0.1812
+cotton,Savner,naive,7,92.1875,1.1232,0.8750,16,0.0000
+cotton,Savner,naive,14,200.0000,2.3995,0.5625,16,0.0000
+cotton,Sindi,lightgbm,7,14.7665,0.1627,1.0000,2,0.3973
+cotton,Sindi,lightgbm,14,515.2442,5.5918,0.6667,3,-0.0809
+cotton,Sindi,moving_avg_7,7,116.6429,1.3147,1.0000,2,-3.7609
+cotton,Sindi,moving_avg_7,14,531.4286,5.7729,0.6667,3,-0.1149
+cotton,Sindi,naive,7,24.5000,0.2820,1.0000,2,0.0000
+cotton,Sindi,naive,14,476.6667,5.1542,0.6667,3,0.0000
+cotton,Sindi,prophet,7,154.6781,1.6998,1.0000,2,-5.3134
+cotton,Sindi,prophet,14,580.2836,6.2629,0.6667,3,-0.2174
+cotton,Sindi(Selu),lightgbm,7,172.5939,2.0431,0.6923,13,-0.0392
+cotton,Sindi(Selu),lightgbm,14,294.1075,3.3804,0.7857,14,-0.1275
+cotton,Sindi(Selu),moving_avg_7,7,186.3516,2.2118,0.5385,13,-0.1221
+cotton,Sindi(Selu),moving_avg_7,14,278.1122,3.2125,0.7857,14,-0.0661
+cotton,Sindi(Selu),naive,7,166.0769,1.9735,0.6923,13,0.0000
+cotton,Sindi(Selu),naive,14,260.8571,3.0013,0.7143,14,0.0000
+cotton,Sindi(Selu),prophet,7,166.5670,1.9595,0.9231,13,-0.0030
+cotton,Sindi(Selu),prophet,14,263.9645,2.9970,0.8571,14,-0.0119
+cotton,Umared,lightgbm,7,251.3326,3.0364,0.6923,13,-0.2079
+cotton,Umared,lightgbm,14,338.0581,4.0493,0.6429,14,-0.0356
+cotton,Umared,moving_avg_7,7,303.9560,3.6555,0.5385,13,-0.4608
+cotton,Umared,moving_avg_7,14,391.9898,4.6952,0.5000,14,-0.2008
+cotton,Umared,naive,7,208.0769,2.5075,0.7692,13,0.0000
+cotton,Umared,naive,14,326.4286,3.9591,0.5714,14,0.0000
+cotton,Varora,lightgbm,7,171.7241,2.1343,0.7500,12,-0.1642
+cotton,Varora,lightgbm,14,482.7871,5.7621,0.4615,13,-0.3396
+cotton,Varora,moving_avg_7,7,106.0000,1.3273,1.0000,12,0.2814
+cotton,Varora,moving_avg_7,14,305.6154,3.7287,0.6923,13,0.1520
+cotton,Varora,naive,7,147.5000,1.8589,0.9167,12,0.0000
+cotton,Varora,naive,14,360.3846,4.3605,0.6154,13,0.0000
+cotton,Vidarbha (median),lightgbm,7,219.4057,2.4862,0.7000,20,-0.2714
+cotton,Vidarbha (median),lightgbm,14,347.8200,4.0385,0.6000,20,-0.2124
+cotton,Vidarbha (median),moving_avg_7,7,165.6321,1.9401,0.7500,20,0.0402
+cotton,Vidarbha (median),moving_avg_7,14,284.5286,3.3939,0.6500,20,0.0082
+cotton,Vidarbha (median),naive,7,172.5750,1.9841,0.7500,20,0.0000
+cotton,Vidarbha (median),naive,14,286.8750,3.3697,0.7500,20,0.0000
+cotton,Vidarbha (median),prophet,7,176.0339,2.0157,0.9500,20,-0.0200
+cotton,Vidarbha (median),prophet,14,294.7762,3.4599,0.9000,20,-0.0275
+cotton,Wardha,lightgbm,7,131.0154,1.5806,0.7857,14,-0.4882
+cotton,Wardha,lightgbm,14,282.3711,3.2776,0.6429,14,-0.2354
+cotton,Wardha,moving_avg_7,7,113.4643,1.3888,0.8571,14,-0.2888
+cotton,Wardha,moving_avg_7,14,203.3061,2.4026,0.9286,14,0.1105
+cotton,Wardha,naive,7,88.0357,1.0876,0.9286,14,0.0000
+cotton,Wardha,naive,14,228.5714,2.6596,0.7857,14,0.0000
+cotton,Wardha,prophet,7,109.3118,1.3381,0.9286,14,-0.2417
+cotton,Wardha,prophet,14,237.2372,2.7382,0.7857,14,-0.0379
+cotton,ZariZamini,lightgbm,7,269.0288,3.0456,0.6667,3,0.1714
+cotton,ZariZamini,lightgbm,14,344.0504,3.8559,0.6667,3,0.0345
+cotton,ZariZamini,moving_avg_7,7,332.7619,3.7574,0.6667,3,-0.0249
+cotton,ZariZamini,moving_avg_7,14,361.0952,4.0383,1.0000,3,-0.0134
+cotton,ZariZamini,naive,7,324.6667,3.6676,0.6667,3,0.0000
+cotton,ZariZamini,naive,14,356.3333,3.9855,1.0000,3,0.0000
+soybean,Aarni,lightgbm,7,156.7487,2.3342,0.4000,5,-0.3062
+soybean,Aarni,lightgbm,14,518.8185,8.1150,0.2857,7,-0.0682
+soybean,Aarni,moving_avg_7,7,370.0000,5.3650,0.6000,5,-2.0833
+soybean,Aarni,moving_avg_7,14,623.4694,9.6042,0.4286,7,-0.2836
+soybean,Aarni,naive,7,120.0000,1.7914,0.8000,5,0.0000
+soybean,Aarni,naive,14,485.7143,7.5928,0.5714,7,0.0000
+soybean,Achalpur,lightgbm,7,241.6750,4.0326,0.5556,18,-0.1748
+soybean,Achalpur,lightgbm,14,385.7200,6.3263,0.4500,20,-0.2751
+soybean,Achalpur,moving_avg_7,7,317.6270,5.1506,0.5000,18,-0.5440
+soybean,Achalpur,moving_avg_7,14,414.8714,6.6758,0.6500,20,-0.3715
+soybean,Achalpur,naive,7,205.7222,3.4754,0.6667,18,0.0000
+soybean,Achalpur,naive,14,302.5000,4.9476,0.8000,20,0.0000
+soybean,Akola,lightgbm,7,263.7001,4.1872,0.7083,24,-0.1182
+soybean,Akola,lightgbm,14,434.7683,6.7091,0.4583,24,-0.1652
+soybean,Akola,moving_avg_7,7,282.2173,4.4174,0.7500,24,-0.1967
+soybean,Akola,moving_avg_7,14,383.7649,5.9859,0.5417,24,-0.0285
+soybean,Akola,naive,7,235.8333,3.7976,0.7083,24,0.0000
+soybean,Akola,naive,14,373.1250,5.8556,0.5000,24,0.0000
+soybean,Akot,lightgbm,7,361.7324,5.8844,0.5714,14,-0.2337
+soybean,Akot,lightgbm,14,483.8091,7.3049,0.5000,12,-0.1752
+soybean,Akot,moving_avg_7,7,384.2857,6.2787,0.5714,14,-0.3106
+soybean,Akot,moving_avg_7,14,456.4881,6.9027,0.5833,12,-0.1089
+soybean,Akot,naive,7,293.2143,4.8299,0.7143,14,0.0000
+soybean,Akot,naive,14,411.6667,6.2025,0.7500,12,0.0000
+soybean,Amravati,lightgbm,7,208.9915,3.5573,0.6250,24,-0.0949
+soybean,Amravati,lightgbm,14,434.9809,7.0177,0.4167,24,-0.0701
+soybean,Amravati,moving_avg_7,7,234.9405,3.9354,0.5417,24,-0.2309
+soybean,Amravati,moving_avg_7,14,401.6012,6.4611,0.5417,24,0.0121
+soybean,Amravati,naive,7,190.8750,3.1624,0.6667,24,0.0000
+soybean,Amravati,naive,14,406.5000,6.5646,0.5000,24,0.0000
+soybean,Anajngaon,lightgbm,7,182.5551,3.5751,0.7619,21,-0.3220
+soybean,Anajngaon,lightgbm,14,299.9403,5.6503,0.6500,20,-0.1879
+soybean,Anajngaon,moving_avg_7,7,158.5034,3.1753,0.8571,21,-0.1478
+soybean,Anajngaon,moving_avg_7,14,241.7857,4.5438,0.8500,20,0.0424
+soybean,Anajngaon,naive,7,138.0952,2.7150,0.8095,21,0.0000
+soybean,Anajngaon,naive,14,252.5000,4.7274,0.8000,20,0.0000
+soybean,Arvi,lightgbm,7,275.9471,4.8738,0.7273,22,-0.3704
+soybean,Arvi,lightgbm,14,396.0466,6.6065,0.5652,23,-0.0592
+soybean,Arvi,moving_avg_7,7,318.4091,5.4664,0.6364,22,-0.5813
+soybean,Arvi,moving_avg_7,14,455.0621,7.4851,0.5217,23,-0.2170
+soybean,Arvi,naive,7,201.3636,3.5290,0.8182,22,0.0000
+soybean,Arvi,naive,14,373.9130,6.3146,0.6522,23,0.0000
+soybean,Arvi,prophet,7,207.3865,3.6533,0.8636,22,-0.0299
+soybean,Arvi,prophet,14,400.3298,6.7741,0.6087,23,-0.0706
+soybean,Ashti,lightgbm,7,367.0763,6.0648,0.3571,14,-0.0351
+soybean,Ashti,lightgbm,14,473.8760,8.3785,0.3333,15,-0.2125
+soybean,Ashti,moving_avg_7,7,412.8827,6.7350,0.5000,14,-0.1642
+soybean,Ashti,moving_avg_7,14,425.0000,7.5645,0.7333,15,-0.0874
+soybean,Ashti,naive,7,354.6429,5.8203,0.5714,14,0.0000
+soybean,Ashti,naive,14,390.8333,7.1140,0.6667,15,0.0000
+soybean,Ashti,prophet,7,307.3690,5.0238,0.6429,14,0.1333
+soybean,Ashti,prophet,14,456.9274,8.1430,0.4000,15,-0.1691
+soybean,Ashti(Karanja),lightgbm,7,298.8632,4.6697,0.5882,17,0.2273
+soybean,Ashti(Karanja),lightgbm,14,552.3399,8.9335,0.4211,19,0.0319
+soybean,Ashti(Karanja),moving_avg_7,7,362.4790,5.7605,0.5882,17,0.0628
+soybean,Ashti(Karanja),moving_avg_7,14,509.0977,8.3031,0.5263,19,0.1077
+soybean,Ashti(Karanja),naive,7,386.7647,5.8891,0.4706,17,0.0000
+soybean,Ashti(Karanja),naive,14,570.5263,9.1389,0.4211,19,0.0000
+soybean,Ashti(Karanja),prophet,7,413.6087,6.2342,0.6471,17,-0.0694
+soybean,Ashti(Karanja),prophet,14,550.2154,8.6680,0.5789,19,0.0356
+soybean,Babhulgaon,lightgbm,7,233.9397,3.6901,0.5789,19,-0.2085
+soybean,Babhulgaon,lightgbm,14,454.9055,7.3190,0.2727,22,0.0140
+soybean,Babhulgaon,moving_avg_7,7,250.3008,4.0656,0.6316,19,-0.2930
+soybean,Babhulgaon,moving_avg_7,14,479.6104,7.7899,0.3636,22,-0.0395
+soybean,Babhulgaon,naive,7,193.5789,3.1118,0.7368,19,0.0000
+soybean,Babhulgaon,naive,14,461.3636,7.5094,0.3636,22,0.0000
+soybean,Balapur,lightgbm,7,455.5882,7.4754,0.4375,16,-0.2313
+soybean,Balapur,lightgbm,14,538.6847,8.6811,0.1250,16,-0.1530
+soybean,Balapur,moving_avg_7,7,447.4107,7.2646,0.3750,16,-0.2092
+soybean,Balapur,moving_avg_7,14,544.5982,8.7663,0.5000,16,-0.1657
+soybean,Balapur,naive,7,370.0000,6.1200,0.6250,16,0.0000
+soybean,Balapur,naive,14,467.1875,7.6017,0.7500,16,0.0000
+soybean,Barshi Takli,lightgbm,7,142.6905,2.3436,0.8000,5,-0.2972
+soybean,Barshi Takli,lightgbm,14,539.9651,8.5259,0.3333,6,0.1850
+soybean,Barshi Takli,moving_avg_7,7,415.7143,6.5867,0.4000,5,-2.7792
+soybean,Barshi Takli,moving_avg_7,14,867.2619,13.6642,0.3333,6,-0.3091
+soybean,Barshi Takli,naive,7,110.0000,2.2323,0.6000,5,0.0000
+soybean,Barshi Takli,naive,14,662.5000,10.7099,0.5000,6,0.0000
+soybean,Bhadrawati,lightgbm,7,1069.1849,18.7685,0.6000,5,0.0191
+soybean,Bhadrawati,lightgbm,14,1089.0389,22.4090,0.3333,6,0.1402
+soybean,Bhadrawati,moving_avg_7,7,1104.2857,18.4979,0.6000,5,-0.0131
+soybean,Bhadrawati,moving_avg_7,14,1303.5714,26.9746,0.5000,6,-0.0291
+soybean,Bhadrawati,naive,7,1090.0000,18.3338,0.6000,5,0.0000
+soybean,Bhadrawati,naive,14,1266.6667,26.4731,0.5000,6,0.0000
+soybean,Bhiwapur,lightgbm,7,317.1640,5.6156,0.6316,19,0.0027
+soybean,Bhiwapur,lightgbm,14,405.7770,6.8631,0.5000,18,0.0219
+soybean,Bhiwapur,moving_avg_7,7,327.6203,5.6018,0.6842,19,-0.0302
+soybean,Bhiwapur,moving_avg_7,14,435.6865,7.4012,0.5556,18,-0.0502
+soybean,Bhiwapur,naive,7,318.0263,5.5441,0.7895,19,0.0000
+soybean,Bhiwapur,naive,14,414.8611,7.0323,0.5000,18,0.0000
+soybean,Bori Arab,lightgbm,7,350.0506,7.1978,0.3333,6,-0.1142
+soybean,Bori Arab,lightgbm,14,1048.1732,16.5466,0.0000,4,0.0373
+soybean,Bori Arab,moving_avg_7,7,419.7619,8.6492,0.1667,6,-0.3361
+soybean,Bori Arab,moving_avg_7,14,1085.3571,16.8351,0.2500,4,0.0031
+soybean,Bori Arab,naive,7,314.1667,6.5024,0.5000,6,0.0000
+soybean,Bori Arab,naive,14,1088.7500,17.0101,0.2500,4,0.0000
+soybean,Chandrapur,lightgbm,7,317.7947,5.9048,0.7500,16,0.0505
+soybean,Chandrapur,lightgbm,14,457.0392,7.9437,0.5882,17,0.0257
+soybean,Chandrapur,moving_avg_7,7,294.0625,5.4185,0.8125,16,0.1214
+soybean,Chandrapur,moving_avg_7,14,483.6555,8.2522,0.4706,17,-0.0310
+soybean,Chandrapur,naive,7,334.6875,6.2938,0.6250,16,0.0000
+soybean,Chandrapur,naive,14,469.1176,8.0895,0.6471,17,0.0000
+soybean,Chandur Bazar,lightgbm,7,338.6228,5.7670,0.5714,21,-0.1871
+soybean,Chandur Bazar,lightgbm,14,509.2653,8.1769,0.5238,21,-0.1772
+soybean,Chandur Bazar,moving_avg_7,7,290.8469,4.8700,0.7143,21,-0.0196
+soybean,Chandur Bazar,moving_avg_7,14,462.5374,7.5239,0.5238,21,-0.0692
+soybean,Chandur Bazar,naive,7,285.2619,4.8643,0.7143,21,0.0000
+soybean,Chandur Bazar,naive,14,432.6190,7.1455,0.6190,21,0.0000
+soybean,Chandur Railway,lightgbm,7,297.4083,4.7804,0.6842,19,-0.2488
+soybean,Chandur Railway,lightgbm,14,500.4804,7.9441,0.3684,19,-0.0868
+soybean,Chandur Railway,moving_avg_7,7,273.8722,4.2588,0.6316,19,-0.1500
+soybean,Chandur Railway,moving_avg_7,14,479.2481,7.7113,0.5263,19,-0.0407
+soybean,Chandur Railway,naive,7,238.1579,3.7098,0.6842,19,0.0000
+soybean,Chandur Railway,naive,14,460.5263,7.3087,0.4737,19,0.0000
+soybean,Chimur,lightgbm,7,116.3087,2.4048,1.0000,2,-0.1631
+soybean,Chimur,lightgbm,14,533.0338,11.0655,0.7500,4,-0.5230
+soybean,Chimur,moving_avg_7,7,71.4286,1.4464,1.0000,2,0.2857
+soybean,Chimur,moving_avg_7,14,400.0000,8.3447,0.7500,4,-0.1429
+soybean,Chimur,naive,7,100.0000,2.0417,1.0000,2,0.0000
+soybean,Chimur,naive,14,350.0000,7.3243,0.7500,4,0.0000
+soybean,Daryapur,lightgbm,7,265.9700,4.2731,0.4667,15,-0.0362
+soybean,Daryapur,lightgbm,14,449.1876,7.5724,0.4375,16,0.0222
+soybean,Daryapur,moving_avg_7,7,299.0476,4.9431,0.4667,15,-0.1651
+soybean,Daryapur,moving_avg_7,14,452.6786,7.5712,0.6875,16,0.0146
+soybean,Daryapur,naive,7,256.6667,4.2294,0.6000,15,0.0000
+soybean,Daryapur,naive,14,459.3750,7.8244,0.6250,16,0.0000
+soybean,Dhamngaon-Railway,lightgbm,7,470.9947,8.0397,0.5882,17,-0.2857
+soybean,Dhamngaon-Railway,lightgbm,14,549.7787,8.6642,0.4737,19,-0.1077
+soybean,Dhamngaon-Railway,moving_avg_7,7,387.9832,6.8043,0.4706,17,-0.0591
+soybean,Dhamngaon-Railway,moving_avg_7,14,451.6353,7.4176,0.5263,19,0.0900
+soybean,Dhamngaon-Railway,naive,7,366.3235,6.6974,0.5882,17,0.0000
+soybean,Dhamngaon-Railway,naive,14,496.3158,8.3171,0.5789,19,0.0000
+soybean,Digras,lightgbm,7,390.2220,6.3435,0.6000,20,-0.3626
+soybean,Digras,lightgbm,14,638.1136,10.4504,0.4762,21,-0.1029
+soybean,Digras,moving_avg_7,7,303.1964,4.9699,0.4500,20,-0.0587
+soybean,Digras,moving_avg_7,14,544.5918,9.0994,0.4286,21,0.0587
+soybean,Digras,naive,7,286.3750,4.4965,0.7000,20,0.0000
+soybean,Digras,naive,14,578.5714,9.5272,0.5238,21,0.0000
+soybean,Ghatanji,lightgbm,7,374.3477,6.3612,0.7778,9,-0.1822
+soybean,Ghatanji,lightgbm,14,495.1591,8.5511,0.3333,9,-0.1004
+soybean,Ghatanji,moving_avg_7,7,333.6508,5.5391,0.8889,9,-0.0536
+soybean,Ghatanji,moving_avg_7,14,505.5556,8.6550,0.6667,9,-0.1235
+soybean,Ghatanji,naive,7,316.6667,5.1115,0.7778,9,0.0000
+soybean,Ghatanji,naive,14,450.0000,7.4341,0.6667,9,0.0000
+soybean,Hinganghat,lightgbm,7,309.9439,5.5857,0.5833,24,-0.0695
+soybean,Hinganghat,lightgbm,14,489.1268,8.7812,0.5000,24,-0.0481
+soybean,Hinganghat,moving_avg_7,7,301.4881,5.4901,0.7083,24,-0.0404
+soybean,Hinganghat,moving_avg_7,14,463.6310,8.3296,0.5000,24,0.0065
+soybean,Hinganghat,naive,7,289.7917,5.1994,0.7917,24,0.0000
+soybean,Hinganghat,naive,14,466.6667,8.4011,0.5000,24,0.0000
+soybean,Hinganghat,prophet,7,306.7356,5.5306,0.8333,24,-0.0585
+soybean,Hinganghat,prophet,14,496.5950,8.9199,0.5417,24,-0.0641
+soybean,Kalamb,lightgbm,7,359.4508,6.6294,0.5714,7,-0.1982
+soybean,Kalamb,lightgbm,14,393.7745,6.8035,0.5833,12,0.1409
+soybean,Kalamb,moving_avg_7,7,356.1224,6.2378,0.5714,7,-0.1871
+soybean,Kalamb,moving_avg_7,14,464.8810,7.8156,0.7500,12,-0.0143
+soybean,Kalamb,naive,7,300.0000,5.2201,0.7143,7,0.0000
+soybean,Kalamb,naive,14,458.3333,7.7552,0.7500,12,0.0000
+soybean,Kalmeshwar,lightgbm,7,280.7878,4.4917,0.8571,7,-0.2284
+soybean,Kalmeshwar,lightgbm,14,535.9570,8.6181,0.5000,6,-0.0719
+soybean,Kalmeshwar,moving_avg_7,7,354.0816,5.5490,0.5714,7,-0.5491
+soybean,Kalmeshwar,moving_avg_7,14,620.2381,9.9383,0.6667,6,-0.2405
+soybean,Kalmeshwar,naive,7,228.5714,3.5561,0.8571,7,0.0000
+soybean,Kalmeshwar,naive,14,500.0000,8.1718,0.6667,6,0.0000
+soybean,Katol,lightgbm,7,251.6599,4.2765,0.7083,24,-0.1640
+soybean,Katol,lightgbm,14,515.1662,8.6132,0.3750,24,-0.2439
+soybean,Katol,moving_avg_7,7,271.3393,4.5810,0.7083,24,-0.2550
+soybean,Katol,moving_avg_7,14,441.0595,7.4427,0.5417,24,-0.0649
+soybean,Katol,naive,7,216.2083,3.6479,0.7917,24,0.0000
+soybean,Katol,naive,14,414.1667,7.0174,0.5833,24,0.0000
+soybean,Kisan Market Yard,lightgbm,7,321.5739,5.5294,0.5500,20,-0.4061
+soybean,Kisan Market Yard,lightgbm,14,468.5897,7.8946,0.4500,20,-0.0244
+soybean,Kisan Market Yard,moving_avg_7,7,325.3286,5.7024,0.7000,20,-0.4225
+soybean,Kisan Market Yard,moving_avg_7,14,535.4357,8.8442,0.6000,20,-0.1705
+soybean,Kisan Market Yard,naive,7,228.7000,4.1173,0.9000,20,0.0000
+soybean,Kisan Market Yard,naive,14,457.4500,7.5570,0.6500,20,0.0000
+soybean,"Mahesh Krushi Utpanna Bazar, Digras",lightgbm,7,361.4716,6.1448,0.5455,22,-0.0749
+soybean,"Mahesh Krushi Utpanna Bazar, Digras",lightgbm,14,545.4394,8.9499,0.3636,22,-0.2950
+soybean,"Mahesh Krushi Utpanna Bazar, Digras",moving_avg_7,7,350.8636,5.8269,0.7273,22,-0.0434
+soybean,"Mahesh Krushi Utpanna Bazar, Digras",moving_avg_7,14,466.1364,7.6834,0.5455,22,-0.1067
+soybean,"Mahesh Krushi Utpanna Bazar, Digras",naive,7,336.2727,5.7341,0.6818,22,0.0000
+soybean,"Mahesh Krushi Utpanna Bazar, Digras",naive,14,421.1818,7.0028,0.6364,22,0.0000
+soybean,Mandhal,lightgbm,7,446.1461,7.2876,0.7143,7,-0.1852
+soybean,Mandhal,lightgbm,14,679.6450,10.9997,0.3333,6,-0.1142
+soybean,Mandhal,moving_avg_7,7,463.1633,7.7665,0.7143,7,-0.2304
+soybean,Mandhal,moving_avg_7,14,602.8571,9.8743,0.6667,6,0.0117
+soybean,Mandhal,naive,7,376.4286,6.3887,0.7143,7,0.0000
+soybean,Mandhal,naive,14,610.0000,9.9779,0.6667,6,0.0000
+soybean,Morshi,lightgbm,7,415.7557,6.7501,0.6364,22,-0.3705
+soybean,Morshi,lightgbm,14,680.7722,11.2335,0.4286,21,-0.1920
+soybean,Morshi,moving_avg_7,7,370.6623,6.2102,0.5000,22,-0.2218
+soybean,Morshi,moving_avg_7,14,602.9048,10.3344,0.4762,21,-0.0557
+soybean,Morshi,naive,7,303.3636,4.8423,0.6364,22,0.0000
+soybean,Morshi,naive,14,571.0952,9.7201,0.4286,21,0.0000
+soybean,Murtizapur,lightgbm,7,204.8482,3.3812,0.7083,24,-0.3287
+soybean,Murtizapur,lightgbm,14,428.8392,7.0142,0.4583,24,-0.2031
+soybean,Murtizapur,moving_avg_7,7,228.4524,3.7791,0.6250,24,-0.4819
+soybean,Murtizapur,moving_avg_7,14,403.4226,6.6972,0.5000,24,-0.1318
+soybean,Murtizapur,naive,7,154.1667,2.5554,0.7917,24,0.0000
+soybean,Murtizapur,naive,14,356.4583,5.8866,0.5417,24,0.0000
+soybean,Nagpur,lightgbm,7,318.0364,5.1879,0.5833,24,-0.1816
+soybean,Nagpur,lightgbm,14,437.9801,7.1854,0.5000,24,0.0410
+soybean,Nagpur,moving_avg_7,7,331.5774,5.3963,0.4583,24,-0.2319
+soybean,Nagpur,moving_avg_7,14,483.1071,7.7454,0.4583,24,-0.0578
+soybean,Nagpur,naive,7,269.1667,4.5069,0.5000,24,0.0000
+soybean,Nagpur,naive,14,456.7083,7.4904,0.4583,24,0.0000
+soybean,Nandgaon Khandeshwar,lightgbm,7,269.6071,4.6595,0.6111,18,0.1100
+soybean,Nandgaon Khandeshwar,lightgbm,14,517.5697,8.6500,0.3684,19,0.0616
+soybean,Nandgaon Khandeshwar,moving_avg_7,7,383.1825,6.4408,0.6667,18,-0.2649
+soybean,Nandgaon Khandeshwar,moving_avg_7,14,555.9173,9.2661,0.3684,19,-0.0080
+soybean,Nandgaon Khandeshwar,naive,7,302.9444,5.2155,0.5556,18,0.0000
+soybean,Nandgaon Khandeshwar,naive,14,551.5263,9.1288,0.5263,19,0.0000
+soybean,Ner Parasopant,lightgbm,7,381.5663,6.5590,0.5625,16,-0.0424
+soybean,Ner Parasopant,lightgbm,14,482.5954,8.1733,0.3684,19,-0.1093
+soybean,Ner Parasopant,moving_avg_7,7,411.8929,7.0000,0.6875,16,-0.1252
+soybean,Ner Parasopant,moving_avg_7,14,461.5489,7.8801,0.5789,19,-0.0609
+soybean,Ner Parasopant,naive,7,366.0625,6.3215,0.6875,16,0.0000
+soybean,Ner Parasopant,naive,14,435.0526,7.4518,0.6316,19,0.0000
+soybean,Pandhakawada,lightgbm,7,211.8808,3.9264,0.6000,5,0.1172
+soybean,Pandhakawada,lightgbm,14,521.2278,7.9660,0.8000,5,0.1455
+soybean,Pandhakawada,moving_avg_7,7,554.2857,9.0676,0.6000,5,-1.3095
+soybean,Pandhakawada,moving_avg_7,14,918.5714,13.7988,0.6000,5,-0.5059
+soybean,Pandhakawada,naive,7,240.0000,4.5100,0.8000,5,0.0000
+soybean,Pandhakawada,naive,14,610.0000,9.3026,0.8000,5,0.0000
+soybean,Patur,lightgbm,7,361.0389,5.4189,0.4444,9,-0.4359
+soybean,Patur,lightgbm,14,796.9396,11.6111,0.2222,9,-0.1202
+soybean,Patur,moving_avg_7,7,536.9841,7.9814,0.4444,9,-1.1356
+soybean,Patur,moving_avg_7,14,890.8730,13.1189,0.3333,9,-0.2522
+soybean,Patur,naive,7,251.4444,3.7477,0.5556,9,0.0000
+soybean,Patur,naive,14,711.4444,10.5282,0.2222,9,0.0000
+soybean,Pulgaon,lightgbm,7,245.6141,3.9958,0.5385,13,0.0698
+soybean,Pulgaon,lightgbm,14,453.7410,7.3422,0.4286,14,0.0227
+soybean,Pulgaon,moving_avg_7,7,250.3571,4.1413,0.6923,13,0.0518
+soybean,Pulgaon,moving_avg_7,14,361.1224,5.8802,0.5000,14,0.2222
+soybean,Pulgaon,naive,7,264.0385,4.4340,0.6923,13,0.0000
+soybean,Pulgaon,naive,14,464.2857,7.6073,0.4286,14,0.0000
+soybean,Pulgaon,prophet,7,292.3654,4.9601,0.6923,13,-0.1073
+soybean,Pulgaon,prophet,14,501.6750,8.2108,0.6429,14,-0.0805
+soybean,Pusad,lightgbm,7,453.8980,7.7669,0.3750,8,-0.1000
+soybean,Pusad,lightgbm,14,673.1126,10.3656,0.4167,12,-0.1430
+soybean,Pusad,moving_avg_7,7,583.2500,9.1462,0.3750,8,-0.4135
+soybean,Pusad,moving_avg_7,14,791.1310,12.1592,0.5000,12,-0.3434
+soybean,Pusad,naive,7,412.6250,7.0898,0.6250,8,0.0000
+soybean,Pusad,naive,14,588.9167,9.0857,0.6667,12,0.0000
+soybean,Rajura,lightgbm,7,235.5229,3.8663,0.6250,16,-0.0745
+soybean,Rajura,lightgbm,14,386.6297,6.3764,0.5000,16,-0.1357
+soybean,Rajura,moving_avg_7,7,298.2634,5.0430,0.6250,16,-0.3608
+soybean,Rajura,moving_avg_7,14,398.6652,6.5992,0.5000,16,-0.1710
+soybean,Rajura,naive,7,219.1875,3.6463,0.8125,16,0.0000
+soybean,Rajura,naive,14,340.4375,5.5631,0.5000,16,0.0000
+soybean,Ralegaon,lightgbm,7,1209.0203,17.5554,0.0000,3,-0.0811
+soybean,Ralegaon,lightgbm,14,1710.9979,24.5113,0.0000,2,-0.0370
+soybean,Ralegaon,moving_avg_7,7,1120.7143,16.2574,0.6667,3,-0.0021
+soybean,Ralegaon,moving_avg_7,14,1650.0000,23.6682,0.5000,2,0.0000
+soybean,Ralegaon,naive,7,1118.3333,16.2229,0.6667,3,0.0000
+soybean,Ralegaon,naive,14,1650.0000,23.6682,0.5000,2,0.0000
+soybean,Savner,lightgbm,7,305.3382,4.9341,0.6250,24,0.0023
+soybean,Savner,lightgbm,14,474.6363,7.6636,0.5000,24,0.0177
+soybean,Savner,moving_avg_7,7,306.2321,4.9261,0.7917,24,-0.0006
+soybean,Savner,moving_avg_7,14,485.9464,7.8225,0.5417,24,-0.0058
+soybean,Savner,naive,7,306.0417,5.0138,0.7083,24,0.0000
+soybean,Savner,naive,14,483.1667,7.7366,0.4583,24,0.0000
+soybean,Sindi,lightgbm,7,319.8055,5.2905,0.5556,18,0.0276
+soybean,Sindi,lightgbm,14,393.6573,6.6413,0.5263,19,0.0286
+soybean,Sindi,moving_avg_7,7,350.9921,5.7052,0.6111,18,-0.0672
+soybean,Sindi,moving_avg_7,14,454.6617,7.5468,0.4211,19,-0.1219
+soybean,Sindi,naive,7,328.8889,5.4292,0.6111,18,0.0000
+soybean,Sindi,naive,14,405.2632,6.7809,0.6316,19,0.0000
+soybean,Sindi,prophet,7,338.4435,5.5437,0.7778,18,-0.0291
+soybean,Sindi,prophet,14,389.7701,6.5441,0.6842,19,0.0382
+soybean,Sindi(Selu),lightgbm,7,339.0378,5.7932,0.6250,24,-0.2664
+soybean,Sindi(Selu),lightgbm,14,487.8326,8.1743,0.5652,23,-0.0428
+soybean,Sindi(Selu),moving_avg_7,7,290.2083,4.9459,0.6667,24,-0.0840
+soybean,Sindi(Selu),moving_avg_7,14,477.1429,8.0740,0.4348,23,-0.0199
+soybean,Sindi(Selu),naive,7,267.7083,4.5248,0.6250,24,0.0000
+soybean,Sindi(Selu),naive,14,467.8261,7.8471,0.5217,23,0.0000
+soybean,Sindi(Selu),prophet,7,282.0284,4.7913,0.8750,24,-0.0535
+soybean,Sindi(Selu),prophet,14,440.7346,7.3787,0.7391,23,0.0579
+soybean,Telhara,lightgbm,7,293.3534,4.5500,0.4667,15,-0.2089
+soybean,Telhara,lightgbm,14,476.4789,7.4733,0.4000,15,-0.0480
+soybean,Telhara,moving_avg_7,7,303.0476,4.6390,0.6000,15,-0.2488
+soybean,Telhara,moving_avg_7,14,469.7143,7.3910,0.4667,15,-0.0331
+soybean,Telhara,naive,7,242.6667,3.7549,0.8000,15,0.0000
+soybean,Telhara,naive,14,454.6667,7.1739,0.4667,15,0.0000
+soybean,Umared,lightgbm,7,324.0094,5.3033,0.4783,23,-0.0552
+soybean,Umared,lightgbm,14,392.1789,6.6415,0.5217,23,-0.0233
+soybean,Umared,moving_avg_7,7,281.0248,4.7029,0.5652,23,0.0848
+soybean,Umared,moving_avg_7,14,352.2516,6.1679,0.5652,23,0.0809
+soybean,Umared,naive,7,307.0652,5.0145,0.5217,23,0.0000
+soybean,Umared,naive,14,383.2609,6.5518,0.5217,23,0.0000
+soybean,Umarked(Danki),lightgbm,7,194.4576,3.1484,0.6087,23,-0.1927
+soybean,Umarked(Danki),lightgbm,14,315.5557,5.0600,0.5455,22,-0.1381
+soybean,Umarked(Danki),moving_avg_7,7,210.5590,3.4682,0.5217,23,-0.2914
+soybean,Umarked(Danki),moving_avg_7,14,318.5065,5.2314,0.4545,22,-0.1487
+soybean,Umarked(Danki),naive,7,163.0435,2.6633,0.6957,23,0.0000
+soybean,Umarked(Danki),naive,14,277.2727,4.5464,0.5455,22,0.0000
+soybean,Umarkhed,lightgbm,7,179.7599,2.9726,0.6087,23,-0.2529
+soybean,Umarkhed,lightgbm,14,290.2920,4.7334,0.5833,24,-0.1421
+soybean,Umarkhed,moving_avg_7,7,203.4161,3.3932,0.4348,23,-0.4177
+soybean,Umarkhed,moving_avg_7,14,299.1071,4.9110,0.5000,24,-0.1768
+soybean,Umarkhed,naive,7,143.4783,2.3716,0.6087,23,0.0000
+soybean,Umarkhed,naive,14,254.1667,4.1748,0.6250,24,0.0000
+soybean,Vani,lightgbm,7,426.1387,8.0933,0.5217,23,0.1531
+soybean,Vani,lightgbm,14,611.4711,11.0797,0.5000,24,0.0313
+soybean,Vani,moving_avg_7,7,396.1491,7.5538,0.4783,23,0.2127
+soybean,Vani,moving_avg_7,14,498.4464,9.1153,0.5833,24,0.2104
+soybean,Vani,naive,7,503.1739,9.3642,0.4348,23,0.0000
+soybean,Vani,naive,14,631.2500,11.5284,0.4583,24,0.0000
+soybean,Varora,lightgbm,7,670.7871,16.4182,0.3636,11,0.0985
+soybean,Varora,lightgbm,14,796.7951,17.1049,0.3333,12,0.0533
+soybean,Varora,moving_avg_7,7,665.8442,15.7350,0.3636,11,0.1052
+soybean,Varora,moving_avg_7,14,837.7976,17.8836,0.3333,12,0.0046
+soybean,Varora,naive,7,744.0909,18.6306,0.3636,11,0.0000
+soybean,Varora,naive,14,841.6667,17.6571,0.3333,12,0.0000
+soybean,Varud,lightgbm,7,672.7853,11.3243,0.3077,13,-0.1056
+soybean,Varud,lightgbm,14,566.5987,9.0739,0.3000,10,-0.0543
+soybean,Varud,moving_avg_7,7,647.1209,10.9604,0.4615,13,-0.0634
+soybean,Varud,moving_avg_7,14,592.1429,9.4136,0.7000,10,-0.1019
+soybean,Varud,naive,7,608.5385,10.5024,0.5385,13,0.0000
+soybean,Varud,naive,14,537.4000,8.5931,0.7000,10,0.0000
+soybean,Varud(Rajura Bazar),lightgbm,7,514.8157,8.2717,0.3913,23,0.0964
+soybean,Varud(Rajura Bazar),lightgbm,14,550.7158,9.5089,0.4167,24,0.0762
+soybean,Varud(Rajura Bazar),moving_avg_7,7,501.5652,8.3114,0.5217,23,0.1197
+soybean,Varud(Rajura Bazar),moving_avg_7,14,517.7500,9.2335,0.5833,24,0.1315
+soybean,Varud(Rajura Bazar),naive,7,569.7391,9.2465,0.5652,23,0.0000
+soybean,Varud(Rajura Bazar),naive,14,596.1250,10.6940,0.4583,24,0.0000
+soybean,Vidarbha (median),lightgbm,7,220.9552,3.6964,0.6250,24,-0.0074
+soybean,Vidarbha (median),lightgbm,14,430.4688,6.9211,0.4583,24,-0.1572
+soybean,Vidarbha (median),moving_avg_7,7,259.0521,4.3191,0.5833,24,-0.1811
+soybean,Vidarbha (median),moving_avg_7,14,402.2143,6.5510,0.5417,24,-0.0813
+soybean,Vidarbha (median),naive,7,219.3229,3.7527,0.6250,24,0.0000
+soybean,Vidarbha (median),naive,14,371.9792,6.0954,0.4583,24,0.0000
+soybean,Vidarbha (median),prophet,7,239.3231,4.0512,0.8750,24,-0.0912
+soybean,Vidarbha (median),prophet,14,395.7396,6.4819,0.7917,24,-0.0639
+soybean,Wardha,lightgbm,7,235.1255,3.8240,0.7083,24,-0.0800
+soybean,Wardha,lightgbm,14,375.8079,6.2083,0.5000,24,-0.0867
+soybean,Wardha,moving_avg_7,7,267.5149,4.3795,0.6667,24,-0.2288
+soybean,Wardha,moving_avg_7,14,387.6637,6.3740,0.6667,24,-0.1210
+soybean,Wardha,naive,7,217.7083,3.5768,0.7917,24,0.0000
+soybean,Wardha,naive,14,345.8333,5.7296,0.6250,24,0.0000
+soybean,Wardha,prophet,7,222.9322,3.7178,0.7917,24,-0.0240
+soybean,Wardha,prophet,14,349.4157,5.8423,0.7500,24,-0.0104
+soybean,Yavatmal,lightgbm,7,338.2055,5.5480,0.5652,23,-0.0363
+soybean,Yavatmal,lightgbm,14,495.3338,8.0023,0.4783,23,0.1234
+soybean,Yavatmal,moving_avg_7,7,313.2174,5.0696,0.6522,23,0.0402
+soybean,Yavatmal,moving_avg_7,14,533.3043,8.6739,0.5217,23,0.0562
+soybean,Yavatmal,naive,7,326.3478,5.1589,0.5217,23,0.0000
+soybean,Yavatmal,naive,14,565.0435,9.1000,0.4348,23,0.0000
+soybean,ZariZamini,lightgbm,7,612.0742,9.4036,0.2500,4,-0.2504
+soybean,ZariZamini,lightgbm,14,680.9285,9.7657,0.2500,4,0.0975
+soybean,ZariZamini,moving_avg_7,7,452.8929,7.1218,0.7500,4,0.0748
+soybean,ZariZamini,moving_avg_7,14,862.8929,12.1402,0.7500,4,-0.1437
+soybean,ZariZamini,naive,7,489.5000,7.6451,0.5000,4,0.0000
+soybean,ZariZamini,naive,14,754.5000,10.7155,0.7500,4,0.0000
+tur,Achalpur,lightgbm,7,291.0031,3.6169,0.6667,21,-0.2863
+tur,Achalpur,lightgbm,14,403.4918,4.8666,0.6818,22,-0.0997
+tur,Achalpur,moving_avg_7,7,197.9388,2.3604,0.8095,21,0.1251
+tur,Achalpur,moving_avg_7,14,338.0974,4.0761,0.8182,22,0.0785
+tur,Achalpur,naive,7,226.2381,2.7211,0.8095,21,0.0000
+tur,Achalpur,naive,14,366.9091,4.4068,0.8636,22,0.0000
+tur,Akola,lightgbm,7,301.3640,3.6450,0.7083,24,-0.0407
+tur,Akola,lightgbm,14,363.3351,4.2796,0.7500,24,-0.3015
+tur,Akola,moving_avg_7,7,302.0089,3.7144,0.8333,24,-0.0429
+tur,Akola,moving_avg_7,14,377.0685,4.4530,0.7500,24,-0.3507
+tur,Akola,naive,7,289.5833,3.5586,0.8333,24,0.0000
+tur,Akola,naive,14,279.1667,3.3353,0.8333,24,0.0000
+tur,Akot,lightgbm,7,293.4762,3.3153,0.8462,13,-0.8039
+tur,Akot,lightgbm,14,455.4868,4.9885,0.8333,12,-0.3733
+tur,Akot,moving_avg_7,7,201.6484,2.2718,0.8462,13,-0.2394
+tur,Akot,moving_avg_7,14,369.7024,4.1374,1.0000,12,-0.1147
+tur,Akot,naive,7,162.6923,1.9343,0.9231,13,0.0000
+tur,Akot,naive,14,331.6667,3.8189,1.0000,12,0.0000
+tur,Amravati,lightgbm,7,214.2553,2.6531,0.7083,24,0.0572
+tur,Amravati,lightgbm,14,285.5763,3.3347,0.7917,24,0.1530
+tur,Amravati,moving_avg_7,7,229.9702,2.8081,0.8333,24,-0.0120
+tur,Amravati,moving_avg_7,14,322.5417,3.7564,0.7917,24,0.0434
+tur,Amravati,naive,7,227.2500,2.7591,0.7917,24,0.0000
+tur,Amravati,naive,14,337.1667,3.9067,0.6667,24,0.0000
+tur,Anajngaon,lightgbm,7,278.3499,3.6689,0.8095,21,-0.1809
+tur,Anajngaon,lightgbm,14,380.9644,4.7017,0.7500,20,-0.0025
+tur,Anajngaon,moving_avg_7,7,151.0204,1.9782,0.9524,21,0.3593
+tur,Anajngaon,moving_avg_7,14,275.3571,3.3345,0.9000,20,0.2754
+tur,Anajngaon,naive,7,235.7143,3.0578,0.9048,21,0.0000
+tur,Anajngaon,naive,14,380.0000,4.6244,0.8500,20,0.0000
+tur,Arvi,lightgbm,7,177.5510,2.2541,0.7391,23,0.0459
+tur,Arvi,lightgbm,14,405.6218,4.9853,0.5417,24,-0.2123
+tur,Arvi,moving_avg_7,7,209.4099,2.6549,0.7826,23,-0.1253
+tur,Arvi,moving_avg_7,14,318.1250,3.9334,0.8750,24,0.0492
+tur,Arvi,naive,7,186.0870,2.3685,0.9130,23,0.0000
+tur,Arvi,naive,14,334.5833,4.1518,0.8333,24,0.0000
+tur,Arvi,prophet,7,205.0775,2.6646,0.8696,23,-0.1021
+tur,Arvi,prophet,14,398.4414,4.9842,0.7083,24,-0.1909
+tur,Balapur,lightgbm,7,418.4000,5.2397,0.6111,18,-0.0219
+tur,Balapur,lightgbm,14,490.9275,5.7456,0.6111,18,-0.2807
+tur,Balapur,moving_avg_7,7,398.1746,4.9626,0.8333,18,0.0275
+tur,Balapur,moving_avg_7,14,515.7143,5.9502,0.6667,18,-0.3453
+tur,Balapur,naive,7,409.4444,5.1801,0.7778,18,0.0000
+tur,Balapur,naive,14,383.3333,4.4910,0.8333,18,0.0000
+tur,Chandur Bazar,lightgbm,7,225.7512,2.8009,0.7727,22,-0.0353
+tur,Chandur Bazar,lightgbm,14,515.0342,6.2349,0.5909,22,-0.0570
+tur,Chandur Bazar,moving_avg_7,7,190.7792,2.4381,0.9091,22,0.1250
+tur,Chandur Bazar,moving_avg_7,14,457.3247,5.5707,0.7273,22,0.0615
+tur,Chandur Bazar,naive,7,218.0455,2.7711,0.9091,22,0.0000
+tur,Chandur Bazar,naive,14,487.2727,5.9393,0.6818,22,0.0000
+tur,Chandur Railway,lightgbm,7,256.2048,3.3120,0.6111,18,0.1396
+tur,Chandur Railway,lightgbm,14,393.7389,4.4820,0.8000,20,-0.0714
+tur,Chandur Railway,moving_avg_7,7,292.7778,3.6776,0.7222,18,0.0168
+tur,Chandur Railway,moving_avg_7,14,379.0000,4.4081,0.8500,20,-0.0313
+tur,Chandur Railway,naive,7,297.7778,3.7650,0.7222,18,0.0000
+tur,Chandur Railway,naive,14,367.5000,4.2735,0.8500,20,0.0000
+tur,Daryapur,lightgbm,7,204.8922,2.4826,0.8667,15,-0.0262
+tur,Daryapur,lightgbm,14,308.4223,3.7828,0.6667,18,0.1326
+tur,Daryapur,moving_avg_7,7,268.9048,3.2041,0.6667,15,-0.3468
+tur,Daryapur,moving_avg_7,14,384.5238,4.6006,0.7222,18,-0.0815
+tur,Daryapur,naive,7,199.6667,2.3429,0.8000,15,0.0000
+tur,Daryapur,naive,14,355.5556,4.2669,0.7778,18,0.0000
+tur,Dhamngaon-Railway,lightgbm,7,735.8621,10.7068,0.6190,21,-0.0716
+tur,Dhamngaon-Railway,lightgbm,14,782.6011,10.0737,0.5882,17,0.0497
+tur,Dhamngaon-Railway,moving_avg_7,7,590.6973,8.0092,0.7143,21,0.1398
+tur,Dhamngaon-Railway,moving_avg_7,14,700.2521,8.5926,0.7059,17,0.1497
+tur,Dhamngaon-Railway,naive,7,686.6667,9.7963,0.6667,21,0.0000
+tur,Dhamngaon-Railway,naive,14,823.5294,10.5182,0.7059,17,0.0000
+tur,Digras,lightgbm,7,208.9425,2.5586,0.8000,20,-0.3513
+tur,Digras,lightgbm,14,463.1953,5.5317,0.5714,21,-0.2024
+tur,Digras,moving_avg_7,7,224.5357,2.6717,0.9000,20,-0.4521
+tur,Digras,moving_avg_7,14,408.9626,4.8793,0.8095,21,-0.0616
+tur,Digras,naive,7,154.6250,1.9442,0.9000,20,0.0000
+tur,Digras,naive,14,385.2381,4.6985,0.8095,21,0.0000
+tur,Hinganghat,lightgbm,7,189.5919,2.3204,0.8750,24,-0.1849
+tur,Hinganghat,lightgbm,14,318.8035,3.9327,0.8333,24,-0.1506
+tur,Hinganghat,moving_avg_7,7,194.4940,2.3815,0.9167,24,-0.2156
+tur,Hinganghat,moving_avg_7,14,317.6488,3.8486,0.7917,24,-0.1464
+tur,Hinganghat,naive,7,160.0000,1.9475,0.9583,24,0.0000
+tur,Hinganghat,naive,14,277.0833,3.3452,0.8750,24,0.0000
+tur,Hinganghat,prophet,7,182.3084,2.2086,1.0000,24,-0.1394
+tur,Hinganghat,prophet,14,324.3187,3.9091,0.9583,24,-0.1705
+tur,Katol,lightgbm,7,334.6709,4.1825,0.7500,24,0.0322
+tur,Katol,lightgbm,14,363.0715,4.5709,0.7500,24,0.1177
+tur,Katol,moving_avg_7,7,285.0000,3.6532,0.8750,24,0.1758
+tur,Katol,moving_avg_7,14,406.2798,5.0681,0.8333,24,0.0127
+tur,Katol,naive,7,345.7917,4.5111,0.7917,24,0.0000
+tur,Katol,naive,14,411.5000,5.0882,0.7917,24,0.0000
+tur,Kisan Market Yard,lightgbm,7,340.4162,4.5445,0.4091,22,0.0769
+tur,Kisan Market Yard,lightgbm,14,396.6566,5.1720,0.4091,22,-0.0524
+tur,Kisan Market Yard,moving_avg_7,7,340.0519,4.5035,0.7727,22,0.0779
+tur,Kisan Market Yard,moving_avg_7,14,328.6364,4.2137,0.8182,22,0.1281
+tur,Kisan Market Yard,naive,7,368.7727,4.8638,0.7273,22,0.0000
+tur,Kisan Market Yard,naive,14,376.9091,4.8183,0.7273,22,0.0000
+tur,"Mahesh Krushi Utpanna Bazar, Digras",lightgbm,7,418.8636,6.1200,0.4545,22,-0.3496
+tur,"Mahesh Krushi Utpanna Bazar, Digras",lightgbm,14,547.3908,6.8346,0.4783,23,-0.0741
+tur,"Mahesh Krushi Utpanna Bazar, Digras",moving_avg_7,7,370.6169,5.3873,0.7273,22,-0.1941
+tur,"Mahesh Krushi Utpanna Bazar, Digras",moving_avg_7,14,432.3665,5.3624,0.7826,23,0.1516
+tur,"Mahesh Krushi Utpanna Bazar, Digras",naive,7,310.3636,4.6662,0.8182,22,0.0000
+tur,"Mahesh Krushi Utpanna Bazar, Digras",naive,14,509.6087,6.2634,0.6957,23,0.0000
+tur,Morshi,lightgbm,7,162.9851,2.0635,0.8182,22,-0.0653
+tur,Morshi,lightgbm,14,368.7911,4.4775,0.6667,21,-0.0668
+tur,Morshi,moving_avg_7,7,210.9545,2.6942,0.8636,22,-0.3788
+tur,Morshi,moving_avg_7,14,349.5714,4.2194,0.7143,21,-0.0112
+tur,Morshi,naive,7,153.0000,1.9653,0.9091,22,0.0000
+tur,Morshi,naive,14,345.7143,4.2188,0.8095,21,0.0000
+tur,Murtizapur,lightgbm,7,214.1477,2.7152,0.7500,24,0.0630
+tur,Murtizapur,lightgbm,14,318.6768,3.8377,0.7083,24,0.0954
+tur,Murtizapur,moving_avg_7,7,253.3631,3.1790,0.7083,24,-0.1086
+tur,Murtizapur,moving_avg_7,14,358.0655,4.3437,0.7083,24,-0.0164
+tur,Murtizapur,naive,7,228.5417,2.9029,0.7917,24,0.0000
+tur,Murtizapur,naive,14,352.2917,4.2671,0.7500,24,0.0000
+tur,Nagpur,lightgbm,7,233.2254,2.7058,0.7500,24,0.0101
+tur,Nagpur,lightgbm,14,396.7524,4.6573,0.7083,24,0.1782
+tur,Nagpur,moving_avg_7,7,175.9345,2.1898,0.8750,24,0.2533
+tur,Nagpur,moving_avg_7,14,422.1220,4.9938,0.6667,24,0.1257
+tur,Nagpur,naive,7,235.6042,2.8728,0.7500,24,0.0000
+tur,Nagpur,naive,14,482.7917,5.6667,0.6667,24,0.0000
+tur,Nandgaon Khandeshwar,lightgbm,7,351.0596,4.3575,0.7778,18,-0.0472
+tur,Nandgaon Khandeshwar,lightgbm,14,372.8588,4.6956,0.7778,18,0.0433
+tur,Nandgaon Khandeshwar,moving_avg_7,7,309.5714,3.8273,0.8333,18,0.0765
+tur,Nandgaon Khandeshwar,moving_avg_7,14,382.0079,4.7919,0.8889,18,0.0198
+tur,Nandgaon Khandeshwar,naive,7,335.2222,4.1017,0.8333,18,0.0000
+tur,Nandgaon Khandeshwar,naive,14,389.7222,4.8341,0.8889,18,0.0000
+tur,Ner Parasopant,lightgbm,7,252.4810,3.1549,0.7500,16,0.1118
+tur,Ner Parasopant,lightgbm,14,421.2027,5.2855,0.6842,19,-0.0073
+tur,Ner Parasopant,moving_avg_7,7,304.4107,3.7871,0.8750,16,-0.0709
+tur,Ner Parasopant,moving_avg_7,14,412.7895,5.1660,0.7368,19,0.0128
+tur,Ner Parasopant,naive,7,284.2500,3.4721,0.8750,16,0.0000
+tur,Ner Parasopant,naive,14,418.1579,5.0940,0.7895,19,0.0000
+tur,Patur,lightgbm,7,341.0979,4.0402,0.7778,9,-0.5751
+tur,Patur,lightgbm,14,724.3606,8.4034,0.6364,11,-0.5177
+tur,Patur,moving_avg_7,7,352.2698,4.3898,0.7778,9,-0.6267
+tur,Patur,moving_avg_7,14,496.2078,5.9207,0.6364,11,-0.0397
+tur,Patur,naive,7,216.5556,2.5369,0.7778,9,0.0000
+tur,Patur,naive,14,477.2727,5.6691,0.6364,11,0.0000
+tur,Pusad,lightgbm,7,392.1195,4.5992,0.4545,11,-0.1456
+tur,Pusad,lightgbm,14,413.0130,4.8418,0.5000,10,0.1723
+tur,Pusad,moving_avg_7,7,354.0909,4.1631,0.6364,11,-0.0345
+tur,Pusad,moving_avg_7,14,526.2143,6.1169,0.8000,10,-0.0545
+tur,Pusad,naive,7,342.2727,3.9935,0.8182,11,0.0000
+tur,Pusad,naive,14,499.0000,5.8038,0.8000,10,0.0000
+tur,Savner,lightgbm,7,255.1104,3.2429,0.6667,24,-0.1286
+tur,Savner,lightgbm,14,314.5351,3.8055,0.8333,24,0.1140
+tur,Savner,moving_avg_7,7,252.6250,3.1368,0.7083,24,-0.1176
+tur,Savner,moving_avg_7,14,345.4405,4.1636,0.7083,24,0.0269
+tur,Savner,naive,7,226.0417,2.8660,0.7083,24,0.0000
+tur,Savner,naive,14,355.0000,4.2310,0.7083,24,0.0000
+tur,Sindi,lightgbm,7,360.9779,4.5871,0.6000,15,-0.1810
+tur,Sindi,lightgbm,14,392.8350,5.2675,0.6000,15,-0.3138
+tur,Sindi,moving_avg_7,7,352.3810,4.4019,0.6667,15,-0.1528
+tur,Sindi,moving_avg_7,14,339.3333,4.5064,0.8000,15,-0.1349
+tur,Sindi,naive,7,305.6667,3.8069,0.7333,15,0.0000
+tur,Sindi,naive,14,299.0000,3.9743,0.8667,15,0.0000
+tur,Sindi,prophet,7,307.7701,3.7700,0.8667,15,-0.0069
+tur,Sindi,prophet,14,960.5784,10.9322,0.8000,15,-2.2126
+tur,Sindi(Selu),lightgbm,7,176.4769,2.2676,0.8333,24,-0.0318
+tur,Sindi(Selu),lightgbm,14,269.4729,3.2853,0.8696,23,0.1392
+tur,Sindi(Selu),moving_avg_7,7,208.7202,2.6982,0.8333,24,-0.2203
+tur,Sindi(Selu),moving_avg_7,14,325.0932,4.0025,0.8261,23,-0.0385
+tur,Sindi(Selu),naive,7,171.0417,2.1965,0.8333,24,0.0000
+tur,Sindi(Selu),naive,14,313.0435,3.8190,0.8261,23,0.0000
+tur,Sindi(Selu),prophet,7,183.6988,2.3510,1.0000,24,-0.0740
+tur,Sindi(Selu),prophet,14,345.2935,4.2191,0.9130,23,-0.1030
+tur,Telhara,lightgbm,7,207.1750,2.4041,0.7059,17,-0.3976
+tur,Telhara,lightgbm,14,300.1659,3.5678,0.7222,18,0.0521
+tur,Telhara,moving_avg_7,7,191.7647,2.2775,0.8235,17,-0.2937
+tur,Telhara,moving_avg_7,14,361.9048,4.1500,0.6111,18,-0.1429
+tur,Telhara,naive,7,148.2353,1.7539,0.8824,17,0.0000
+tur,Telhara,naive,14,316.6667,3.6463,0.6667,18,0.0000
+tur,Umared,lightgbm,7,312.0671,4.2838,0.7143,21,-0.0328
+tur,Umared,lightgbm,14,414.8570,5.5485,0.8636,22,0.0413
+tur,Umared,moving_avg_7,7,330.7823,4.4495,0.6667,21,-0.0948
+tur,Umared,moving_avg_7,14,426.3636,5.7197,0.7727,22,0.0147
+tur,Umared,naive,7,302.1429,4.1826,0.7143,21,0.0000
+tur,Umared,naive,14,432.7273,5.8369,0.8182,22,0.0000
+tur,Vani,lightgbm,7,369.8417,4.8593,0.6818,22,-0.0933
+tur,Vani,lightgbm,14,484.4687,6.3330,0.7826,23,0.0597
+tur,Vani,moving_avg_7,7,299.0909,3.8910,0.9091,22,0.1158
+tur,Vani,moving_avg_7,14,468.4720,6.0399,0.6522,23,0.0907
+tur,Vani,naive,7,338.2727,4.4018,0.8182,22,0.0000
+tur,Vani,naive,14,515.2174,6.6579,0.6957,23,0.0000
+tur,Varud,lightgbm,7,466.1569,6.2533,0.6154,13,-0.2246
+tur,Varud,lightgbm,14,634.7845,7.8316,0.3636,11,-0.1517
+tur,Varud,moving_avg_7,7,438.6319,5.9396,0.6923,13,-0.1523
+tur,Varud,moving_avg_7,14,626.9351,7.6924,0.6364,11,-0.1374
+tur,Varud,naive,7,380.6538,5.4707,0.7692,13,0.0000
+tur,Varud,naive,14,551.1818,6.9261,0.7273,11,0.0000
+tur,Varud(Rajura Bazar),lightgbm,7,445.1252,5.7846,0.5217,23,-0.2375
+tur,Varud(Rajura Bazar),lightgbm,14,594.3832,7.3871,0.4783,23,-0.2111
+tur,Varud(Rajura Bazar),moving_avg_7,7,406.7391,5.2363,0.6957,23,-0.1308
+tur,Varud(Rajura Bazar),moving_avg_7,14,517.1366,6.4124,0.7826,23,-0.0537
+tur,Varud(Rajura Bazar),naive,7,359.6957,4.6966,0.7826,23,0.0000
+tur,Varud(Rajura Bazar),naive,14,490.7826,6.1320,0.7391,23,0.0000
+tur,Vidarbha (median),lightgbm,7,162.6998,2.0773,0.8333,24,0.1660
+tur,Vidarbha (median),lightgbm,14,251.3185,3.0042,0.7500,24,0.2434
+tur,Vidarbha (median),moving_avg_7,7,185.2723,2.3169,0.8750,24,0.0502
+tur,Vidarbha (median),moving_avg_7,14,334.1399,4.0764,0.7917,24,-0.0059
+tur,Vidarbha (median),naive,7,195.0729,2.5125,0.7917,24,0.0000
+tur,Vidarbha (median),naive,14,332.1667,4.0114,0.7500,24,0.0000
+tur,Vidarbha (median),prophet,7,204.0627,2.6166,0.9583,24,-0.0461
+tur,Vidarbha (median),prophet,14,386.8635,4.7275,0.8333,24,-0.1647
+tur,Wardha,lightgbm,7,199.8704,2.6288,0.7500,24,-0.1743
+tur,Wardha,lightgbm,14,297.0587,3.5667,0.7083,24,0.1258
+tur,Wardha,moving_avg_7,7,247.0387,3.0505,0.7917,24,-0.4514
+tur,Wardha,moving_avg_7,14,386.1161,4.6861,0.7917,24,-0.1363
+tur,Wardha,naive,7,170.2083,2.2091,0.8333,24,0.0000
+tur,Wardha,naive,14,339.7917,4.1096,0.7500,24,0.0000
+tur,Wardha,prophet,7,183.5712,2.3082,1.0000,24,-0.0785
+tur,Wardha,prophet,14,350.7126,4.1952,0.8750,24,-0.0321
+tur,Yavatmal,lightgbm,7,337.3023,4.1210,0.6522,23,0.0576
+tur,Yavatmal,lightgbm,14,409.1883,4.9828,0.6957,23,0.1085
+tur,Yavatmal,moving_avg_7,7,334.0932,4.1369,0.7826,23,0.0666
+tur,Yavatmal,moving_avg_7,14,439.4658,5.3535,0.7826,23,0.0426
+tur,Yavatmal,naive,7,357.9130,4.4210,0.7826,23,0.0000
+tur,Yavatmal,naive,14,459.0000,5.6080,0.6957,23,0.0000
+tur,ZariZamini,lightgbm,14,1932.2912,20.2759,0.0000,1,0.0241
+tur,ZariZamini,moving_avg_7,14,1980.0000,20.7765,0.0000,1,0.0000
+tur,ZariZamini,naive,14,1980.0000,20.7765,0.0000,1,0.0000

@@ -4,8 +4,8 @@ Daily cotton / soybean / tur prices for mandis around Wardha (Vidarbha): collect
 
 ## Status (2026-12-05)
 
-All stages are built, 15 tests pass, and the full pipeline runs end-to-end on **synthetic** data (`python -m mandi.pipeline demo`, ~7 min). It's on GitHub, and the daily job is a Windows scheduled task.
-**Real data is not loaded yet.** Our key is valid, but the public API server (`api.data.gov.in`) returns 502 after authorisation, while the website serves the same data fine (see BUILD_LOG 2026-12-05). Workaround: download CSVs from the website and run `import-csv`, then `transform`.
+**Running on real data.** Full history for 6 districts (2001 → 2026-12-04) was imported from website CSVs. 121 series are backtested and forecast in ~6 min (parallel), and results are in the README and `data/published/`. Headline: no model beats naive on the median, and 7 of 121 series get HOLD today (Wardha: SELL for all three crops). 22 tests pass.
+**Still open:** the public API (`api.data.gov.in`) returns 502 for valid keys, so the daily job can't add new days yet. Until it recovers, refresh by downloading CSVs (README → "Getting the history").
 
 ## Decisions (and why)
 
@@ -21,6 +21,7 @@ All stages are built, 15 tests pass, and the full pipeline runs end-to-end on **
 | 2026-12-05 | LightGBM features/targets on a calendar-daily index | Seasonal markets have month-long gaps; `shift(k)` on a gappy index means k rows, not k days. |
 | 2026-12-05 | LightGBM keeps rows with missing features (native NaN handling, `min_periods` windows); no naive fallback on a NaN feature | The strict version silently turned LightGBM into naive on 97 of 121 real series. |
 | 2026-12-05 | Prophet **anchored** to today's price (uses its predicted change, not its curve level) | Unanchored, it sat ~20 % below the market after a rally (skill −663 %). Still judged against naive in the backtest. |
+| 2026-12-05 | Model series in parallel processes (`N_JOBS` = cores − 1; LightGBM 1 thread each) | Series are independent: 25 min → 6 min on 16 cores. A test checks parallel output equals serial. |
 | 2026-12-05 | Model only the last 10 years (`MODEL_HISTORY_YEARS`) | Older prices are a different regime (MSP, export rules) and slow every fit. Cleaning keeps all history. |
 | 2026-12-05 | **Stop committing `data/mandi.db`**; publish `data/published/*.csv` + `summary.md` daily | The DB is 60+ MB of raw history: committed daily it adds GBs/year and nears GitHub's 100 MB file limit. Small CSVs diff well in git. |
 | 2026-12-04 | ~~Scope: Wardha + Nagpur, Amravati, Yavatmal, Chandrapur districts~~ | The farmer's home mandis plus the big neighbouring Vidarbha markets that set prices. Easy to change in `mandi/config.py`. |
@@ -68,4 +69,6 @@ All stages are built, 15 tests pass, and the full pipeline runs end-to-end on **
 2. ~~GitHub repo + secret~~ done: https://github.com/tejas1d/mandi-price-intelligence (tests green). `MandiDaily` scheduled task registered 2026-12-05 (10:00 daily, runs when logged in, catches up after downtime). Check `data/logs/` after the first run.
 3. Telegram bot via @BotFather; add the token and chat id.
 4. Deploy the dashboard on Streamlit Community Cloud: make it read `data/published/` (plus a published recent-prices CSV) when `data/mandi.db` is absent.
-5. Ideas once real data exists: pool LightGBM across markets; add arrivals volume and MSP as features; per-crop thresholds.
+5. **Fix the winner's curse:** pick each series' model on the older 12 cutoffs and report skill / gate HOLD on the newer 12, so a lucky model can't trigger HOLD.
+6. Backtest weekly, forecast daily: backtest results barely change day to day.
+7. Ideas: pool LightGBM across markets; add arrivals volume and MSP as features; per-crop thresholds.
