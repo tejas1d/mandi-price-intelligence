@@ -2,6 +2,7 @@
 
 Two load patterns:
   backfill  - one-off history: every (district, commodity) pair, all dates.
+  import-csv - a CSV downloaded from the website (works when the API is down).
   daily     - incremental: the last N days, per (date, district). Re-fetching a
               few overlapping days catches late uploads and days missed when the
               API was down; the upsert makes the overlap harmless.
@@ -154,3 +155,21 @@ def daily(client: DataGovClient, conn, days: int = 7, end: date | None = None,
                           "Arrival_Date": d.strftime("%d/%m/%Y")},
                          f"daily_{d.isoformat()}_{district}"))
     return _run_jobs(client, conn, jobs, "daily", True)
+
+
+def import_csv(conn, path) -> dict:
+    """Load a CSV downloaded from the data.gov.in website (Data tab ->
+    Preview & Download -> Download). Same records as the API, so it goes
+    through the same normaliser and the same idempotent upsert. Useful when
+    the public API is down, and for one-off history backfills."""
+    import csv
+    from pathlib import Path
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    with open(Path(path), newline="", encoding="utf-8-sig") as f:
+        records = list(csv.DictReader(f))
+    rows = [r for r in (normalize_record(x, now) for x in records) if r]
+    rows = [r for r in rows if _canon(r["commodity"]) in TARGET_COMMODITIES]
+    n = db.upsert_raw(conn, rows)
+    db.log_fetch(conn, now, "csv", json.dumps({"file": Path(path).name}), n, "ok")
+    print(f"  {Path(path).name}: {len(records)} records, {n} kept (our crops)")
+    return {"records": len(records), "kept": n}

@@ -169,6 +169,30 @@ def test_naive_skill_is_zero_and_lightgbm_runs():
     assert pred[1] <= pred[0] <= pred[2]
 
 
+# ---------- CSV import (real format, copied from the data.gov.in preview 2026-12-05) ----------
+REAL_CSV = """Arrival Date,Commodity,Commodity Code,District,Grade,Market,Max Price,Min Price,Modal Price,State,Variety
+01/08/2026,Red gram/Arhar/Tur(whole),49,Wardha,Non-FAQ,APMC Arvi,7850,6500,7400,Maharashtra,Other
+05/08/2026,Red gram/Arhar/Tur(whole),49,Wardha,Non-FAQ,APMC Arvi,7820,6500,7400,Maharashtra,Other
+01/08/2026,Bengal Gram(Gram)(Whole),6,Wardha,FAQ,APMC Arvi,6150,5890,5900,Maharashtra,Other
+"""
+
+
+def test_import_csv_real_format(tmp_path):
+    f = tmp_path / "wardha.csv"
+    f.write_text("﻿" + REAL_CSV, encoding="utf-8")       # Excel-style BOM
+    conn = db.connect(tmp_path / "t.db")
+    stats = ingest.import_csv(conn, f)
+    assert stats == {"records": 3, "kept": 2}                  # Bengal gram dropped
+    raw = db.read_table(conn, "raw_prices")
+    assert set(raw["arrival_date"]) == {"2026-08-01", "2026-08-05"}
+    assert raw["modal_price"].tolist() == [7400.0, 7400.0]
+    out, _ = clean.clean_raw(raw)
+    assert set(out["market"]) == {"Arvi", config.REGION_MARKET}  # "APMC " stripped
+    assert set(out["crop"]) == {"tur"}
+    assert ingest.import_csv(conn, f)["kept"] == 2              # re-import: no duplicates
+    assert len(db.read_table(conn, "raw_prices")) == 2
+
+
 # ---------- whole pipeline ----------
 def test_transform_on_empty_database_does_not_crash(tmp_path):
     # The first scheduled run may happen while the API is down: no raw rows at all.

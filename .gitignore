@@ -21,3 +21,6 @@ data/logs/
 .ipynb_checkpoints/
 Thumbs.db
 .DS_Store
+
+# CSVs downloaded from the data.gov.in website (raw input, regenerable)
+data/import/
