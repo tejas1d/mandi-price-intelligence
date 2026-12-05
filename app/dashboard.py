@@ -194,6 +194,164 @@ best14 = f_all[(f_all["model"] == sig["best_model"])
                & (f_all["horizon"] == config.SIGNAL_HORIZON)]
 lo14, hi14 = (best14["lo"].iloc[0], best14["hi"].iloc[0]) if len(best14) else (None, None)
 
+def forecast_path(m: str, model: str) -> pd.DataFrame:
+    """One row per future day for market m: from its last real price to the
+    14-day forecast, straight lines between the model's 7- and 14-day points
+    (so hovering any future day reads a value). Falls back to the market's
+    best model if the chosen one didn't run there (e.g. Prophet)."""
+    s = crop_sig[crop_sig["market"] == m]
+    f = fc[(fc["crop"] == crop) & (fc["market"] == m)] if not fc.empty else fc
+    if s.empty or f.empty:
+        return pd.DataFrame()
+    s = s.iloc[0]
+    if model not in set(f["model"]):
+        model = s["best_model"]
+    f = f[f["model"] == model].sort_values("horizon")
+    pts = pd.DataFrame({"date": [s["as_of"]] + list(f["target_date"]),
+                        "yhat": [s["last_price"]] + list(f["yhat"]),
+                        "lo": [s["last_price"]] + list(f["lo"]),
+                        "hi": [s["last_price"]] + list(f["hi"])}).set_index("date")
+    daily = pts.resample("D").mean().interpolate("time")
+    daily["step"] = (daily.index - s["as_of"]).days
+    daily["key"] = daily.index.isin(pts.index[1:])      # the real 7/14-day points
+    return daily.reset_index()
+
+
+def _dt(t) -> alt.DateTime:
+    t = pd.Timestamp(t)
+    return alt.DateTime(year=t.year, month=t.month, date=t.day)
+
+
+def price_chart(markets: list, days_back, model: str, show_fc: bool = True,
+                height: int = 420) -> alt.LayerChart:
+    """Past prices as solid lines, the next 14 days as a shaded 'future' zone with
+    dashed forecast lines (and the likely range for your market). Hover anywhere,
+    past or future, to read every market's price that day."""
+    labels = {m: market_label(m).replace(".", "") for m in markets}
+    domain = [labels[m] for m in markets]
+    color = alt.Scale(domain=domain, range=SERIES[:len(domain)])
+    legend = alt.Legend(orient="top", title=None, symbolType="stroke",
+                        symbolStrokeWidth=3, symbolOpacity=1) if len(markets) > 1 else None
+
+    hist = prices[(prices["crop"] == crop) & prices["market"].isin(markets)].copy()
+    start = latest_day - pd.Timedelta(days=days_back) if days_back else hist["date"].min()
+    hist = hist[hist["date"] >= start]
+    hist["series"] = hist["market"].map(labels)
+    hist = hist.rename(columns={"modal_price": "price"})[["date", "series", "price"]]
+    # Break the line where a market went quiet for over a week (off-season):
+    # a straight line across a 4-month gap would draw prices that never existed.
+    hist = hist.sort_values(["series", "date"])
+    hist["seg"] = hist.groupby("series")["date"].diff().gt(pd.Timedelta(days=7)) \
+        .groupby(hist["series"]).cumsum()
+
+    fut = pd.DataFrame(columns=["date", "yhat", "lo", "hi", "step", "key", "series"])
+    if show_fc:
+        paths = []
+        for m in markets:
+            p = forecast_path(m, model)
+            if len(p):
+                p["series"] = labels[m]
+                paths.append(p)
+        if paths:
+            fut = pd.concat(paths, ignore_index=True)
+    end = latest_day + pd.Timedelta(days=config.SIGNAL_HORIZON)
+    if len(fut):
+        end = max(end, fut["date"].max())
+    span = end - start
+    right = end + max(pd.Timedelta(days=1), span * 0.02)
+
+    short = span <= pd.Timedelta(days=200)
+    x = alt.X("date:T", title=None,
+              scale=alt.Scale(domain=[_dt(start), _dt(right)]),
+              axis=alt.Axis(format="%d %b" if short else "%b %Y", grid=False,
+                            tickCount=8, labelOverlap=True))
+    y = alt.Y("price:Q", title="₹ per quintal", scale=alt.Scale(zero=False),
+              axis=alt.Axis(format=",.0f", gridOpacity=0.3))
+    hover = alt.selection_point(nearest=True, on="pointerover", fields=["date"],
+                                empty=False, clear="pointerout")
+    # Shift+wheel zooms; a plain wheel keeps scrolling the page.
+    zoom = alt.selection_interval(bind="scales", encodings=["x"],
+                                  zoom="wheel![event.shiftKey]")
+
+    # --- the future zone, drawn first so everything sits on top of it
+    zone = pd.DataFrame({"a": [latest_day], "b": [end],
+                         "t": [f"Next {config.SIGNAL_HORIZON} days (forecast)"],
+                         "n": [f"Latest prices · {nice_date(latest_day)}"]})
+    zc = alt.Chart(zone)
+    layers = []
+    if show_fc:
+        layers += [
+            zc.mark_rect(color=SERIES[0], opacity=0.07, clip=True).encode(x="a:T", x2="b:T"),
+            # Anchored at the zone's right edge and growing leftwards, so it is
+            # never cut off however narrow the zone is on screen.
+            zc.mark_text(align="right", baseline="top", dx=-4, dy=6, fontWeight="bold",
+                         color=MUTED, clip=True).encode(x="b:T", y=alt.value(0), text="t:N")]
+    layers += [
+        zc.mark_rule(color=MUTED, strokeDash=[2, 3]).encode(x="a:T"),
+        zc.mark_text(align="right", baseline="top", dx=-6, dy=24 if show_fc else 6,
+                     color=MUTED, clip=True).encode(x="a:T", y=alt.value(0), text="n:N")]
+
+    # --- the past
+    base = alt.Chart(hist).encode(x=x)
+    layers.append(base.mark_line(strokeWidth=2, clip=True).encode(
+        y=y, color=alt.Color("series:N", scale=color, legend=legend), detail="seg:N"))
+
+    # --- the future
+    if len(fut):
+        main = fut[fut["series"] == labels[markets[0]]]
+        fb = alt.Chart(fut).encode(x="date:T", color=alt.Color("series:N", scale=color))
+        layers += [
+            alt.Chart(main).mark_area(opacity=0.2, clip=True).encode(
+                x="date:T", y="lo:Q", y2="hi:Q",
+                color=alt.Color("series:N", scale=color)),
+            fb.mark_line(strokeWidth=2.5, strokeDash=[6, 4], clip=True).encode(y="yhat:Q"),
+            alt.Chart(fut[fut["key"]]).mark_point(size=70, filled=True, clip=True).encode(
+                x="date:T", y="yhat:Q", color=alt.Color("series:N", scale=color))]
+        tip = main[main["key"]].tail(1).copy()
+        if len(tip):
+            last_real = main["yhat"].iloc[0]
+            tip["t"] = tip["yhat"].map(inr) + tip["yhat"].map(
+                lambda v: f" ({v / last_real - 1:+.1%})")
+            layers.append(alt.Chart(tip).mark_text(
+                align="right", dy=-14, fontWeight="bold", fontSize=13, clip=True,
+                color=SERIES[0]).encode(x="date:T", y="yhat:Q", text="t:N"))
+
+    # --- hover: one row per day, past and future, each market's price as text
+    wide = hist.pivot_table(index="date", columns="series", values="price") \
+        .apply(lambda col: col.map(lambda v: "" if pd.isna(v) else inr(v)))
+    if len(fut):
+        ft = fut[fut["step"] > 0].copy()
+        ft["txt"] = ft.apply(lambda r: f"{inr(r['yhat'])} forecast "
+                                       f"({inr(r['lo'])}–{inr(r['hi'])})", axis=1)
+        wf = ft.pivot_table(index="date", columns="series", values="txt", aggfunc="first")
+        wide = wide.reindex(index=wide.index.union(wf.index))
+        for col in wf.columns:
+            if col not in wide:
+                wide[col] = ""
+            later = wf.index[wf.index > hist.loc[hist["series"] == col, "date"].max()] \
+                if (hist["series"] == col).any() else wf.index
+            wide.loc[later, col] = wf.loc[later, col]
+    wide = wide.reindex(columns=domain).fillna("") \
+        .apply(lambda col: col.replace("", "no report")).reset_index()
+    layers.append(alt.Chart(wide).mark_rule(color=MUTED, strokeWidth=1).encode(
+        x="date:T",
+        opacity=alt.condition(hover, alt.value(0.7), alt.value(0)),
+        tooltip=[alt.Tooltip("date:T", title="Date", format="%a %d %b %Y")]
+        + [alt.Tooltip(field=lab, type="nominal", title=lab) for lab in domain]
+    ).add_params(hover))
+    layers.append(base.mark_point(size=70, filled=True, stroke="white", strokeWidth=2,
+                                  clip=True).encode(
+        y="price:Q", color=alt.Color("series:N", scale=color),
+        opacity=alt.condition(hover, alt.value(1), alt.value(0))))
+    if len(fut):
+        layers.append(alt.Chart(fut[fut["step"] > 0]).mark_point(
+            size=70, filled=True, stroke="white", strokeWidth=2, clip=True).encode(
+            x="date:T", y="yhat:Q", color=alt.Color("series:N", scale=color),
+            opacity=alt.condition(hover, alt.value(1), alt.value(0))))
+
+    return alt.layer(*layers).add_params(zoom).properties(height=height)
+
+
 tab_advice, tab_chart, tab_compare, tab_acc, tab_about = st.tabs(
     ["📋 Today's advice", "📈 Price chart", "🏪 Compare markets",
      "🎯 How good are the forecasts?", "ℹ️ About the data"])
@@ -222,6 +380,13 @@ with tab_advice:
     m3.metric("Forecast track record", level,
               help=level_text + f" Best method here: {MODEL_LABEL.get(sig['best_model'])}.")
     st.caption(f"**Track record: {level}.** {level_text}")
+
+    st.markdown(f"##### Last 6 weeks and the next {config.SIGNAL_HORIZON} days")
+    st.altair_chart(price_chart([market], max(45, stale + 30), sig["best_model"], height=280),
+                    width="stretch")
+    st.caption(f"Forecast by **{MODEL_LABEL.get(sig['best_model'])}**, the method with the "
+               "best track record here. Hover the shaded zone to read any future day; "
+               "the *Price chart* tab has more history and other markets.")
 
     # ---- calculator
     st.subheader("🧮 What does it mean for you?")
@@ -266,8 +431,8 @@ with tab_advice:
 
 # ================================================================ 2. chart
 with tab_chart:
-    rng = st.pills("Time range", list(RANGES), default="6 months", key="range") \
-        or "6 months"
+    rng = st.pills("Time range", list(RANGES), default="3 months", key="range") \
+        or "3 months"
     b, c = st.columns([3, 2])
     compare = b.multiselect(
         "Compare with (up to 3 markets)", [m for m in options if m != market],
@@ -282,89 +447,12 @@ with tab_chart:
                            + (" ★ best here" if m == sig["best_model"] else ""),
                            disabled=not show_fc)
 
-    shown = [market] + compare
-    labels = {m: market_label(m).replace(".", "") for m in shown}
-    hist = prices[(prices["crop"] == crop) & prices["market"].isin(shown)].copy()
-    if RANGES[rng]:
-        hist = hist[hist["date"] >= latest_day - pd.Timedelta(days=RANGES[rng])]
-    hist["series"] = hist["market"].map(labels)
-    hist = hist.rename(columns={"modal_price": "price"})[["date", "series", "price"]]
-    # Break the line where a market went quiet for over a week (off-season):
-    # a straight line across a 4-month gap would draw prices that never existed.
-    hist = hist.sort_values(["series", "date"])
-    hist["seg"] = hist.groupby("series")["date"].diff().gt(pd.Timedelta(days=7)) \
-        .groupby(hist["series"]).cumsum()
-
-    domain = [labels[m] for m in shown]
-    color = alt.Scale(domain=domain, range=SERIES[:len(domain)])
-    legend = alt.Legend(orient="top", title=None, symbolType="stroke",
-                        symbolStrokeWidth=3, symbolOpacity=1) if len(shown) > 1 else None
-    short = RANGES[rng] is not None and RANGES[rng] <= 182
-    x = alt.X("date:T", title=None,
-              axis=alt.Axis(format="%d %b" if short else "%b %Y", grid=False,
-                            tickCount=8, labelOverlap=True))
-    y_scale = alt.Scale(zero=False)
-    hover = alt.selection_point(nearest=True, on="pointerover", fields=["date"],
-                                empty=False, clear="pointerout")
-    # Shift+wheel zooms; a plain wheel keeps scrolling the page.
-    zoom = alt.selection_interval(bind="scales", encodings=["x"],
-                                  zoom="wheel![event.shiftKey]")
-
-    base = alt.Chart(hist).encode(x=x)
-    lines = base.mark_line(strokeWidth=2).encode(
-        y=alt.Y("price:Q", title="₹ per quintal", scale=y_scale,
-                axis=alt.Axis(format=",.0f", gridOpacity=0.3)),
-        color=alt.Color("series:N", scale=color, legend=legend),
-        detail="seg:N")
-    dots = base.mark_point(size=70, filled=True, stroke="white", strokeWidth=2).encode(
-        y="price:Q", color=alt.Color("series:N", scale=color),
-        opacity=alt.condition(hover, alt.value(1), alt.value(0)))
-    # One row per day with each market's price as text, so a market that didn't
-    # trade that day reads "no report" instead of NaN.
-    wide = hist.pivot_table(index="date", columns="series", values="price")
-    wide = wide.reindex(columns=domain).apply(
-        lambda col: col.map(lambda v: "no report" if pd.isna(v) else inr(v)))
-    wide = wide.reset_index()
-    rule = alt.Chart(wide).mark_rule(color=MUTED, strokeWidth=1).encode(
-        x="date:T",
-        opacity=alt.condition(hover, alt.value(0.7), alt.value(0)),
-        tooltip=[alt.Tooltip("date:T", title="Date", format="%d %b %Y")]
-        + [alt.Tooltip(field=lab, type="nominal", title=lab) for lab in domain]
-    ).add_params(hover)
-    layers = [lines, rule, dots]
-
-    if show_fc:
-        f = f_all[f_all["model"] == fc_model].sort_values("horizon")
-        last = hist[hist["series"] == labels[market]].sort_values("date").tail(1)
-        if len(f) and len(last):
-            start = pd.DataFrame({"date": [last["date"].iloc[0]],
-                                  "yhat": [last["price"].iloc[0]],
-                                  "lo": [last["price"].iloc[0]],
-                                  "hi": [last["price"].iloc[0]]})
-            ff = pd.concat([start, f.rename(columns={"target_date": "date"})
-                            [["date", "yhat", "lo", "hi"]]], ignore_index=True)
-            ff["series"] = labels[market]
-            fb = alt.Chart(ff).encode(x="date:T", color=alt.Color("series:N", scale=color))
-            layers = [fb.mark_area(opacity=0.18).encode(y="lo:Q", y2="hi:Q",
-                                                         tooltip=[
-                alt.Tooltip("date:T", title="Forecast for", format="%d %b %Y"),
-                alt.Tooltip("yhat:Q", title="Expected", format=",.0f"),
-                alt.Tooltip("lo:Q", title="Low end", format=",.0f"),
-                alt.Tooltip("hi:Q", title="High end", format=",.0f")])] + layers + [
-                fb.mark_line(strokeWidth=2, strokeDash=[6, 4]).encode(y="yhat:Q"),
-                fb.mark_point(size=60, filled=True).encode(y="yhat:Q")]
-            today = pd.DataFrame({"date": [last["date"].iloc[0]], "t": ["forecast →"]})
-            tb = alt.Chart(today).encode(x="date:T")
-            layers += [tb.mark_rule(color=MUTED, strokeDash=[2, 3]),
-                       tb.mark_text(align="left", dx=4, dy=-6, color=MUTED,
-                                    baseline="top").encode(y=alt.value(0), text="t:N")]
-
-    chart = alt.layer(*layers).add_params(zoom).properties(height=420)
-    st.altair_chart(chart, width="stretch")
-    st.caption("Hover to read prices on any day · **Shift + scroll** on the chart to "
-               "zoom, drag to pan, double-click to reset. Dashed line and shaded band = the forecast "
-               "and its likely range (80 %). Gaps are days the market didn't report "
-               "(Sundays, holidays, off-season).")
+    st.altair_chart(price_chart([market] + compare, RANGES[rng], fc_model, show_fc),
+                    width="stretch")
+    st.caption("The **shaded zone on the right is the future**: dashed lines are the forecast "
+               "for the next 14 days, the band is its likely range (80 %). Hover anywhere, "
+               "past or future, to read prices · **Shift + scroll** to zoom, drag to pan, "
+               "double-click to reset · gaps are days a market didn't report.")
 
 # ================================================================ 3. compare
 with tab_compare:
