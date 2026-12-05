@@ -18,6 +18,7 @@ Set-Location $root
 New-Item -ItemType Directory -Force data\logs | Out-Null
 $log = Join-Path $root "data\logs\run_$(Get-Date -Format yyyy-MM-dd).log"
 $env:PYTHONIOENCODING = "utf-8"
+$env:PYTHONUNBUFFERED = "1"   # write log lines as they happen, not all at exit
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8   # decode piped output (rupee sign, emoji) correctly
 
 function Invoke-Logged([string]$commandLine) {

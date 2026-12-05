@@ -1,8 +1,14 @@
-"""Streamlit dashboard.  Run:  streamlit run app/dashboard.py"""
+"""Streamlit dashboard.  Run:  streamlit run app/dashboard.py
 
+Built for a farmer first: the decision in plain words at the top, then the
+evidence (price chart, nearby markets, how good the forecasts have been) for
+anyone who wants to check it.
+"""
+
+import re
 import sqlite3
-from contextlib import closing
 import sys
+from contextlib import closing
 from pathlib import Path
 
 import altair as alt
@@ -14,7 +20,84 @@ from mandi import config  # noqa: E402
 
 st.set_page_config(page_title="Mandi Price Intelligence", page_icon="🌾", layout="wide")
 
+# ---------------------------------------------------------------- vocabulary
+CROP_LABEL = {"cotton": "Cotton (कापूस)", "soybean": "Soybean (सोयाबीन)",
+              "tur": "Tur / Arhar (तूर)"}
+MODEL_LABEL = {"naive": "Price stays the same (baseline)",
+               "moving_avg_7": "7-day average",
+               "lightgbm": "Machine learning (LightGBM)",
+               "prophet": "Seasonal trend (Prophet)"}
+REGION_LABEL = "All Vidarbha (typical price)"
+RANGES = {"1 month": 30, "3 months": 91, "6 months": 182, "1 year": 365,
+          "3 years": 1095, "All": None}
 
+# Reference palette (dataviz skill), light and dark steps of the same hues.
+# Colour follows the market, never its rank: slot 1 is always "your market".
+DARK = getattr(getattr(st.context, "theme", None), "type", "light") == "dark"
+SERIES = (["#338ced", "#e76624", "#00a888", "#9887ef"] if DARK
+          else ["#257de0", "#f47230", "#00b894", "#6a4ce2"])
+POS, NEG = ("#338ced", "#eb6263") if DARK else ("#257de0", "#ec4647")
+MUTED = "#9c9c9c" if DARK else "#8a8a8a"
+
+
+def inr(x: float) -> str:
+    """₹ with Indian digit grouping: 123456 -> ₹1,23,456."""
+    if pd.isna(x):
+        return "–"
+    s = str(int(round(abs(x))))
+    if len(s) > 3:
+        head, tail = s[:-3], s[-3:]
+        s = re.sub(r"(\d)(?=(\d\d)+$)", r"\1,", head) + "," + tail
+    return ("−" if x < 0 else "") + "₹" + s
+
+
+def nice_date(d) -> str:
+    return pd.Timestamp(d).strftime("%-d %b %Y") if sys.platform != "win32" \
+        else pd.Timestamp(d).strftime("%#d %b %Y")
+
+
+def market_label(m: str) -> str:
+    return REGION_LABEL if m == config.REGION_MARKET else m
+
+
+def trust(skill: float, model: str) -> tuple[str, str]:
+    """Plain-language track record of the best model on this market."""
+    if model == "naive" or skill <= 0:
+        return "None", ("No forecast here has beaten simply assuming today's price "
+                        "stays the same. Treat any prediction as a guess.")
+    if skill < config.MIN_SKILL:
+        return "Weak", (f"Forecasts were only {skill:.0%} more accurate than assuming "
+                        "today's price stays the same.")
+    if skill < 0.10:
+        return "Some", (f"Forecasts were {skill:.0%} more accurate than assuming "
+                        "today's price stays the same.")
+    return "Good", (f"Forecasts were {skill:.0%} more accurate than assuming "
+                    "today's price stays the same.")
+
+
+def advice(sig: pd.Series) -> tuple[str, str]:
+    """(headline, one-sentence reason) in farmer's words; same rule as decide()."""
+    ch, skill, model = sig["expected_change"], sig["skill"], sig["best_model"]
+    if sig["signal"] == "HOLD":
+        return ("Consider waiting 2 weeks",
+                f"Prices are expected to rise about {ch:.0%}, more than the "
+                "~3 % it costs to store the crop, and forecasts for this market "
+                "have a good track record.")
+    if model == "naive" or skill < config.MIN_SKILL:
+        return ("Sell now",
+                "Prices here are hard to predict. Our forecasts haven't done better "
+                "than assuming today's price, so waiting would be a gamble.")
+    if ch <= -config.HOLD_THRESHOLD:
+        return ("Sell now", f"Prices are expected to fall about {-ch:.0%} over the "
+                            "next 2 weeks.")
+    if abs(ch) < 0.005:
+        return ("Sell now", "Prices are expected to stay about the same over the next "
+                            "2 weeks, so storing the crop would only cost you money.")
+    return ("Sell now", f"Only a {ch:+.1%} change is expected: less than the ~3 % "
+                        "it costs to store the crop for 2 weeks.")
+
+
+# ---------------------------------------------------------------- data
 def has_data(path: Path) -> bool:
     if not path.exists():
         return False
@@ -27,124 +110,433 @@ def has_data(path: Path) -> bool:
 def load(path: str, _mtime: float) -> dict[str, pd.DataFrame]:
     with closing(sqlite3.connect(path)) as c:
         names = [r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'")]
-        return {n: pd.read_sql(f"SELECT * FROM {n}", c) for n in names
-                if n in ("prices_clean", "forecasts", "backtest", "signals",
-                         "cleaning_report", "run_info")}
+        d = {n: pd.read_sql(f"SELECT * FROM {n}", c) for n in names
+             if n in ("prices_clean", "forecasts", "backtest", "signals",
+                      "cleaning_report", "run_info")}
+    d["prices_clean"]["date"] = pd.to_datetime(d["prices_clean"]["date"])
+    for t, cols in (("signals", ["as_of"]), ("forecasts", ["as_of", "target_date"])):
+        if t in d:
+            for col in cols:
+                d[t][col] = pd.to_datetime(d[t][col])
+    return d
 
 
-# ---------- choose data source ----------
 sources = {}
 if has_data(config.DB_PATH):
-    sources["Real data (data.gov.in)"] = config.DB_PATH
+    sources["Real prices (data.gov.in)"] = config.DB_PATH
 if has_data(config.DEMO_DB_PATH):
-    sources["Synthetic demo data"] = config.DEMO_DB_PATH
+    sources["Synthetic demo"] = config.DEMO_DB_PATH
 if not sources:
-    st.error("No data yet. Run `python -m mandi.pipeline backfill` then "
-             "`python -m mandi.pipeline transform` (or `... demo` to try it out).")
+    st.error("No data yet. Run `python -m mandi.pipeline import-csv data\\import` (or "
+             "`backfill`), then `python -m mandi.pipeline transform`.")
     st.stop()
 
-st.sidebar.title("🌾 Mandi Price Intelligence")
-src_name = st.sidebar.radio("Data source", list(sources))
+with st.sidebar:
+    st.markdown("### 🌾 Mandi Price Intelligence")
+    st.caption("Should you sell today, or wait two weeks? Daily advice from "
+               "government mandi prices, with the evidence behind it.")
+    src_name = st.radio("Data", list(sources), help="The demo uses made-up prices.")
+    st.divider()
+    st.markdown("**How to use**\n1. Pick your crop and market.\n2. Read the advice.\n"
+                "3. Try the calculator with your own quantity.\n4. Check the other tabs "
+                "if you want to see why.")
+    st.divider()
+    st.caption("A learning project, not financial advice. Prices: Agmarknet via "
+               "data.gov.in, in ₹ per quintal (100 kg).")
+
 path = sources[src_name]
 d = load(str(path), path.stat().st_mtime)
-is_demo = path == config.DEMO_DB_PATH
-if is_demo:
-    st.warning("⚠️ **DEMO MODE: synthetic prices, not real market data.** "
-               "Use it to explore the app; never use it for decisions.")
-
-prices = d["prices_clean"].assign(date=lambda x: pd.to_datetime(x["date"]))
+prices = d["prices_clean"]
 signals = d.get("signals", pd.DataFrame())
 fc = d.get("forecasts", pd.DataFrame())
 bt = d.get("backtest", pd.DataFrame())
+run_info = dict(zip(d["run_info"]["key"], d["run_info"]["value"])) if "run_info" in d else {}
+if signals.empty:
+    st.warning("Prices are loaded but no forecasts yet. Run "
+               "`python -m mandi.pipeline transform`.")
+    st.stop()
+latest_day = prices["date"].max()
 
-crop = st.sidebar.selectbox("Crop", sorted(prices["crop"].unique()),
-                            format_func=str.title)
-markets = sorted(prices.loc[prices["crop"] == crop, "market"].unique(),
-                 key=lambda m: (m != config.REGION_MARKET, m))
-market = st.sidebar.selectbox("Market", markets)
-days_back = st.sidebar.slider("History shown (days)", 30, 1000, 120, step=30)
+# ---------------------------------------------------------------- header + pickers
+st.title("Should I sell today, or wait?")
+st.caption(f"Prices up to **{nice_date(latest_day)}** · advice refreshed "
+           f"{run_info.get('transformed_at', '?')[:16].replace('T', ' ')} UTC · "
+           f"{len(signals)} crop-market pairs tracked across 6 Vidarbha districts")
+if path == config.DEMO_DB_PATH:
+    st.warning("⚠️ **Demo mode: these prices are made up.** Use it to explore, "
+               "never for real decisions.")
 
-st.title(f"{crop.title()} · {market}")
-st.caption("Modal price in ₹ per quintal (100 kg). Source: Agmarknet via data.gov.in.")
+crops = [c for c in CROP_LABEL if c in set(signals["crop"])]
+c1, c2 = st.columns([3, 2])
+with c1:
+    crop = st.segmented_control("Your crop", crops, format_func=lambda c: CROP_LABEL[c],
+                                default=crops[0], key="crop") or crops[0]
 
-# ---------- signal ----------
-sig = signals[(signals["crop"] == crop) & (signals["market"] == market)] \
-    if not signals.empty else pd.DataFrame()
-if sig.empty:
-    st.info("No forecast for this market (not enough recent history). "
-            f"A market needs {config.MIN_HISTORY_DAYS}+ reported days.")
-else:
-    s = sig.iloc[0]
-    callout = st.warning if s["signal"] == "HOLD" else st.success
-    callout(f"### {'🟡 HOLD' if s['signal'] == 'HOLD' else '🟢 SELL NOW'}\n{s['reason']}")
-    c1, c2, c3 = st.columns(3)
-    c1.metric(f"Last price ({s['as_of']})", f"₹{s['last_price']:,.0f}")
-    c2.metric(f"{s['horizon']}-day forecast", f"₹{s['forecast_price']:,.0f}",
-              f"{s['expected_change']:+.1%}")
-    c3.metric("Best model", s["best_model"], f"skill {s['skill']:+.0%} vs naive")
+crop_sig = signals[signals["crop"] == crop]
+dist_of = dict(zip(crop_sig["market"], crop_sig["district"]))
+home = [m for m in crop_sig["market"] if dist_of.get(m) == config.HOME_DISTRICT]
+options = ([config.REGION_MARKET] if config.REGION_MARKET in dist_of else []) + \
+    sorted(home) + sorted(m for m in dist_of if m not in home and m != config.REGION_MARKET)
+if st.session_state.get("market") not in options:
+    st.session_state["market"] = config.HOME_DISTRICT if config.HOME_DISTRICT in options \
+        else options[0]
+with c2:
+    market = st.selectbox(
+        "Your market", options, key="market",
+        format_func=lambda m: market_label(m) if m == config.REGION_MARKET
+        else f"{m}  ·  {dist_of.get(m, '')} district",
+        help="Type to search. Markets are listed if they reported recently enough "
+             "to forecast.")
 
-# ---------- chart ----------
-hist = prices[(prices["crop"] == crop) & (prices["market"] == market)]
-hist = hist[hist["date"] >= hist["date"].max() - pd.Timedelta(days=days_back)]
-layers = [alt.Chart(hist).mark_line(color="#4c78a8").encode(
-    x=alt.X("date:T", title=None),
-    y=alt.Y("modal_price:Q", title="₹ / quintal", scale=alt.Scale(zero=False)),
-    tooltip=["date:T", alt.Tooltip("modal_price:Q", format=",.0f"), "n_rows:Q"])]
-if not fc.empty:
-    f = fc[(fc["crop"] == crop) & (fc["market"] == market)].copy()
-    if not f.empty:
-        f["target_date"] = pd.to_datetime(f["target_date"])
-        models = st.multiselect("Forecast models", sorted(f["model"].unique()),
-                                default=[m for m in [sig.iloc[0]["best_model"] if not sig.empty
-                                                     else None, "naive"] if m])
-        f = f[f["model"].isin(models)]
-        anchor = hist.sort_values("date").tail(1)
-        if not anchor.empty and not f.empty:
-            starts = pd.DataFrame([{"model": m, "target_date": anchor["date"].iloc[0],
-                                    "yhat": anchor["modal_price"].iloc[0],
-                                    "lo": anchor["modal_price"].iloc[0],
-                                    "hi": anchor["modal_price"].iloc[0]} for m in models])
-            f = pd.concat([starts, f], ignore_index=True)
-            palette = alt.Scale(domain=["naive", "moving_avg_7", "lightgbm", "prophet"],
-                                range=["#9e9e9e", "#2ca02c", "#ff7f0e", "#d62728"])
-            base = alt.Chart(f).encode(x="target_date:T",
-                                       color=alt.Color("model:N", scale=palette))
-            layers += [base.mark_area(opacity=0.15).encode(y="lo:Q", y2="hi:Q"),
-                       base.mark_line(strokeDash=[5, 3], point=True).encode(
-                           y="yhat:Q", tooltip=["model", "target_date:T",
-                                                alt.Tooltip("yhat:Q", format=",.0f")])]
-st.altair_chart(alt.layer(*layers).properties(height=380), width="stretch")
-st.caption("Shaded band = 80 % prediction interval.")
+sig = crop_sig[crop_sig["market"] == market].iloc[0]
+f_all = fc[(fc["crop"] == crop) & (fc["market"] == market)] if not fc.empty else fc
+best14 = f_all[(f_all["model"] == sig["best_model"])
+               & (f_all["horizon"] == config.SIGNAL_HORIZON)]
+lo14, hi14 = (best14["lo"].iloc[0], best14["hi"].iloc[0]) if len(best14) else (None, None)
 
-# ---------- backtest ----------
-st.subheader("How good are the forecasts? (rolling-origin backtest)")
-b = bt[(bt["crop"] == crop) & (bt["market"] == market)] if not bt.empty else bt
-if b.empty:
-    st.write("No backtest for this series.")
-else:
-    show = b[["model", "horizon", "mae", "mape", "coverage", "skill", "n"]].copy()
-    show.columns = ["Model", "Horizon (days)", "MAE (₹)", "MAPE %", "80% band coverage",
-                    "Skill vs naive", "Forecasts tested"]
-    st.dataframe(show.sort_values(["Horizon (days)", "MAE (₹)"]).style.format({
-        "MAE (₹)": "{:,.0f}", "MAPE %": "{:.2f}", "80% band coverage": "{:.0%}",
-        "Skill vs naive": "{:+.0%}"}), hide_index=True, width="stretch")
-    st.caption("Skill > 0 means the model beat the naive 'price stays the same' "
-               "forecast. HOLD is only ever suggested when skill ≥ "
-               f"{config.MIN_SKILL:.0%} and the expected rise ≥ {config.HOLD_THRESHOLD:.0%}.")
+tab_advice, tab_chart, tab_compare, tab_acc, tab_about = st.tabs(
+    ["📋 Today's advice", "📈 Price chart", "🏪 Compare markets",
+     "🎯 How good are the forecasts?", "ℹ️ About the data"])
 
-# ---------- all signals ----------
-st.subheader("All markets")
-if not signals.empty:
-    t = signals[["crop", "market", "district", "as_of", "last_price", "forecast_price",
-                 "expected_change", "best_model", "skill", "signal"]].copy()
-    st.dataframe(t.style.format({"last_price": "₹{:,.0f}", "forecast_price": "₹{:,.0f}",
-                                 "expected_change": "{:+.1%}", "skill": "{:+.0%}"}),
-                 hide_index=True, width="stretch")
+# ================================================================ 1. advice
+with tab_advice:
+    head, why = advice(sig)
+    level, level_text = trust(sig["skill"], sig["best_model"])
+    box = st.warning if sig["signal"] == "HOLD" else st.success
+    icon = "⏳" if sig["signal"] == "HOLD" else "✅"
+    box(f"## {icon} {head}\n**{crop.title()} at {market_label(market)}.** {why}")
 
-with st.expander("Data quality: what the cleaning step fixed"):
-    if "cleaning_report" in d:
-        st.dataframe(d["cleaning_report"], hide_index=True)
-    if "run_info" in d:
-        st.dataframe(d["run_info"], hide_index=True)
+    stale = (latest_day - sig["as_of"]).days
+    if stale > 3:
+        st.info(f"ℹ️ This market last reported a {crop} price on "
+                f"**{nice_date(sig['as_of'])}** ({stale} days before the latest data). "
+                "Its advice is based on that day.")
 
-st.caption("Forecasts can be wrong. This is a learning project, not financial advice.")
+    m1, m2, m3 = st.columns(3)
+    m1.metric(f"Price on {nice_date(sig['as_of'])}", inr(sig["last_price"]),
+              help="Modal price: the most common price paid that day, ₹ per quintal.")
+    m2.metric("Expected in 14 days", inr(sig["forecast_price"]),
+              f"{sig['expected_change']:+.1%}", delta_color="normal",
+              help=(f"Likely range {inr(lo14)} to {inr(hi14)} (80 % of past forecasts "
+                    "landed inside a range like this)." if lo14 else None))
+    m3.metric("Forecast track record", level,
+              help=level_text + f" Best method here: {MODEL_LABEL.get(sig['best_model'])}.")
+    st.caption(f"**Track record: {level}.** {level_text}")
+
+    # ---- calculator
+    st.subheader("🧮 What does it mean for you?")
+    q1, q2 = st.columns(2)
+    qty = q1.number_input("How many quintals do you have?", min_value=1.0,
+                          max_value=10000.0, value=20.0, step=1.0,
+                          help="1 quintal = 100 kg.")
+    cost_pct = q2.slider("Cost of holding for 2 weeks (% of value)", 0.0, 10.0,
+                         config.HOLD_THRESHOLD * 100, 0.5,
+                         help="Storage, interest on money you need now, weight loss "
+                              "and spoilage risk. 3 % is the project's default.") / 100
+    now_val = qty * sig["last_price"]
+    hold_cost = now_val * cost_pct
+    wait_val = qty * sig["forecast_price"] - hold_cost
+    diff = wait_val - now_val
+    k1, k2, k3 = st.columns(3)
+    k1.metric("Sell today", inr(now_val))
+    k2.metric("Wait 14 days (expected, after costs)", inr(wait_val),
+              f"{inr(diff)} vs today", delta_color="normal")
+    if lo14:
+        k3.metric("Wait 14 days: bad case → good case",
+                  f"{inr(qty * lo14 - hold_cost)} → {inr(qty * hi14 - hold_cost)}",
+                  help="Based on the forecast's 80 % range.")
+    if diff > 0 and level in ("None", "Weak"):
+        st.caption("The expected number favours waiting, but forecasts for this market "
+                   "haven't proven reliable, so the advice stays **sell now**.")
+    elif diff <= 0:
+        st.caption(f"After {cost_pct:.1%} holding costs, waiting is expected to earn "
+                   f"**{inr(-diff)} less** than selling today.")
+
+    # ---- other crops at this market
+    others = signals[(signals["market"] == market) & (signals["crop"] != crop)]
+    if len(others):
+        st.subheader(f"Other crops at {market_label(market)}")
+        cols = st.columns(len(others))
+        for col, (_, o) in zip(cols, others.iterrows()):
+            col.metric(CROP_LABEL.get(o["crop"], o["crop"]),
+                       inr(o["last_price"]),
+                       ("⏳ Hold" if o["signal"] == "HOLD" else "✅ Sell now")
+                       + f" · {o['expected_change']:+.1%}",
+                       delta_color="off")
+
+# ================================================================ 2. chart
+with tab_chart:
+    rng = st.pills("Time range", list(RANGES), default="6 months", key="range") \
+        or "6 months"
+    b, c = st.columns([3, 2])
+    compare = b.multiselect(
+        "Compare with (up to 3 markets)", [m for m in options if m != market],
+        max_selections=3, format_func=market_label, key="compare",
+        placeholder="e.g. Hinganghat, Nagpur…")
+    model_opts = [m for m in MODEL_LABEL if m in set(f_all["model"])]
+    show_fc = c.toggle("Show 14-day forecast", value=True)
+    fc_model = c.selectbox("Forecast method", model_opts,
+                           index=model_opts.index(sig["best_model"])
+                           if sig["best_model"] in model_opts else 0,
+                           format_func=lambda m: MODEL_LABEL[m]
+                           + (" ★ best here" if m == sig["best_model"] else ""),
+                           disabled=not show_fc)
+
+    shown = [market] + compare
+    labels = {m: market_label(m).replace(".", "") for m in shown}
+    hist = prices[(prices["crop"] == crop) & prices["market"].isin(shown)].copy()
+    if RANGES[rng]:
+        hist = hist[hist["date"] >= latest_day - pd.Timedelta(days=RANGES[rng])]
+    hist["series"] = hist["market"].map(labels)
+    hist = hist.rename(columns={"modal_price": "price"})[["date", "series", "price"]]
+    # Break the line where a market went quiet for over a week (off-season):
+    # a straight line across a 4-month gap would draw prices that never existed.
+    hist = hist.sort_values(["series", "date"])
+    hist["seg"] = hist.groupby("series")["date"].diff().gt(pd.Timedelta(days=7)) \
+        .groupby(hist["series"]).cumsum()
+
+    domain = [labels[m] for m in shown]
+    color = alt.Scale(domain=domain, range=SERIES[:len(domain)])
+    legend = alt.Legend(orient="top", title=None, symbolType="stroke",
+                        symbolStrokeWidth=3, symbolOpacity=1) if len(shown) > 1 else None
+    short = RANGES[rng] is not None and RANGES[rng] <= 182
+    x = alt.X("date:T", title=None,
+              axis=alt.Axis(format="%d %b" if short else "%b %Y", grid=False,
+                            tickCount=8, labelOverlap=True))
+    y_scale = alt.Scale(zero=False)
+    hover = alt.selection_point(nearest=True, on="pointerover", fields=["date"],
+                                empty=False, clear="pointerout")
+    # Shift+wheel zooms; a plain wheel keeps scrolling the page.
+    zoom = alt.selection_interval(bind="scales", encodings=["x"],
+                                  zoom="wheel![event.shiftKey]")
+
+    base = alt.Chart(hist).encode(x=x)
+    lines = base.mark_line(strokeWidth=2).encode(
+        y=alt.Y("price:Q", title="₹ per quintal", scale=y_scale,
+                axis=alt.Axis(format=",.0f", gridOpacity=0.3)),
+        color=alt.Color("series:N", scale=color, legend=legend),
+        detail="seg:N")
+    dots = base.mark_point(size=70, filled=True, stroke="white", strokeWidth=2).encode(
+        y="price:Q", color=alt.Color("series:N", scale=color),
+        opacity=alt.condition(hover, alt.value(1), alt.value(0)))
+    # One row per day with each market's price as text, so a market that didn't
+    # trade that day reads "no report" instead of NaN.
+    wide = hist.pivot_table(index="date", columns="series", values="price")
+    wide = wide.reindex(columns=domain).apply(
+        lambda col: col.map(lambda v: "no report" if pd.isna(v) else inr(v)))
+    wide = wide.reset_index()
+    rule = alt.Chart(wide).mark_rule(color=MUTED, strokeWidth=1).encode(
+        x="date:T",
+        opacity=alt.condition(hover, alt.value(0.7), alt.value(0)),
+        tooltip=[alt.Tooltip("date:T", title="Date", format="%d %b %Y")]
+        + [alt.Tooltip(field=lab, type="nominal", title=lab) for lab in domain]
+    ).add_params(hover)
+    layers = [lines, rule, dots]
+
+    if show_fc:
+        f = f_all[f_all["model"] == fc_model].sort_values("horizon")
+        last = hist[hist["series"] == labels[market]].sort_values("date").tail(1)
+        if len(f) and len(last):
+            start = pd.DataFrame({"date": [last["date"].iloc[0]],
+                                  "yhat": [last["price"].iloc[0]],
+                                  "lo": [last["price"].iloc[0]],
+                                  "hi": [last["price"].iloc[0]]})
+            ff = pd.concat([start, f.rename(columns={"target_date": "date"})
+                            [["date", "yhat", "lo", "hi"]]], ignore_index=True)
+            ff["series"] = labels[market]
+            fb = alt.Chart(ff).encode(x="date:T", color=alt.Color("series:N", scale=color))
+            layers = [fb.mark_area(opacity=0.18).encode(y="lo:Q", y2="hi:Q",
+                                                         tooltip=[
+                alt.Tooltip("date:T", title="Forecast for", format="%d %b %Y"),
+                alt.Tooltip("yhat:Q", title="Expected", format=",.0f"),
+                alt.Tooltip("lo:Q", title="Low end", format=",.0f"),
+                alt.Tooltip("hi:Q", title="High end", format=",.0f")])] + layers + [
+                fb.mark_line(strokeWidth=2, strokeDash=[6, 4]).encode(y="yhat:Q"),
+                fb.mark_point(size=60, filled=True).encode(y="yhat:Q")]
+            today = pd.DataFrame({"date": [last["date"].iloc[0]], "t": ["forecast →"]})
+            tb = alt.Chart(today).encode(x="date:T")
+            layers += [tb.mark_rule(color=MUTED, strokeDash=[2, 3]),
+                       tb.mark_text(align="left", dx=4, dy=-6, color=MUTED,
+                                    baseline="top").encode(y=alt.value(0), text="t:N")]
+
+    chart = alt.layer(*layers).add_params(zoom).properties(height=420)
+    st.altair_chart(chart, width="stretch")
+    st.caption("Hover to read prices on any day · **Shift + scroll** on the chart to "
+               "zoom, drag to pan, double-click to reset. Dashed line and shaded band = the forecast "
+               "and its likely range (80 %). Gaps are days the market didn't report "
+               "(Sundays, holidays, off-season).")
+
+# ================================================================ 3. compare
+with tab_compare:
+    st.markdown(f"#### Where is {crop} fetching the best price?")
+    fresh = crop_sig[crop_sig["as_of"] >= latest_day - pd.Timedelta(days=14)].copy()
+    districts = sorted(fresh["district"].unique(), key=lambda x: (x == "All", x))
+    pick = st.multiselect("Districts", districts, default=districts, key="districts",
+                          format_func=lambda x: REGION_LABEL if x == "All" else x)
+    fresh = fresh[fresh["district"].isin(pick)]
+    if fresh.empty:
+        st.write("No market in these districts reported in the last 14 days.")
+    else:
+        fresh["label"] = fresh["market"].map(market_label)
+        fresh["who"] = (fresh["market"] == market).map({True: "Your market",
+                                                        False: "Other markets"})
+        fresh["advice"] = fresh["signal"].map({"HOLD": "Hold", "SELL": "Sell now"})
+        fresh["day"] = fresh["as_of"].dt.strftime("%d %b")
+        top = fresh.sort_values("last_price", ascending=False).iloc[0]
+        mine = fresh[fresh["market"] == market]
+        if len(mine) and top["market"] != market:
+            gap = top["last_price"] - mine["last_price"].iloc[0]
+            st.info(f"💡 **{market_label(top['market'])}** ({top['district']}) paid "
+                    f"**{inr(top['last_price'])}** on {top['day']}: {inr(gap)} per "
+                    f"quintal more than {market_label(market)}. Worth it only if the "
+                    "extra transport and time cost less than that.")
+        pick_sel = alt.selection_point(fields=["market"], name="pick", on="click")
+        dots = alt.Chart(fresh).mark_point(filled=True, size=140, stroke="white",
+                                            strokeWidth=2).encode(
+            y=alt.Y("label:N", sort="-x", title=None,
+                    axis=alt.Axis(labelLimit=220)),
+            x=alt.X("last_price:Q", title="Latest price, ₹ per quintal",
+                    scale=alt.Scale(zero=False), axis=alt.Axis(format=",.0f")),
+            color=alt.Color("who:N", scale=alt.Scale(
+                domain=["Your market", "Other markets"], range=[SERIES[1], SERIES[0]]),
+                legend=alt.Legend(orient="top", title=None, symbolOpacity=1,
+                                  symbolSize=120, labelFontSize=13)),
+            tooltip=[alt.Tooltip("label:N", title="Market"),
+                     alt.Tooltip("district:N", title="District"),
+                     alt.Tooltip("last_price:Q", title="Price (₹/q)", format=",.0f"),
+                     alt.Tooltip("day:N", title="Reported on"),
+                     alt.Tooltip("advice:N", title="Advice")]).add_params(pick_sel)
+        # Dots, not bars: the axis doesn't start at zero (prices differ by a few %),
+        # and a bar's length would then exaggerate the gaps.
+
+        def _jump():
+            pts = st.session_state["cmp"]["selection"]["pick"]
+            if pts and pts[0].get("market") in options:
+                st.session_state["market"] = pts[0]["market"]
+
+        st.altair_chart(dots.properties(height=max(220, 24 * len(fresh))),
+                        width="stretch", key="cmp", on_select=_jump,
+                        selection_mode="pick")
+        st.caption("Click a market to switch the whole app to it. Only markets that "
+                   "reported in the last 14 days are shown.")
+
+    st.markdown(f"#### Advice for every {crop} market")
+    only_hold = st.toggle("Show only markets where waiting is advised")
+    t = crop_sig.copy()
+    if only_hold:
+        t = t[t["signal"] == "HOLD"]
+    t = t.assign(
+        Market=t["market"].map(market_label), District=t["district"],
+        Advice=t["signal"].map({"HOLD": "⏳ Hold", "SELL": "✅ Sell now"}),
+        Reported=t["as_of"].dt.date, Price=t["last_price"].round(0),
+        Expected=t["forecast_price"].round(0), Change=t["expected_change"] * 100,
+        Track=[trust(s, m)[0] for s, m in zip(t["skill"], t["best_model"])])
+    st.dataframe(
+        t[["Market", "District", "Advice", "Reported", "Price", "Expected", "Change",
+           "Track"]].sort_values(["Advice", "Change"], ascending=[True, False]),
+        hide_index=True, width="stretch",
+        column_config={
+            "Price": st.column_config.NumberColumn("Price (₹/q)", format="localized"),
+            "Expected": st.column_config.NumberColumn("In 14 days (₹/q)",
+                                                      format="localized"),
+            "Change": st.column_config.NumberColumn("Change", format="%+.1f%%"),
+            "Track": st.column_config.TextColumn(
+                "Track record", help="How much better than 'price stays the same' the "
+                                     "forecasts were here: None / Weak / Some / Good."),
+            "Reported": st.column_config.DateColumn("Last report", format="D MMM")})
+
+# ================================================================ 4. accuracy
+with tab_acc:
+    b = bt[(bt["crop"] == crop) & (bt["market"] == market)].copy() if not bt.empty else bt
+    if b.empty:
+        st.write("No backtest for this market.")
+    else:
+        st.markdown(
+            "We pretended to be in the past **24 times over the last year**: each time "
+            "we hid everything after that day, made a forecast, then checked it against "
+            "what really happened. A good method must beat the simplest guess, "
+            "*\"the price stays the same\"*. **Bars to the right beat that guess; bars "
+            "to the left did worse.**")
+        b["Method"] = b["model"].map(MODEL_LABEL)
+        b["Better than baseline"] = b["skill"]
+        b["Typical error"] = b["mae"]
+        b["Horizon"] = b["horizon"].map(lambda h: f"{h} days ahead")
+        b = b[b["model"] != "naive"]
+        lim = max(0.1, float(b["skill"].abs().max()) * 1.15)
+        for h in sorted(b["horizon"].unique()):
+            bh = b[b["horizon"] == h].assign(
+                verdict=lambda x: x["skill"].map(
+                    lambda s: f"{s:+.0%} {'better' if s > 0 else 'worse'}"))
+            st.markdown(f"**{h} days ahead**")
+            y = alt.Y("Method:N", title=None, sort=list(MODEL_LABEL.values()),
+                      scale=alt.Scale(paddingInner=0.35),
+                      axis=alt.Axis(labelLimit=260, labelFontSize=13, ticks=False))
+            # Same symmetric domain on both charts: zero sits in the middle, so
+            # "right = beat the baseline" is visible even when every bar goes left.
+            xs = alt.Scale(domain=[-lim, lim])
+            bars = alt.Chart(bh).mark_bar(cornerRadiusEnd=4).encode(
+                y=y, x=alt.X("skill:Q", scale=xs, title="← worse than 'price stays the "
+                             "same'     |     better →",
+                             axis=alt.Axis(format="+%", gridOpacity=0.25)),
+                color=alt.condition(alt.datum.skill > 0, alt.value(POS), alt.value(NEG)),
+                tooltip=[alt.Tooltip("Method:N"), alt.Tooltip("Horizon:N"),
+                         alt.Tooltip("skill:Q", title="vs baseline", format="+.1%"),
+                         alt.Tooltip("mae:Q", title="Typical error (₹/q)", format=",.0f"),
+                         alt.Tooltip("coverage:Q", title="Range caught the real price",
+                                     format=".0%")])
+            zero = alt.Chart(pd.DataFrame({"x": [0]})).mark_rule(
+                color=MUTED, strokeWidth=1.5).encode(x=alt.X("x:Q", scale=xs))
+            st.altair_chart((bars + zero).properties(height=46 * len(bh) + 20),
+                            width="stretch")
+            st.caption(" · ".join(f"{r.Method}: **{r.verdict}**"
+                                  for r in bh.itertuples()))
+        naive_err = bt[(bt["crop"] == crop) & (bt["market"] == market)
+                       & (bt["model"] == "naive") & (bt["horizon"] == 14)]["mae"]
+        if len(naive_err):
+            st.caption(f"For scale: assuming 'price stays the same' was off by "
+                       f"**{inr(naive_err.iloc[0])} per quintal** on average, 14 days "
+                       "ahead. Across all 121 markets, no method beats it on the "
+                       "median, which is why the advice is cautious.")
+        with st.expander("Full numbers"):
+            show = b[["Method", "horizon", "mae", "mape", "coverage", "skill", "n"]]
+            st.dataframe(show.sort_values(["horizon", "mae"]), hide_index=True,
+                         width="stretch", column_config={
+                             "horizon": "Days ahead",
+                             "mae": st.column_config.NumberColumn("Avg error (₹/q)",
+                                                                  format="%.0f"),
+                             "mape": st.column_config.NumberColumn("Avg error %",
+                                                                   format="%.2f%%"),
+                             "coverage": st.column_config.NumberColumn(
+                                 "Range caught real price", format="percent"),
+                             "skill": st.column_config.NumberColumn(
+                                 "Better than baseline", format="percent"),
+                             "n": "Tests"})
+
+# ================================================================ 5. about
+with tab_about:
+    rep = dict(zip(d["cleaning_report"]["key"], d["cleaning_report"]["value"])) \
+        if "cleaning_report" in d else {}
+    num = lambda k: f"{int(float(rep.get(k, 0))):,}"  # noqa: E731
+    st.markdown(f"""
+**Where the prices come from.** Every APMC mandi reports daily prices to Agmarknet
+(Ministry of Agriculture), published on data.gov.in. This app uses cotton, soybean and
+tur prices from **Wardha, Nagpur, Amravati, Akola, Chandrapur and Yavatmal** districts,
+from 2001 to **{nice_date(latest_day)}**.
+
+**What we cleaned** (government data is messy):
+- read **{num('raw_rows')}** price reports;
+- fixed **{num('fixed_per_kg_units')}** prices typed per kg instead of per quintal;
+- removed **{num('dropped_outliers')}** likely typos (a price far from that market's recent prices);
+- removed **{num('dropped_duplicates')}** duplicates and **{num('dropped_out_of_range')}** impossible values;
+- merged market names spelled several ways (e.g. *APMC Amarawati* = *Amarawati*).
+
+**How the advice is made.** For each crop and market we try four forecasting methods,
+test each one 24 times on the past year, and keep the most accurate. The advice is
+**"wait"** only if that method beat *"price stays the same"* by at least
+{config.MIN_SKILL:.0%} **and** it expects a rise of at least {config.HOLD_THRESHOLD:.0%}
+in 14 days (enough to cover storage and interest). Otherwise: **sell now**.
+
+**Limits.** Over 1–2 weeks, mandi prices are close to unpredictable, so most advice is
+"sell now". The modal price is a daily typical price; your lot's quality matters. This is
+a student learning project, **not financial advice**.
+""")

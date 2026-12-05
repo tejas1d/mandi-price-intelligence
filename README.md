@@ -33,7 +33,7 @@ flowchart LR
 | **Transform** ([mandi/clean.py](mandi/clean.py)) | Merges name variants (`Arhar (Tur/Red Gram)(Whole)` vs `Arhar(Tur/Red Gram)(Whole)`; `APMC Amarawati` vs `Amarawati`, merged only when the two names never report on the same day), fixes prices typed per kg, repairs swapped min/max, drops implausible values and trailing-median outliers, then takes one median price per day and market plus a regional series. | The outlier filter only looks **backwards**, so no future information leaks into training data. |
 | **Forecast** ([mandi/models.py](mandi/models.py), [mandi/backtest.py](mandi/backtest.py)) | Naive, 7-day moving average, LightGBM (lag, volatility and seasonality features; log-return target; quantile bands) and Prophet. | Rolling-origin backtest: 24 cutoffs, train only on the past, score MAE, MAPE, 80 % band coverage and **skill vs naive**. |
 | **Decide** ([mandi/forecast.py](mandi/forecast.py)) | HOLD only if the best model beats naive by ≥ 5 % **and** expects a ≥ 3 % rise in 14 days; otherwise SELL. | A forecast without proven skill is not a reason to take a risk. |
-| **Serve** ([app/dashboard.py](app/dashboard.py), [mandi/alerts.py](mandi/alerts.py)) | Price history with forecast bands, a backtest table, signals for all markets, a data-quality report; a Telegram message for Wardha. | |
+| **Serve** ([app/dashboard.py](app/dashboard.py), [mandi/alerts.py](mandi/alerts.py)) | A farmer-first dashboard: a plain SELL/WAIT answer with the reason, a sell-today-vs-wait calculator, a zoomable price chart with forecast band (compare up to 3 markets), a click-to-jump market comparison, and forecast accuracy in plain words; a Telegram message for Wardha. | Every number is shown next to how much to trust it. |
 | **Automate** ([scripts/run_daily.ps1](scripts/run_daily.ps1), [.github/workflows](.github/workflows)) | Task Scheduler runs fetch → transform → alert daily, then publishes small result CSVs to `data/published/` and pushes them. GitHub Actions runs pytest on every push; the pipeline workflow is a manual button. | GitHub's runners can't connect to data.gov.in (likely geo-blocked), so the schedule runs from India. A circuit breaker stops a run within minutes when the API is down. |
 
 ## Results (real data)
@@ -114,7 +114,7 @@ Copy-Item .env.example .env      # then paste your data.gov.in key into .env
 
 **Automation:** register the daily task once (commands at the top of [scripts/run_daily.ps1](scripts/run_daily.ps1)). It runs at 10:00 IST, or as soon as the PC is on, and pushes `data/published/` (signals, backtest, forecasts, summary) to GitHub. The database itself stays local: it holds the full raw history (60+ MB), which is too big to commit daily. Tests run on GitHub Actions on every push. The `daily-pipeline` workflow (needs the `DATA_GOV_IN_API_KEY` repository secret) is kept as a manual button in case GitHub's runners can reach the API again.
 
-**Dashboard:** runs locally against `data/mandi.db`. (Hosting it on Streamlit Community Cloud needs it to read `data/published/` instead; see PLAN.md.)
+**Dashboard:** runs locally against `data/mandi.db`. Pick a crop and market, and the five tabs answer: what should I do today, how has the price moved, which market pays best, and how far can the forecasts be trusted. Charts zoom with the mouse wheel and show values on hover; clicking a market in *Compare markets* switches to it. (Hosting it on Streamlit Community Cloud needs it to read `data/published/` instead; see PLAN.md.)
 
 ## Project structure
 
