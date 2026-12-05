@@ -111,6 +111,25 @@ def test_crop_and_market_canonicalisation():
     assert clean.canonical_market("  HINGANGHAT  APMC ") == "Hinganghat"
 
 
+def test_market_spellings_from_real_data_collapse():
+    # Every left-hand name below was seen in the 2026-12-05 CSV downloads.
+    same = {
+        "Amravati": ["Amarawati", "APMC Amarawati", "Amarawati APMC"],
+        "Sindi(Selu)": ["Sindi(Selu)", "Sindi (Selu)", "Sindi(Selu) APMC",
+                        "APMC SINDI BRANCH SELOO"],
+        "Yavatmal": ["Yeotmal", "APMC Yavatmal", "Yeotmal APMC"],
+        "Katol": ["Agriculture Produce Market Committee Katol", "APMC Katol"],
+        "Bori Arab": ["APMC APMC Bori Arab"],
+        "Kisan Market Yard": ["Kisan Market Yard, Tal Pusad, Dist Yeotmal",
+                              "KISAN MARKET YARD"],
+    }
+    for canon, names in same.items():
+        assert {clean.canonical_market(n) for n in names} == {canon}, canon
+    # Different markets that report on the same days must stay apart.
+    assert clean.canonical_market("APMC Sindi") == "Sindi"
+    assert clean.canonical_market("Ashti(Karanja) APMC") == "Ashti(Karanja)"
+
+
 def test_clean_fixes_units_swaps_and_drops_bad_rows():
     rows = [raw_row(Modal_Price="72", Min_Price="70", Max_Price="74"),  # per kg
             raw_row(Market="Arvi", Min_Price="7400", Max_Price="7000"),  # swapped
@@ -158,6 +177,39 @@ def test_backtest_never_trains_on_the_future():
     assert max(seen) <= s.index[-1] - pd.Timedelta(days=7)
 
 
+def test_lightgbm_lags_are_calendar_days_across_seasonal_gaps():
+    # A market that closes for 90 days (off-season). The first day after the gap
+    # must NOT get a "7-day return" computed against a price from 3 months ago.
+    s = series(400)
+    gappy = pd.concat([s.iloc[:200], s.iloc[290:]])
+    m = LightGBM().fit(gappy)
+    reopen = s.index[290]
+    assert np.isnan(m.feats.loc[reopen, "ret_7"])
+    assert not np.isnan(m.feats.loc[reopen + pd.Timedelta(days=30), "ret_28"])
+    pred = m.predict([7])[7]
+    assert pred[1] <= pred[0] <= pred[2]
+
+
+def test_lightgbm_does_not_silently_become_naive_after_a_gap():
+    # Market reopened 30 days ago: the 90-day feature can't be computed yet.
+    # LightGBM must still forecast (it handles NaN), not copy the last price.
+    s = series(500)
+    gappy = pd.concat([s.iloc[:400], s.iloc[470:]])
+    m = LightGBM().fit(gappy)
+    assert np.isnan(m.feats.iloc[-1]["dev_90"])
+    yhat = m.predict([14])[14][0]
+    assert yhat != pytest.approx(float(gappy.iloc[-1]), rel=1e-9)
+
+
+def test_old_prices_are_not_out_of_range():
+    # Real 2006 cotton traded near Rs 1,900 (median); it must survive cleaning.
+    rows = [raw_row(Arrival_Date=f"{d:02d}/03/2006", Modal_Price="1900",
+                    Min_Price="1850", Max_Price="1950") for d in range(1, 21)]
+    out, rep = clean.clean_raw(frame(rows))
+    assert rep["dropped_out_of_range"] == 0
+    assert (out["modal_price"] == 1900).all()
+
+
 def test_naive_skill_is_zero_and_lightgbm_runs():
     s = series()
     summ = summarize(run_backtest(s, {"naive": Naive, "lightgbm": LightGBM},
@@ -177,9 +229,18 @@ REAL_CSV = """Arrival Date,Commodity,Commodity Code,District,Grade,Market,Max Pr
 """
 
 
-def test_import_csv_real_format(tmp_path):
+# The *downloaded* file differs from the preview: underscored headers and
+# trailing spaces in market names ("APMC Arvi "). Both must load identically.
+DOWNLOADED_CSV = (REAL_CSV.replace("Arrival Date", "Arrival_Date")
+                  .replace("Commodity Code", "Commodity_Code")
+                  .replace("Max Price", "Max_Price").replace("Min Price", "Min_Price")
+                  .replace("Modal Price", "Modal_Price").replace("APMC Arvi,", "APMC Arvi ,"))
+
+
+@pytest.mark.parametrize("text", [REAL_CSV, DOWNLOADED_CSV], ids=["preview", "download"])
+def test_import_csv_real_format(tmp_path, text):
     f = tmp_path / "wardha.csv"
-    f.write_text("﻿" + REAL_CSV, encoding="utf-8")       # Excel-style BOM
+    f.write_text("﻿" + text, encoding="utf-8")       # Excel-style BOM
     conn = db.connect(tmp_path / "t.db")
     stats = ingest.import_csv(conn, f)
     assert stats == {"records": 3, "kept": 2}                  # Bengal gram dropped
@@ -200,6 +261,23 @@ def test_transform_on_empty_database_does_not_crash(tmp_path):
     assert pipeline.main(["transform", "--db", str(tmp_path / "empty.db")]) == 0
     conn = sqlite3.connect(tmp_path / "empty.db")
     assert db.read_table(conn, "signals").empty
+
+
+def test_publish_writes_small_text_files(tmp_path):
+    from mandi import report
+    conn = db.connect(tmp_path / "m.db")
+    db.replace_table(conn, "signals", pd.DataFrame(
+        [{"crop": "cotton", "market": "Wardha", "signal": "SELL", "last_price": 7200.0}]))
+    db.replace_table(conn, "backtest", pd.DataFrame(
+        [{"crop": "cotton", "market": "Wardha", "model": "naive", "horizon": 14,
+          "mae": 100.0, "mape": 1.4, "coverage": 0.0, "n": 24, "skill": 0.0}]))
+    db.replace_table(conn, "cleaning_report", pd.DataFrame({"key": ["raw_rows"], "value": ["1"]}))
+    conn.close()
+    out = tmp_path / "published"
+    names = {p.name for p in report.publish(tmp_path / "m.db", out)}
+    assert names == {"signals.csv", "backtest.csv", "summary.md"}   # missing tables skipped
+    assert "SELL" in (out / "signals.csv").read_text()
+    assert "| cotton | 14d | naive |" in (out / "summary.md").read_text(encoding="utf-8")
 
 
 # ---------- signal ----------

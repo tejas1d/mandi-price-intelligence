@@ -8,8 +8,9 @@
 #   Register-ScheduledTask -TaskName "MandiDaily" -Action $a -Trigger $t -Settings $s
 # (-StartWhenAvailable: if the PC was off at 10:00, run as soon as it's back on.)
 #
-# What it does: fetch -> clean -> forecast -> alert, then commit data/mandi.db
-# and push it to GitHub so the repo (and a hosted dashboard) stay current.
+# What it does: fetch -> clean -> forecast -> alert, then publish the small
+# result tables (data/published/*.csv + summary.md) and push them to GitHub.
+# The database itself (data/mandi.db, 60+ MB) stays local: see mandi/report.py.
 # Logs go to data\logs\ (git-ignored), one UTF-8 file per day.
 
 $root = Split-Path -Parent $PSScriptRoot
@@ -30,9 +31,11 @@ function Invoke-Logged([string]$commandLine) {
 "=== $(Get-Date -Format s) pipeline ===" | Out-File -Append -Encoding utf8 $log
 $pipelineExit = Invoke-Logged ".venv\Scripts\python.exe -m mandi.pipeline run --days 7"
 
-# Publish the database even if the fetch failed (fetch_log records the outage).
+# Publish results even if the fetch failed (the forecasts are rebuilt from the
+# data we already have; run_info.csv shows the latest data date).
 "=== $(Get-Date -Format s) publish ===" | Out-File -Append -Encoding utf8 $log
-Invoke-Logged "git add data/mandi.db" | Out-Null
+Invoke-Logged ".venv\Scripts\python.exe -m mandi.report --publish" | Out-Null
+Invoke-Logged "git add data/published" | Out-Null
 if ((Invoke-Logged "git diff --cached --quiet") -ne 0) {
     Invoke-Logged "git commit -m ""data: daily update $(Get-Date -Format yyyy-MM-dd)""" | Out-Null
     Invoke-Logged "git pull --rebase --autostash" | Out-Null

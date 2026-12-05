@@ -14,9 +14,17 @@ All stages are built, 15 tests pass, and the full pipeline runs end-to-end on **
 | 2026-12-04 | Source: data.gov.in **"Variety-wise Daily Market Prices Data of Commodity"** (`35985678-0d79-46b4-9ed6-6f13308a1d24`) | Official API with an `Arrival_Date` filter, so one source serves both backfill and daily updates. |
 | 2026-12-04 | Not the "Current Daily Price" resource (`9ef84268-…`), not scraping Agmarknet 2.0 | The first has no history; the second has no documented API, and scrapers break. |
 | 2026-12-04 | Python 3.12, project at `C:\dev\mandi-price-intelligence` | 3.12 has wheels for Prophet/LightGBM; a long path broke pip (MAX_PATH). |
-| 2026-12-05 | Scope: Wardha + Nagpur, Amarawati, Akola, Chandrapur districts (was Amravati/Yavatmal) | Filter values must match the source exactly: it spells `Amarawati` and has no Yavatmal. |
+| 2026-12-05 | Scope: Wardha + Nagpur, Amarawati, Akola, Chandrapur, Yavatmal districts | Filter values must match the source exactly (it spells `Amarawati`). Yavatmal was briefly dropped on a wrong reading of the district list; it is there. |
+| 2026-12-05 | **Real history from website CSV downloads** (6 files, 1.09 M rows, 2001 → today) | The public API is broken (502); the website serves the same dataset. Login + one CAPTCHA per district, so a person must click; `import-csv` does the rest in 16 s. |
+| 2026-12-05 | Market aliases merge two names **only if they never report on the same days** | Evidence over intuition: my guessed alias `Sindi(Selu)→Sindi` merged two real markets (1,533 shared days). Renames (Yeotmal→Yavatmal, Amarawati→Amravati) barely overlap. |
+| 2026-12-05 | Price bounds: wide absolute sanity limits + trailing-median filter; per-kg repair below ₹300 | 2026-level floors deleted most of 2001–2011 (17 % of rows). |
+| 2026-12-05 | LightGBM features/targets on a calendar-daily index | Seasonal markets have month-long gaps; `shift(k)` on a gappy index means k rows, not k days. |
+| 2026-12-05 | LightGBM keeps rows with missing features (native NaN handling, `min_periods` windows); no naive fallback on a NaN feature | The strict version silently turned LightGBM into naive on 97 of 121 real series. |
+| 2026-12-05 | Prophet **anchored** to today's price (uses its predicted change, not its curve level) | Unanchored, it sat ~20 % below the market after a rally (skill −663 %). Still judged against naive in the backtest. |
+| 2026-12-05 | Model only the last 10 years (`MODEL_HISTORY_YEARS`) | Older prices are a different regime (MSP, export rules) and slow every fit. Cleaning keeps all history. |
+| 2026-12-05 | **Stop committing `data/mandi.db`**; publish `data/published/*.csv` + `summary.md` daily | The DB is 60+ MB of raw history: committed daily it adds GBs/year and nears GitHub's 100 MB file limit. Small CSVs diff well in git. |
 | 2026-12-04 | ~~Scope: Wardha + Nagpur, Amravati, Yavatmal, Chandrapur districts~~ | The farmer's home mandis plus the big neighbouring Vidarbha markets that set prices. Easy to change in `mandi/config.py`. |
-| 2026-12-04 | **SQLite** (not DuckDB / PostgreSQL) | Built into Python, zero setup, one file the GitHub Action can commit. Data is small (thousands of rows/year). Move to PostgreSQL only if many users write at once. |
+| 2026-12-04 | **SQLite** (not DuckDB / PostgreSQL) | Built into Python, zero setup, one file. Data is modest (~275 k rows for 25 years × 6 districts × 3 crops). Move to PostgreSQL only if many users write at once. |
 | 2026-12-04 | Raw table + UPSERT on natural key `(date, district, market, commodity, variety, grade)` | Idempotent pipeline: re-running or overlapping fetches never duplicate rows. Raw is never edited; all derived tables are rebuilt from it. |
 | 2026-12-04 | Daily job re-fetches the **last 7 days** | Catches late uploads and days missed while the API was down. |
 | 2026-12-04 | Cleaning rules: canonical crop/market names, per-kg → per-quintal repair, plausible ranges, min/max repair, duplicates, **trailing** 15-report median outlier filter (> 40 % jump) | Each rule targets a known Agmarknet problem. The trailing window keeps future prices out of the past (no leakage). |
@@ -35,7 +43,9 @@ All stages are built, 15 tests pass, and the full pipeline runs end-to-end on **
 - ~~Date filter format~~ resolved: the source uses `dd/mm/yyyy`.
 - ~~Field names~~ resolved: `Arrival Date`, `Commodity`, `Commodity Code`, `District`, `Grade`, `Market`, `Max Price`, `Min Price`, `Modal Price`, `State`, `Variety` (covered by a test).
 - **Geo-blocking (confirmed for GitHub runners)**: the schedule depends on the home PC being on; `-StartWhenAvailable` catches up after downtime. Alternative: a GitHub self-hosted runner on the same PC.
-- **History depth**: unknown until backfill. If it's shorter than ~1 year, consider a CEDA (Ashoka) backfill (non-commercial, credit required).
+- ~~History depth~~ resolved: 2001 → today for all six districts.
+- **Daily run time**: the full transform (121 series × 24-fold backtest) takes tens of minutes. Backtests change little day to day, so they could run weekly while forecasts refresh daily.
+- **The daily API fetch still depends on api.data.gov.in recovering.** Until then, new days arrive only via manual CSV downloads.
 
 ## Done
 
@@ -50,11 +60,12 @@ All stages are built, 15 tests pass, and the full pipeline runs end-to-end on **
 - [x] pytest suite, GitHub Actions for tests + daily pipeline
 - [x] README with results table (`python -m mandi.report`)
 - [x] Task Scheduler fallback script (`scripts/run_daily.ps1`)
+- [x] Real data: 6 district CSVs imported; cleaning fixed for real-world names, old price levels and seasonal gaps; first real backtest
 
 ## Next
 
-1. When the API responds: `python -m mandi.pipeline backfill`, then `transform`. Check field names, history depth and the date format, and record the real backtest results in the README.
+1. ~~First real data~~ done 2026-12-05 via CSV import. Keep checking whether `api.data.gov.in` recovers (the daily job logs it).
 2. ~~GitHub repo + secret~~ done: https://github.com/tejas1d/mandi-price-intelligence (tests green). `MandiDaily` scheduled task registered 2026-12-05 (10:00 daily, runs when logged in, catches up after downtime). Check `data/logs/` after the first run.
 3. Telegram bot via @BotFather; add the token and chat id.
-4. Deploy the dashboard on Streamlit Community Cloud (reads `data/mandi.db` from the repo).
+4. Deploy the dashboard on Streamlit Community Cloud: make it read `data/published/` (plus a published recent-prices CSV) when `data/mandi.db` is absent.
 5. Ideas once real data exists: pool LightGBM across markets; add arrivals volume and MSP as features; per-crop thresholds.

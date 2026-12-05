@@ -49,6 +49,7 @@ def run(clean: pd.DataFrame, use_prophet: bool | None = None, verbose: bool = Tr
 
     for crop, market in eligible_series(clean):
         s = daily_series(clean, crop, market)
+        s = s[s.index > s.index[-1] - pd.DateOffset(years=config.MODEL_HISTORY_YEARS)]
         district = districts.get((crop, market), "")
         # Prophet is slow: only run it where it matters most (home district + region).
         prophet_here = use_prophet and district in (config.HOME_DISTRICT, "All")
