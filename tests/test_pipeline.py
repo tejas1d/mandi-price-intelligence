@@ -280,6 +280,21 @@ def test_publish_writes_small_text_files(tmp_path):
     assert "| cotton | 14d | naive |" in (out / "summary.md").read_text(encoding="utf-8")
 
 
+def test_parallel_run_matches_serial():
+    from mandi import forecast
+    frames = []
+    for i, market in enumerate(["Wardha", "Arvi"]):
+        s = series(300, seed=i)
+        frames.append(pd.DataFrame({"date": s.index, "crop": "cotton", "market": market,
+                                    "district": "Wardha", "modal_price": s.to_numpy()}))
+    clean_df = pd.concat(frames, ignore_index=True)
+    serial = forecast.run(clean_df, use_prophet=False, verbose=False, n_jobs=1)
+    parallel = forecast.run(clean_df, use_prophet=False, verbose=False, n_jobs=2)
+    for a, b in zip(serial, parallel):
+        pd.testing.assert_frame_equal(a, b)
+    assert len(serial[2]) == 2                      # one signal per series
+
+
 # ---------- signal ----------
 def test_decide_rules():
     assert decide(7000, 7500, "lightgbm", 0.20)[0] == "HOLD"

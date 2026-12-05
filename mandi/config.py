@@ -81,6 +81,9 @@ BACKTEST_FOLDS = 24               # ~1 year of 14-day steps; 12 proved too noisy
 BACKTEST_STEP_DAYS = 14
 FFILL_LIMIT_DAYS = 7               # bridge Sundays/holidays, not long gaps
 USE_PROPHET = os.getenv("MANDI_USE_PROPHET", "1") == "1"
+# Series are independent, so they are modelled in parallel processes.
+# One core is left free for the rest of the machine.
+N_JOBS = int(os.getenv("MANDI_JOBS", max(1, (os.cpu_count() or 2) - 1)))
 
 # --- Sell/hold rule ---
 # Holding grain 2 weeks costs money (storage, interest, weight loss, risk).

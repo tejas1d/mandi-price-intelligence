@@ -94,6 +94,10 @@ Before modelling anything, I profiled the data instead of trusting the cleaner. 
    - *Cause:* printing six cutoffs showed Prophet predicting ~₹7,200–7,800 while the market was ₹8,100–9,700. Prophet forecasts the level of its fitted trend curve, which (with a stiff trend) lagged a months-long rally. For a 7-day forecast, ignoring today's price is fatal.
    - *Fix:* anchor it. Apply Prophet's predicted *change* (today → t+h) to today's actual price. On Wardha its skill went from about −400 % to between −1 % and −24 %: no longer broken, still not better than naive. The backtest still judges it, so anchoring can't inflate it unfairly.
 
+6. **25 minutes per run → 6.** The 121 series are independent, so they now run in a process pool (one per core, LightGBM pinned to 1 thread so 15 processes don't each spawn 16 threads). A test asserts the parallel output is identical to the serial one. The remaining time is mostly Prophet on the Wardha series.
+
+**First real results:** no model beats naive on the median for any crop or horizon. LightGBM wins on 13–49 % of individual series. 7 HOLD / 114 SELL today. The open methodological issue is selection bias: the best model is chosen on the same folds that measure its skill (see PLAN Next).
+
 Also decided: model only the last **10 years** (`MODEL_HISTORY_YEARS`). Older prices are a different regime (MSP levels, export rules) and slow every fit; `prices_clean` still keeps all of history.
 
 Correction: on 2026-12-04 I wrote that Yavatmal "isn't in the source's district list". It is (as of today), so it is back in `DISTRICTS`.

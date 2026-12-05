@@ -36,44 +36,56 @@ flowchart LR
 | **Serve** ([app/dashboard.py](app/dashboard.py), [mandi/alerts.py](mandi/alerts.py)) | Price history with forecast bands, a backtest table, signals for all markets, a data-quality report; a Telegram message for Wardha. | |
 | **Automate** ([scripts/run_daily.ps1](scripts/run_daily.ps1), [.github/workflows](.github/workflows)) | Task Scheduler runs fetch → transform → alert daily, then publishes small result CSVs to `data/published/` and pushes them. GitHub Actions runs pytest on every push; the pipeline workflow is a manual button. | GitHub's runners can't connect to data.gov.in (likely geo-blocked), so the schedule runs from India. A circuit breaker stops a run within minutes when the API is down. |
 
-## Results
+## Results (real data)
 
-> **Status:** the pipeline is complete and tested, but data.gov.in returned HTTP 502 for every keyed request on 2026-12-04 (see [BUILD_LOG.md](BUILD_LOG.md)). Real-data results will go here after the first successful `backfill`.
-
-**Pipeline check on synthetic data** (`python -m mandi.pipeline demo`): random-walk prices with seasonality and deliberately injected mess. *These are not real market results.* They only prove the stages work together:
+**Data:** full history for 6 districts (Wardha, Nagpur, Amravati, Akola, Chandrapur, Yavatmal), **2001 → 2026-12-04**: 1.09 M rows downloaded, 275,691 for our three crops. **121 series** (crop × market, plus a regional median) have enough recent history to model; each is backtested on its last 10 years with 24 rolling cutoffs (about one year of out-of-sample forecasts).
 
 | Crop | Horizon | Model | Series | Mean MAPE | Median skill vs naive | Series where it beats naive |
 |---|---|---|---|---|---|---|
-| cotton | 7d | naive | 7 | 1.80 % | +0% | 0% |
-| cotton | 7d | moving_avg_7 | 7 | 1.97 % | -10% | 0% |
-| cotton | 7d | lightgbm | 7 | 2.04 % | -18% | 14% |
-| cotton | 7d | prophet | 4 | 2.49 % | -38% | 0% |
-| cotton | 14d | lightgbm | 7 | 2.60 % | +3% | 57% |
-| cotton | 14d | naive | 7 | 2.61 % | +0% | 0% |
-| cotton | 14d | moving_avg_7 | 7 | 2.79 % | -8% | 43% |
-| cotton | 14d | prophet | 4 | 3.40 % | -32% | 0% |
-| soybean | 7d | naive | 7 | 1.97 % | +0% | 0% |
-| soybean | 7d | moving_avg_7 | 7 | 2.05 % | -6% | 29% |
-| soybean | 7d | lightgbm | 7 | 2.16 % | -9% | 29% |
-| soybean | 7d | prophet | 4 | 2.36 % | -23% | 0% |
-| soybean | 14d | prophet | 4 | 2.74 % | -9% | 25% |
-| soybean | 14d | naive | 7 | 2.76 % | +0% | 0% |
-| soybean | 14d | lightgbm | 7 | 2.78 % | +1% | 57% |
-| soybean | 14d | moving_avg_7 | 7 | 2.85 % | -6% | 43% |
-| tur | 7d | naive | 7 | 2.25 % | +0% | 0% |
-| tur | 7d | lightgbm | 7 | 2.29 % | -1% | 43% |
-| tur | 7d | moving_avg_7 | 7 | 2.32 % | -1% | 43% |
-| tur | 7d | prophet | 4 | 2.99 % | -39% | 0% |
-| tur | 14d | naive | 7 | 2.53 % | +0% | 0% |
-| tur | 14d | moving_avg_7 | 7 | 2.54 % | -3% | 29% |
-| tur | 14d | lightgbm | 7 | 2.84 % | -10% | 14% |
-| tur | 14d | prophet | 4 | 3.77 % | -53% | 0% |
+| cotton | 7d | prophet | 9 | 2.66 % | -11% | 11% |
+| cotton | 7d | naive | 30 | 3.13 % | +0% | 0% |
+| cotton | 7d | lightgbm | 30 | 3.43 % | -11% | 13% |
+| cotton | 7d | moving_avg_7 | 30 | 4.02 % | -23% | 10% |
+| cotton | 14d | naive | 30 | 4.85 % | +0% | 0% |
+| cotton | 14d | lightgbm | 30 | 4.95 % | -3% | 43% |
+| cotton | 14d | moving_avg_7 | 30 | 5.21 % | -5% | 30% |
+| cotton | 14d | prophet | 9 | 5.26 % | -4% | 11% |
+| soybean | 7d | prophet | 9 | 4.83 % | -5% | 11% |
+| soybean | 7d | naive | 56 | 5.50 % | +0% | 0% |
+| soybean | 7d | lightgbm | 56 | 6.00 % | -14% | 21% |
+| soybean | 7d | moving_avg_7 | 56 | 6.29 % | -17% | 18% |
+| soybean | 14d | prophet | 9 | 7.44 % | -6% | 33% |
+| soybean | 14d | naive | 56 | 8.64 % | +0% | 0% |
+| soybean | 14d | lightgbm | 56 | 8.94 % | -6% | 36% |
+| soybean | 14d | moving_avg_7 | 56 | 9.16 % | -6% | 27% |
+| tur | 7d | prophet | 6 | 2.65 % | -8% | 0% |
+| tur | 7d | naive | 34 | 3.49 % | +0% | 0% |
+| tur | 7d | moving_avg_7 | 34 | 3.60 % | -8% | 38% |
+| tur | 7d | lightgbm | 34 | 3.81 % | -6% | 29% |
+| tur | 14d | naive | 35 | 5.41 % | +0% | 0% |
+| tur | 14d | moving_avg_7 | 35 | 5.41 % | -1% | 46% |
+| tur | 14d | prophet | 6 | 5.49 % | -17% | 0% |
+| tur | 14d | lightgbm | 35 | 5.56 % | -0% | 49% |
 
 Backtest: 24 rolling cutoffs, 14 days apart, per series.
-Signals today: {'SELL': 21}.
-Cleaning: raw_rows=12435, dropped_other_commodity=0, dropped_missing_or_zero=0, fixed_per_kg_units=37, dropped_out_of_range=35, fixed_min_max_swapped=34, dropped_duplicates=0, dropped_outliers=0, clean_rows=14755.
+Signals today: {'SELL': 114, 'HOLD': 7}.
+Cleaning: raw_rows=275475, dropped_other_commodity=0, dropped_missing_or_zero=0, fixed_per_kg_units=12, dropped_out_of_range=6, fixed_min_max_swapped=1, dropped_duplicates=2231, dropped_outliers=1957, clean_rows=291529.
 
-**What this shows:** the synthetic prices are mostly a random walk, so the naive forecast is close to optimal, and the backtest correctly refuses to credit any model with skill (median skill ≈ 0 or negative). Every signal comes out SELL, which is the conservative rule doing its job. Prophet is the worst model here: its smooth trend and seasonality curve overreacts on noisy daily prices. With real data, rerun `python -m mandi.report` to regenerate this table.
+**How to read it.** *Skill* = how much lower a model's error is than naive ("the price stays the same"), on the same series and cutoffs. Mean MAPE isn't comparable across rows with different series counts: Prophet only runs on Wardha markets and the regional series.
+
+**What it shows:**
+- **No model beats naive on the median, for any crop or horizon.** Over 1–2 weeks, mandi prices behave close to a random walk, so "today's price" is very hard to beat. This is the expected result, and the reason the signal rule is conservative.
+- **Models do help on some markets.** LightGBM beats naive on 13–49 % of series (best: tur at 14 days, 49 %). 49 of the 121 series have a model at least 5 % better than naive.
+- **Today: 7 HOLD, 114 SELL.** A HOLD needs that market's best model to beat naive by ≥ 5 % *and* to expect a ≥ 3 % rise in 14 days. For **Wardha** itself, all three crops are SELL: cotton and tur models expect roughly flat prices, and no soybean model beats naive.
+
+**Honest caveats:**
+- *Winner's curse:* the best of 4 models is chosen per series on the same backtest that measures its skill, so some "≥ 5 % skill" winners are luck. The fix is to choose the model on older cutoffs and measure skill on newer ones (see PLAN.md).
+- The first real run exposed five bugs that synthetic data never could. These include LightGBM silently falling back to naive on 97 of 121 series, and Prophet sitting 20 % below the market. All are fixed and tested; the stories are in [BUILD_LOG.md](BUILD_LOG.md).
+
+<details><summary>Pipeline check on synthetic data (before real data was available)</summary>
+
+`python -m mandi.pipeline demo` generates random-walk prices with seasonality and deliberately injected mess. As expected, no model showed skill there and every signal was SELL. Its only job is to prove the stages work together without the API.
+</details>
 
 ## How to run
 
