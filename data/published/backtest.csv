@@ -126,7 +126,7 @@ cotton,Pulgaon,moving_avg_7,14,389.1883,4.7297,0.5455,11,-0.0404
 cotton,Pulgaon,naive,7,330.4545,3.6337,0.7273,11,0.0000
 cotton,Pulgaon,naive,14,374.0909,4.5217,0.6364,11,0.0000
 cotton,Pulgaon,prophet,7,330.8081,3.6334,0.7273,11,-0.0011
-cotton,Pulgaon,prophet,14,361.5113,4.3634,0.7273,11,0.0336
+cotton,Pulgaon,prophet,14,361.5113,4.3634,0.6364,11,0.0336
 cotton,Ralegaon,lightgbm,7,244.5749,2.9402,0.4444,9,-0.0329
 cotton,Ralegaon,lightgbm,14,488.3455,5.7337,0.5455,11,-0.0307
 cotton,Ralegaon,moving_avg_7,7,415.8571,4.9268,0.5556,9,-0.7563
@@ -139,7 +139,7 @@ cotton,Samudrapur,moving_avg_7,7,375.8929,4.5651,0.5625,16,0.0300
 cotton,Samudrapur,moving_avg_7,14,375.5102,4.4851,0.5000,14,-0.1429
 cotton,Samudrapur,naive,7,387.5000,4.7604,0.5625,16,0.0000
 cotton,Samudrapur,naive,14,328.5714,3.9167,0.7143,14,0.0000
-cotton,Samudrapur,prophet,7,579.1071,6.8377,0.6875,16,-0.4945
+cotton,Samudrapur,prophet,7,579.1071,6.8377,0.8125,16,-0.4945
 cotton,Samudrapur,prophet,14,715.2069,8.2391,0.7143,14,-1.1767
 cotton,Savner,lightgbm,7,172.5352,2.0789,0.6875,16,-0.8716
 cotton,Savner,lightgbm,14,321.9698,3.8415,0.6875,16,-0.6098
@@ -182,7 +182,7 @@ cotton,Vidarbha (median),moving_avg_7,14,284.5286,3.3939,0.6500,20,0.0082
 cotton,Vidarbha (median),naive,7,172.5750,1.9841,0.7500,20,0.0000
 cotton,Vidarbha (median),naive,14,286.8750,3.3697,0.7500,20,0.0000
 cotton,Vidarbha (median),prophet,7,176.0339,2.0157,0.9500,20,-0.0200
-cotton,Vidarbha (median),prophet,14,294.7762,3.4599,0.9000,20,-0.0275
+cotton,Vidarbha (median),prophet,14,294.7762,3.4599,0.8500,20,-0.0275
 cotton,Wardha,lightgbm,7,131.0154,1.5806,0.7857,14,-0.4882
 cotton,Wardha,lightgbm,14,282.3711,3.2776,0.6429,14,-0.2354
 cotton,Wardha,moving_avg_7,7,113.4643,1.3888,0.8571,14,-0.2888
@@ -256,7 +256,7 @@ soybean,Ashti(Karanja),moving_avg_7,14,509.0977,8.3031,0.5263,19,0.1077
 soybean,Ashti(Karanja),naive,7,386.7647,5.8891,0.4706,17,0.0000
 soybean,Ashti(Karanja),naive,14,570.5263,9.1389,0.4211,19,0.0000
 soybean,Ashti(Karanja),prophet,7,413.6087,6.2342,0.6471,17,-0.0694
-soybean,Ashti(Karanja),prophet,14,550.2154,8.6680,0.5789,19,0.0356
+soybean,Ashti(Karanja),prophet,14,550.2154,8.6680,0.6316,19,0.0356
 soybean,Babhulgaon,lightgbm,7,233.9397,3.6901,0.5789,19,-0.2085
 soybean,Babhulgaon,lightgbm,14,454.9055,7.3190,0.2727,22,0.0140
 soybean,Babhulgaon,moving_avg_7,7,250.3008,4.0656,0.6316,19,-0.2930
@@ -347,7 +347,7 @@ soybean,Hinganghat,moving_avg_7,7,301.4881,5.4901,0.7083,24,-0.0404
 soybean,Hinganghat,moving_avg_7,14,463.6310,8.3296,0.5000,24,0.0065
 soybean,Hinganghat,naive,7,289.7917,5.1994,0.7917,24,0.0000
 soybean,Hinganghat,naive,14,466.6667,8.4011,0.5000,24,0.0000
-soybean,Hinganghat,prophet,7,306.7356,5.5306,0.8333,24,-0.0585
+soybean,Hinganghat,prophet,7,306.7356,5.5306,0.7917,24,-0.0585
 soybean,Hinganghat,prophet,14,496.5950,8.9199,0.5417,24,-0.0641
 soybean,Kalamb,lightgbm,7,359.4508,6.6294,0.5714,7,-0.1982
 soybean,Kalamb,lightgbm,14,393.7745,6.8035,0.5833,12,0.1409
@@ -465,8 +465,8 @@ soybean,Sindi,moving_avg_7,7,350.9921,5.7052,0.6111,18,-0.0672
 soybean,Sindi,moving_avg_7,14,454.6617,7.5468,0.4211,19,-0.1219
 soybean,Sindi,naive,7,328.8889,5.4292,0.6111,18,0.0000
 soybean,Sindi,naive,14,405.2632,6.7809,0.6316,19,0.0000
-soybean,Sindi,prophet,7,338.4435,5.5437,0.7778,18,-0.0291
-soybean,Sindi,prophet,14,389.7701,6.5441,0.6842,19,0.0382
+soybean,Sindi,prophet,7,338.4435,5.5437,0.8333,18,-0.0291
+soybean,Sindi,prophet,14,389.7701,6.5441,0.6316,19,0.0382
 soybean,Sindi(Selu),lightgbm,7,339.0378,5.7932,0.6250,24,-0.2664
 soybean,Sindi(Selu),lightgbm,14,487.8326,8.1743,0.5652,23,-0.0428
 soybean,Sindi(Selu),moving_avg_7,7,290.2083,4.9459,0.6667,24,-0.0840
@@ -474,7 +474,7 @@ soybean,Sindi(Selu),moving_avg_7,14,477.1429,8.0740,0.4348,23,-0.0199
 soybean,Sindi(Selu),naive,7,267.7083,4.5248,0.6250,24,0.0000
 soybean,Sindi(Selu),naive,14,467.8261,7.8471,0.5217,23,0.0000
 soybean,Sindi(Selu),prophet,7,282.0284,4.7913,0.8750,24,-0.0535
-soybean,Sindi(Selu),prophet,14,440.7346,7.3787,0.7391,23,0.0579
+soybean,Sindi(Selu),prophet,14,440.7346,7.3787,0.6522,23,0.0579
 soybean,Telhara,lightgbm,7,293.3534,4.5500,0.4667,15,-0.2089
 soybean,Telhara,lightgbm,14,476.4789,7.4733,0.4000,15,-0.0480
 soybean,Telhara,moving_avg_7,7,303.0476,4.6390,0.6000,15,-0.2488
@@ -529,8 +529,8 @@ soybean,Vidarbha (median),moving_avg_7,7,259.0521,4.3191,0.5833,24,-0.1811
 soybean,Vidarbha (median),moving_avg_7,14,402.2143,6.5510,0.5417,24,-0.0813
 soybean,Vidarbha (median),naive,7,219.3229,3.7527,0.6250,24,0.0000
 soybean,Vidarbha (median),naive,14,371.9792,6.0954,0.4583,24,0.0000
-soybean,Vidarbha (median),prophet,7,239.3231,4.0512,0.8750,24,-0.0912
-soybean,Vidarbha (median),prophet,14,395.7396,6.4819,0.7917,24,-0.0639
+soybean,Vidarbha (median),prophet,7,239.3231,4.0512,0.8333,24,-0.0912
+soybean,Vidarbha (median),prophet,14,395.7396,6.4819,0.7083,24,-0.0639
 soybean,Wardha,lightgbm,7,235.1255,3.8240,0.7083,24,-0.0800
 soybean,Wardha,lightgbm,14,375.8079,6.2083,0.5000,24,-0.0867
 soybean,Wardha,moving_avg_7,7,267.5149,4.3795,0.6667,24,-0.2288
@@ -588,7 +588,7 @@ tur,Arvi,moving_avg_7,14,318.1250,3.9334,0.8750,24,0.0492
 tur,Arvi,naive,7,186.0870,2.3685,0.9130,23,0.0000
 tur,Arvi,naive,14,334.5833,4.1518,0.8333,24,0.0000
 tur,Arvi,prophet,7,205.0775,2.6646,0.8696,23,-0.1021
-tur,Arvi,prophet,14,398.4414,4.9842,0.7083,24,-0.1909
+tur,Arvi,prophet,14,398.4414,4.9842,0.7500,24,-0.1909
 tur,Balapur,lightgbm,7,418.4000,5.2397,0.6111,18,-0.0219
 tur,Balapur,lightgbm,14,490.9275,5.7456,0.6111,18,-0.2807
 tur,Balapur,moving_avg_7,7,398.1746,4.9626,0.8333,18,0.0275
@@ -713,8 +713,8 @@ tur,Sindi(Selu),moving_avg_7,7,208.7202,2.6982,0.8333,24,-0.2203
 tur,Sindi(Selu),moving_avg_7,14,325.0932,4.0025,0.8261,23,-0.0385
 tur,Sindi(Selu),naive,7,171.0417,2.1965,0.8333,24,0.0000
 tur,Sindi(Selu),naive,14,313.0435,3.8190,0.8261,23,0.0000
-tur,Sindi(Selu),prophet,7,183.6988,2.3510,1.0000,24,-0.0740
-tur,Sindi(Selu),prophet,14,345.2935,4.2191,0.9130,23,-0.1030
+tur,Sindi(Selu),prophet,7,183.6988,2.3510,0.9583,24,-0.0740
+tur,Sindi(Selu),prophet,14,345.2935,4.2191,0.9565,23,-0.1030
 tur,Telhara,lightgbm,7,207.1750,2.4041,0.7059,17,-0.3976
 tur,Telhara,lightgbm,14,300.1659,3.5678,0.7222,18,0.0521
 tur,Telhara,moving_avg_7,7,191.7647,2.2775,0.8235,17,-0.2937
@@ -752,7 +752,7 @@ tur,Vidarbha (median),moving_avg_7,14,334.1399,4.0764,0.7917,24,-0.0059
 tur,Vidarbha (median),naive,7,195.0729,2.5125,0.7917,24,0.0000
 tur,Vidarbha (median),naive,14,332.1667,4.0114,0.7500,24,0.0000
 tur,Vidarbha (median),prophet,7,204.0627,2.6166,0.9583,24,-0.0461
-tur,Vidarbha (median),prophet,14,386.8635,4.7275,0.8333,24,-0.1647
+tur,Vidarbha (median),prophet,14,386.8635,4.7275,0.8750,24,-0.1647
 tur,Wardha,lightgbm,7,199.8704,2.6288,0.7500,24,-0.1743
 tur,Wardha,lightgbm,14,297.0587,3.5667,0.7083,24,0.1258
 tur,Wardha,moving_avg_7,7,247.0387,3.0505,0.7917,24,-0.4514
