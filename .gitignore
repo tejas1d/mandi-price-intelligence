@@ -24,3 +24,7 @@ Thumbs.db
 
 # CSVs downloaded from the data.gov.in website (raw input, regenerable)
 data/import/
+
+# The working database: full raw history, 60+ MB, rebuilt from data/import or the API.
+# Results are published as small text files in data/published/ instead (see mandi/report.py).
+data/mandi.db

@@ -167,8 +167,12 @@ def import_csv(conn, path) -> dict:
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     with open(Path(path), newline="", encoding="utf-8-sig") as f:
         records = list(csv.DictReader(f))
-    rows = [r for r in (normalize_record(x, now) for x in records) if r]
-    rows = [r for r in rows if _canon(r["commodity"]) in TARGET_COMMODITIES]
+    # Most rows are other crops (onion, wheat, ...): drop them before the
+    # per-row normalising work. The commodity column is the same in both header
+    # styles the site produces ("Commodity" in previews and downloads alike).
+    ours = [x for x in records
+            if _canon(str(x.get("Commodity", x.get("commodity", "")))) in TARGET_COMMODITIES]
+    rows = [r for r in (normalize_record(x, now) for x in ours) if r]
     n = db.upsert_raw(conn, rows)
     db.log_fetch(conn, now, "csv", json.dumps({"file": Path(path).name}), n, "ok")
     print(f"  {Path(path).name}: {len(records)} records, {n} kept (our crops)")

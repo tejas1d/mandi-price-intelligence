@@ -1,7 +1,14 @@
-"""Print a Markdown summary of backtest results (for the README).
+"""Summaries of the results, for the README and for publishing to GitHub.
 
-    python -m mandi.report                 # real database
-    python -m mandi.report data/demo.db    # synthetic demo
+    python -m mandi.report                     # print the README table (real DB)
+    python -m mandi.report data/demo.db        # ... for the synthetic demo
+    python -m mandi.report --publish           # write data/published/ (daily job)
+
+Why publish text instead of committing the database: data/mandi.db holds the
+full raw history (~275k rows, 60+ MB). Committing a binary that size every day
+would add gigabytes a year to the repository, and GitHub rejects files over
+100 MB. The published CSVs are small, and git stores their daily changes as
+tiny text diffs. The database itself can always be rebuilt (import-csv / backfill).
 """
 
 import sqlite3
@@ -11,7 +18,10 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import config
+from . import config, db
+
+PUBLISHED_DIR = config.DATA_DIR / "published"
+PUBLISHED_TABLES = ("signals", "backtest", "forecasts", "run_info")
 
 
 def summary_markdown(db_path: Path) -> str:
@@ -39,5 +49,30 @@ def summary_markdown(db_path: Path) -> str:
     return "\n".join(lines)
 
 
+def publish(db_path: Path, out_dir: Path = PUBLISHED_DIR) -> list[Path]:
+    """Write the small result tables as CSV + a Markdown summary."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    written = []
+    with closing(sqlite3.connect(db_path)) as c:
+        for table in PUBLISHED_TABLES:
+            df = db.read_table(c, table)
+            if df.empty:
+                continue
+            path = out_dir / f"{table}.csv"
+            df.to_csv(path, index=False, float_format="%.4f", lineterminator="\n")
+            written.append(path)
+    if written:
+        path = out_dir / "summary.md"
+        path.write_text(summary_markdown(db_path) + "\n", encoding="utf-8")
+        written.append(path)
+    return written
+
+
 if __name__ == "__main__":
-    print(summary_markdown(Path(sys.argv[1]) if len(sys.argv) > 1 else config.DB_PATH))
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    db_path = Path(args[0]) if args else config.DB_PATH
+    if "--publish" in sys.argv:
+        for p in publish(db_path):
+            print(f"published {p.relative_to(config.ROOT)}")
+    else:
+        print(summary_markdown(db_path))

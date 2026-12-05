@@ -3,7 +3,7 @@
 [![tests](https://github.com/tejas1d/mandi-price-intelligence/actions/workflows/tests.yml/badge.svg)](https://github.com/tejas1d/mandi-price-intelligence/actions/workflows/tests.yml)
 
 **Should a farmer near Wardha sell cotton, soybean or tur today, or hold for two weeks?**
-This project collects daily government mandi prices, cleans them, forecasts 7 and 14 days ahead, checks honestly whether the forecasts beat a naive baseline, and turns them into a conservative **SELL / HOLD** signal. The results go to a Streamlit dashboard and a Telegram alert, and the whole pipeline runs every day on GitHub Actions.
+This project collects daily government mandi prices, cleans them, forecasts 7 and 14 days ahead, checks honestly whether the forecasts beat a naive baseline, and turns them into a conservative **SELL / HOLD** signal. The results go to a Streamlit dashboard and a Telegram alert, and the whole pipeline runs every day on a scheduled task.
 
 ## The problem
 
@@ -22,18 +22,19 @@ flowchart LR
     G --> H[(forecasts, backtest,<br/>signals)]
     H --> I[Streamlit dashboard]
     H --> J[Telegram alert]
-    K[Windows Task Scheduler<br/>10:00 IST daily, PC in India] -.runs, then git push.-> B
+    K[Windows Task Scheduler<br/>10:00 IST daily, PC in India] -.runs.-> B
+    H -->|small CSVs, git push| L[data/published/]
 ```
 
 | Stage | What it does | Key idea |
 |---|---|---|
-| **Extract** ([mandi/api.py](mandi/api.py), [mandi/ingest.py](mandi/ingest.py)) | Pages through the API for 5 Vidarbha districts (or imports website CSVs when the API is down); retries 429/5xx with exponential backoff; saves untouched responses to `data/raw/`. | Raw data is never edited, so cleaning can always be re-run. |
+| **Extract** ([mandi/api.py](mandi/api.py), [mandi/ingest.py](mandi/ingest.py)) | Pages through the API for 6 Vidarbha districts (or imports website CSVs when the API is down); retries 429/5xx with exponential backoff; saves untouched responses to `data/raw/`. | Raw data is never edited, so cleaning can always be re-run. |
 | **Load** ([mandi/db.py](mandi/db.py)) | `INSERT … ON CONFLICT DO UPDATE` on `(date, district, market, commodity, variety, grade)`. | Idempotency: re-running a day never duplicates rows. The daily job re-fetches 7 days to fill gaps left by outages. |
-| **Transform** ([mandi/clean.py](mandi/clean.py)) | Merges name variants (`Arhar (Tur/Red Gram)(Whole)` vs `Arhar(Tur/Red Gram)(Whole)`), fixes prices typed per kg, repairs swapped min/max, drops implausible values and trailing-median outliers, then takes one median price per day and market plus a regional series. | The outlier filter only looks **backwards**, so no future information leaks into training data. |
-| **Forecast** ([mandi/models.py](mandi/models.py), [mandi/backtest.py](mandi/backtest.py)) | Naive, 7-day moving average, LightGBM (lag, volatility and seasonality features; log-return target; quantile bands) and Prophet. | Rolling-origin backtest: 12 cutoffs, train only on the past, score MAE, MAPE, 80 % band coverage and **skill vs naive**. |
+| **Transform** ([mandi/clean.py](mandi/clean.py)) | Merges name variants (`Arhar (Tur/Red Gram)(Whole)` vs `Arhar(Tur/Red Gram)(Whole)`; `APMC Amarawati` vs `Amarawati`, merged only when the two names never report on the same day), fixes prices typed per kg, repairs swapped min/max, drops implausible values and trailing-median outliers, then takes one median price per day and market plus a regional series. | The outlier filter only looks **backwards**, so no future information leaks into training data. |
+| **Forecast** ([mandi/models.py](mandi/models.py), [mandi/backtest.py](mandi/backtest.py)) | Naive, 7-day moving average, LightGBM (lag, volatility and seasonality features; log-return target; quantile bands) and Prophet. | Rolling-origin backtest: 24 cutoffs, train only on the past, score MAE, MAPE, 80 % band coverage and **skill vs naive**. |
 | **Decide** ([mandi/forecast.py](mandi/forecast.py)) | HOLD only if the best model beats naive by ≥ 5 % **and** expects a ≥ 3 % rise in 14 days; otherwise SELL. | A forecast without proven skill is not a reason to take a risk. |
 | **Serve** ([app/dashboard.py](app/dashboard.py), [mandi/alerts.py](mandi/alerts.py)) | Price history with forecast bands, a backtest table, signals for all markets, a data-quality report; a Telegram message for Wardha. | |
-| **Automate** ([scripts/run_daily.ps1](scripts/run_daily.ps1), [.github/workflows](.github/workflows)) | Task Scheduler runs fetch → transform → alert daily, then commits and pushes the DB. GitHub Actions runs pytest on every push; the pipeline workflow is a manual button. | GitHub's runners can't connect to data.gov.in (likely geo-blocked), so the schedule runs from India. A circuit breaker stops a run within minutes when the API is down. |
+| **Automate** ([scripts/run_daily.ps1](scripts/run_daily.ps1), [.github/workflows](.github/workflows)) | Task Scheduler runs fetch → transform → alert daily, then publishes small result CSVs to `data/published/` and pushes them. GitHub Actions runs pytest on every push; the pipeline workflow is a manual button. | GitHub's runners can't connect to data.gov.in (likely geo-blocked), so the schedule runs from India. A circuit breaker stops a run within minutes when the API is down. |
 
 ## Results
 
@@ -97,9 +98,11 @@ Copy-Item .env.example .env      # then paste your data.gov.in key into .env
 .venv\Scripts\python.exe -m mandi.report
 ```
 
-**Automation:** register the daily task once (commands at the top of [scripts/run_daily.ps1](scripts/run_daily.ps1)). It runs at 10:00 IST, or as soon as the PC is on, and pushes `data/mandi.db` to GitHub. Tests run on GitHub Actions on every push. The `daily-pipeline` workflow (needs the `DATA_GOV_IN_API_KEY` repository secret) is kept as a manual button in case GitHub's runners can reach the API again.
+**Getting the history (while the API is down):** on the [dataset page](https://www.data.gov.in/resource/variety-wise-daily-market-prices-data-commodity), log in, open **Data**, pick State = Maharashtra and a District, then **Preview & Download → Download**. Fill in the purpose form (it has a CAPTCHA), then download the file from **Download History**. Each file is the district's full history (all crops) with headers like `Arrival_Date,Commodity,…`. Put the files in `data\import\` (git-ignored) and run `import-csv data\import`. Re-importing is safe: rows are upserted on their natural key.
 
-**Dashboard hosting:** Streamlit Community Cloud → New app → this repo → `app/dashboard.py`. It reads the committed `data/mandi.db`.
+**Automation:** register the daily task once (commands at the top of [scripts/run_daily.ps1](scripts/run_daily.ps1)). It runs at 10:00 IST, or as soon as the PC is on, and pushes `data/published/` (signals, backtest, forecasts, summary) to GitHub. The database itself stays local: it holds the full raw history (60+ MB), which is too big to commit daily. Tests run on GitHub Actions on every push. The `daily-pipeline` workflow (needs the `DATA_GOV_IN_API_KEY` repository secret) is kept as a manual button in case GitHub's runners can reach the API again.
+
+**Dashboard:** runs locally against `data/mandi.db`. (Hosting it on Streamlit Community Cloud needs it to read `data/published/` instead; see PLAN.md.)
 
 ## Project structure
 
@@ -108,7 +111,8 @@ mandi/            pipeline package (config, api, ingest, db, clean, models, back
 scripts/          run_daily.ps1 for Windows Task Scheduler
 app/dashboard.py  Streamlit app
 tests/            pytest suite (ingest, retries, key redaction, cleaning, leakage, signal rule)
-data/mandi.db     the database (committed by the daily job); data/raw/ is git-ignored
+data/published/   daily results as small CSVs + summary.md (committed by the daily job)
+data/mandi.db     the working database (git-ignored; rebuild with import-csv or backfill)
 PLAN.md           decisions and why · BUILD_LOG.md  problems hit and how they were solved
 ```
 

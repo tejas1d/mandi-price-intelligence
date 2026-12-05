@@ -24,9 +24,7 @@ HOME_DISTRICT = "Wardha"
 # Wardha and its neighbours: the big Vidarbha cotton / soybean / tur markets.
 # Spelled EXACTLY as the source's district list (checked 2026-12-05): the API
 # filter is an exact match, so "Amravati" would silently return 0 rows.
-# Yavatmal is not in the source's list at all, so Akola (a major Vidarbha
-# cotton/soybean market) takes its place.
-DISTRICTS = ["Wardha", "Nagpur", "Amarawati", "Akola", "Chandrapur"]
+DISTRICTS = ["Wardha", "Nagpur", "Amarawati", "Akola", "Chandrapur", "Yavatmal"]
 
 # Canonical crop -> every spelling seen in the source (matching ignores case/spaces).
 CROPS = {
@@ -40,19 +38,36 @@ CROPS = {
     ],
 }
 
-# Plausible modal price range in Rs/quintal; used to catch unit errors and typos.
+# Absolute sanity bounds in Rs/quintal: catch only the impossible. They must hold
+# for every year in the data: the real downloads go back to 2001, when soybean
+# traded around Rs 1,000 (a 2026-sized floor of Rs 2,000 silently dropped 17 % of
+# all rows, i.e. most of 2001-2011). Typos *relative to recent prices* are the
+# trailing-median outlier filter's job, not this one.
 PLAUSIBLE_RANGE = {
-    "cotton": (3000, 15000),
-    "soybean": (2000, 10000),
-    "tur": (3000, 16000),
+    "cotton": (800, 20000),
+    "soybean": (500, 12000),
+    "tur": (800, 20000),
 }
+# A modal price below this is a per-kg entry (no crop here ever traded under
+# Rs 300/quintal); it is repaired x100 if that lands inside the bounds above.
+PER_KG_BELOW = 300
 
-# Known duplicate/variant market names -> one canonical name.
+# Model only the most recent years. Older prices belong to a different regime
+# (MSP levels, export rules, the 2021-22 cotton spike) and slow every fit;
+# cleaning still keeps all of history in prices_clean.
+MODEL_HISTORY_YEARS = 10
+
+# Renamed markets -> one canonical name. Matched after APMC prefixes, address
+# tails, bracket spacing and case are normalised (see clean.canonical_market),
+# so one entry covers every spelling. Each merge was checked on the real data
+# (2026-12-05): the two names must NOT report on the same days. Names that do
+# overlap are different markets and stay separate: Sindi vs Sindi(Selu) (1,533
+# shared days), Ashti vs Ashti(Karanja), Umarkhed vs Umarked(Danki).
 MARKET_ALIASES = {
-    "Amarawati": "Amravati",
+    "Amarawati": "Amravati",            # renamed Nov 2025; 2 shared days
     "Amravati(F&V)": "Amravati",
-    "Sindi(Selu)": "Sindi",
-    "Hinganghat APMC": "Hinganghat",
+    "Yeotmal": "Yavatmal",              # renamed Apr-May 2026; 18 shared days
+    "Sindi Branch Seloo": "Sindi(Selu)",  # Selu sub-yard of Sindi APMC
 }
 
 REGION_MARKET = "Vidarbha (median)"   # synthetic series: median across markets

@@ -10,7 +10,7 @@ on:
   workflow_dispatch:            # "Run workflow" button for manual runs
 
 permissions:
-  contents: write               # needed to commit the updated database
+  contents: read                # smoke check only: commits nothing
 
 concurrency:
   group: daily-pipeline
@@ -37,12 +37,6 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python -m mandi.pipeline run --days 7
-
-      - name: Commit updated database
-        if: always()            # keep whatever was fetched even if a later step failed
-        run: |
-          git config user.name "mandi-bot"
-          git config user.email "mandi-bot@users.noreply.github.com"
-          git add data/mandi.db
-          git diff --cached --quiet || git commit -m "data: daily update $(date -u +%F)"
-          git pull --rebase --autostash && git push
+      # No commit step: the database (full history, 60+ MB) is not in the repo, so
+      # a runner only ever has the last 7 days. This workflow is a connectivity /
+      # smoke check. Results are published by scripts/run_daily.ps1 on the home PC.

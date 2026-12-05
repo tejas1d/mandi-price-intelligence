@@ -27,11 +27,28 @@ def canonical_crop(commodity: str) -> str | None:
     return _CROP_LOOKUP.get(re.sub(r"\s+", "", str(commodity)).lower())
 
 
+_APMC = re.compile(r"\b(APMC|Agricultur(?:e|al) Produce Market Committee)\b", re.I)
+_ADDRESS_TAIL = re.compile(r",\s*(Tal|Dist)\b.*$", re.I)   # ", Tal Pusad, Dist Yeotmal"
+_MARKET_ALIASES = {k.lower(): v for k, v in config.MARKET_ALIASES.items()}
+
+
 def canonical_market(name: str) -> str:
+    """'APMC  Sindi (Selu) ' / 'Sindi(Selu) APMC' / 'SINDI(SELU)' -> 'Sindi(Selu)'.
+
+    Normalise the *form* first (prefixes, address tails, spacing, case), and only
+    then apply aliases, so one alias entry covers every spelling of that form.
+    (Applying aliases first split Amravati in two: 'Amarawati' matched the alias,
+    'APMC Amarawati' did not.)
+    """
     s = re.sub(r"\s+", " ", str(name)).strip()
-    s = config.MARKET_ALIASES.get(s, s)
-    s = re.sub(r"\s*\bAPMC\b\s*", " ", s, flags=re.I).strip()
-    return s.title() if s.isupper() or s.islower() else s
+    s = _ADDRESS_TAIL.sub("", s)
+    s = _APMC.sub(" ", s)
+    s = re.sub(r"\s*\(\s*", "(", s)
+    s = re.sub(r"\s*\)", ")", s)
+    s = re.sub(r"\s+", " ", s).strip(" ,-")
+    if s.isupper() or s.islower():
+        s = s.title()
+    return _MARKET_ALIASES.get(s.lower(), s)
 
 
 def clean_raw(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
@@ -60,8 +77,8 @@ def clean_raw(raw: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
     # Unit repair: a price ~100x too small was almost certainly entered per kg.
     lo = df["crop"].map(lambda c: config.PLAUSIBLE_RANGE[c][0])
     hi = df["crop"].map(lambda c: config.PLAUSIBLE_RANGE[c][1])
-    per_kg = (df["modal_price"] < lo / 20) & (df["modal_price"] * 100 >= lo) & \
-             (df["modal_price"] * 100 <= hi)
+    per_kg = (df["modal_price"] < config.PER_KG_BELOW) & \
+             (df["modal_price"] * 100 >= lo) & (df["modal_price"] * 100 <= hi)
     for c in ("min_price", "max_price", "modal_price"):
         df.loc[per_kg, c] = df.loc[per_kg, c] * 100
     report["fixed_per_kg_units"] = int(per_kg.sum())

@@ -59,6 +59,45 @@ Problems hit, what was tried, what worked. (Interview material: for each one, be
   - Markets are named like `APMC Arvi`; the cleaner strips `APMC`. Tur's third spelling, `Red gram/Arhar/Tur(whole)`, was already in the config.
 - **Lesson:** "Silent zero rows" is the dangerous failure. A wrong filter value doesn't raise an error; it just returns nothing. Always check filter values against the source's own list.
 
+## 2026-12-05 — First real data: three bugs the synthetic data could never show
+
+Downloaded the full history for 6 districts from the website (login + one CAPTCHA per file; the file is built server-side and listed under *Download History*): **1,091,788 rows, 2001 → 2026-12-04**, of which 275,691 are cotton/soybean/tur. Import takes 16 s.
+
+Before modelling anything, I profiled the data instead of trusting the cleaner. Each check found a bug:
+
+1. **Market names: an alias split one market into two.**
+   - *Symptom:* a survey of canonical names showed both `Amravati` (9,570 rows, ends 2025-11-03) and `Amarawati` (890 rows, starts 2025-11-01).
+   - *Cause:* aliases ran *before* the `APMC` prefix was stripped. Plain `Amarawati` matched the alias; `APMC Amarawati` didn't, and became `Amarawati`.
+   - *Fix:* normalise the form first (APMC, spelled-out "Agricultural Produce Market Committee", `, Tal … , Dist …` address tails, bracket spacing, case), then alias.
+   - *Merge rule, decided with evidence:* two names are the same market only if they **don't report on the same days**. Yeotmal→Yavatmal (18 shared days, a 2026 rename) and Amarawati→Amravati (2 shared days) merge. Sindi vs Sindi(Selu) share **1,533** days with different prices, so they are two markets. My original alias `Sindi(Selu)→Sindi`, written from intuition, had been averaging two markets into one series. The same check keeps Ashti/Ashti(Karanja) and Umarkhed/Umarked(Danki) apart.
+
+2. **The "plausible range" deleted a decade.**
+   - *Symptom:* the cleaning report said `dropped_out_of_range: 46,563` (17 % of rows).
+   - *Cause:* ranges were set from 2026 prices (cotton ≥ ₹3,000, soybean ≥ ₹2,000). The real median was ₹1,879 for cotton in 2006 and ₹1,040 for soybean in 2001, so 2001–2011 was almost entirely "out of range".
+   - *Fix:* split the jobs. Absolute bounds now catch only the impossible and hold across all years. Typos relative to *recent* prices are the trailing-median outlier filter's job. The per-kg repair got its own fixed trigger (< ₹300/q) instead of being derived from the range floor.
+   - *Lesson:* a fixed threshold on a nominal price silently encodes one year's price level.
+
+3. **"7-day return" meant "7 rows ago".**
+   - *Cause:* cotton and soybean markets close for months off-season. On a gappy index, `shift(7)` is 7 *observations*, so a feature could span 3 months, and the 14-day LightGBM target could really be a 3-month one. The synthetic data was gap-free, so no test could see it.
+   - *Fix:* LightGBM builds features and targets on a calendar-daily index (`asfreq("D")`). Windows that cross a gap become NaN and drop out.
+   - *Proof:* a new test with a 90-day gap fails on the old code and passes on the new.
+
+4. **My gap fix created a new silent failure: LightGBM became naive.**
+   - *Symptom:* the first real backtest gave LightGBM a median skill of exactly **+0 %**. For Wardha tur it was the "best model", yet its forecast equalled the last price to the rupee.
+   - *Cause:* on the calendar-daily index, a strict 90-day window is NaN whenever a market had any gap in the last 90 days. The old code fell back to naive if *any* feature was NaN today, and dropped every training row with *any* NaN. Measured: **97 of 121** series fell back, and 71 % of training days were thrown away. The backtest had mostly compared naive with naive.
+   - *Fix:* `min_periods` on the rolling windows, keep rows with NaN features (LightGBM routes missing values natively), and no fallback on a NaN feature.
+   - *Proof:* a test with a recently reopened market asserts the forecast is not the last price; it fails on the old code.
+   - *Lesson:* a skill of *exactly* 0 isn't "no skill", it's a sign the model never ran. A fallback that hides a failure needs a counter or a test.
+
+5. **Prophet was 20 % off, at every cutoff.**
+   - *Symptom:* tur 7-day skill −663 %, MAPE 17 %.
+   - *Cause:* printing six cutoffs showed Prophet predicting ~₹7,200–7,800 while the market was ₹8,100–9,700. Prophet forecasts the level of its fitted trend curve, which (with a stiff trend) lagged a months-long rally. For a 7-day forecast, ignoring today's price is fatal.
+   - *Fix:* anchor it. Apply Prophet's predicted *change* (today → t+h) to today's actual price. On Wardha its skill went from about −400 % to between −1 % and −24 %: no longer broken, still not better than naive. The backtest still judges it, so anchoring can't inflate it unfairly.
+
+Also decided: model only the last **10 years** (`MODEL_HISTORY_YEARS`). Older prices are a different regime (MSP levels, export rules) and slow every fit; `prices_clean` still keeps all of history.
+
+Correction: on 2026-12-04 I wrote that Yavatmal "isn't in the source's district list". It is (as of today), so it is back in `DISTRICTS`.
+
 ## 2026-12-04 — Design notes worth explaining in an interview
 
 - **Idempotent loads:** `raw_prices` has a natural primary key and every write is an UPSERT. Re-running a day, or overlapping the daily window by 7 days, can never create duplicates. A test proves it.

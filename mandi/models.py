@@ -57,10 +57,12 @@ def make_features(s: pd.Series) -> pd.DataFrame:
     f = pd.DataFrame(index=s.index)
     for k in (1, 3, 7, 14, 28):
         f[f"ret_{k}"] = lp - lp.shift(k)
-    f["vol_7"] = lp.diff().rolling(7).std()
-    f["vol_28"] = lp.diff().rolling(28).std()
-    f["dev_28"] = lp - lp.rolling(28).mean()
-    f["dev_90"] = lp - lp.rolling(90).mean()
+    # min_periods: on a calendar-daily index a seasonal market has NaN days, and a
+    # strict 90-day window would be NaN for most of the year (see BUILD_LOG).
+    f["vol_7"] = lp.diff().rolling(7, min_periods=4).std()
+    f["vol_28"] = lp.diff().rolling(28, min_periods=14).std()
+    f["dev_28"] = lp - lp.rolling(28, min_periods=14).mean()
+    f["dev_90"] = lp - lp.rolling(90, min_periods=45).mean()
     doy = s.index.day_of_year
     f["doy_sin"] = np.sin(2 * np.pi * doy / 365.25)
     f["doy_cos"] = np.cos(2 * np.pi * doy / 365.25)
@@ -76,8 +78,13 @@ class LightGBM:
         self.n_estimators = n_estimators
 
     def fit(self, series: pd.Series):
+        # Seasonal markets have gaps of weeks or months. On the gappy index,
+        # shift(k) means "k rows" and a 14-day target could silently become a
+        # 3-month one. On a calendar-daily index shift(k) is exactly k days;
+        # rows whose window crosses a gap become NaN and drop out of training.
         self.s = series
-        self.feats = make_features(series)
+        self.daily = series.asfreq("D")
+        self.feats = make_features(self.daily)
         return self
 
     def _fit_predict(self, X, Y, x_new, **objective) -> float:
@@ -90,15 +97,17 @@ class LightGBM:
         return float(booster.predict(x_new)[0])
 
     def predict(self, horizons) -> Forecast:
-        lp = np.log(self.s)
+        lp = np.log(self.daily)
         last_x = self.feats.iloc[[-1]]
         last = float(self.s.iloc[-1])
-        if last_x.isna().any(axis=None):
-            return Naive().fit(self.s).predict(horizons)
+        # No fallback just because some feature is NaN today: LightGBM handles
+        # missing values natively. (The old "any NaN -> naive" rule silently turned
+        # LightGBM into naive on 97 of 121 real series.)
         out = {}
         for h in horizons:
             y = (lp.shift(-h) - lp).rename("y")
-            train = self.feats.join(y).dropna()
+            train = self.feats.join(y)
+            train = train[train["y"].notna() & train["ret_1"].notna()]
             if len(train) < 60:
                 out.update(Naive().fit(self.s).predict([h]))
                 continue
@@ -130,12 +139,18 @@ class ProphetModel:
         return self
 
     def predict(self, horizons) -> Forecast:
-        last_day = self.s.index[-1]
-        future = pd.DataFrame({"ds": [last_day + pd.Timedelta(days=h) for h in horizons]})
-        fc = self.m.predict(future)
-        return {h: (float(np.exp(r.yhat)), float(np.exp(r.yhat_lower)),
-                    float(np.exp(r.yhat_upper)))
-                for h, r in zip(horizons, fc.itertuples())}
+        # Anchored: use Prophet's predicted *change* from today to t+h, applied to
+        # today's actual price. Unanchored, Prophet forecasts the level of its
+        # fitted curve: on real tur prices that sat ~20 % below the market after a
+        # rally, at every backtest cutoff (BUILD_LOG 2026-12-05).
+        last_day, last = self.s.index[-1], float(self.s.iloc[-1])
+        days = [last_day] + [last_day + pd.Timedelta(days=h) for h in horizons]
+        fc = self.m.predict(pd.DataFrame({"ds": days}))
+        base = fc["yhat"].iloc[0]
+        return {h: (last * float(np.exp(r.yhat - base)),
+                    last * float(np.exp(r.yhat_lower - base)),
+                    last * float(np.exp(r.yhat_upper - base)))
+                for h, r in zip(horizons, fc.iloc[1:].itertuples())}
 
 
 def prophet_available() -> bool:
