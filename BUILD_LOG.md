@@ -45,6 +45,20 @@ Problems hit, what was tried, what worked. (Interview material: for each one, be
 - **Follow-up (same day, hours later):** Same 4 probes → still HTTP 502 after ~62 s on every keyed request; keyless still 400 in < 1 s. The outage lasted hours, so it's unlikely to be our query. Still unconfirmed: whether a brand-new key needs activation time.
 - **What we did about it:** Built and tested the whole pipeline against a **synthetic** dataset (`mandi/demo.py`) that has the same record shape and the same known mess (name variants, per-kg typos, extra zeros, swapped min/max, missing Sundays). This kept the work unblocked without ever pretending synthetic numbers are real: the dashboard shows a DEMO banner whenever it reads them.
 
+## 2026-12-05 — Bad key or broken server? Two cheap experiments settled it
+
+- **Symptom:** ~24 h of HTTP 502 (after ~61 s) for every request with our key. Two hypotheses: (H1) the API is down, (H2) our new key isn't active.
+- **Experiment 1: bypass the key.** The website's own *Preview* (Data tab → Maharashtra / Wardha) returned **77,880 records** instantly. So the data and the site work. The network log showed why: the website calls a *different* server (`www.data.gov.in/backend/dataapi/...`), not the public `api.data.gov.in`.
+- **Experiment 2: a deliberately fake key.** `api.data.gov.in` answered `403 {"error": "Key not authorised"}` in 0.5 s. So the gateway *does* check keys, and ours passes that check (it never gets a 403). Requests fail only *after* authorisation.
+- **Conclusion:** our key is valid; the public API's backend is broken, while the website's backend works. H1, narrowed to one server.
+- **Workaround:** `python -m mandi.pipeline import-csv FILE` loads a CSV downloaded from the website through the same normaliser and idempotent upsert as the API. The pipeline doesn't depend on one access path.
+- **Bonus findings from looking at real data for the first time** (now in a test that uses the exact headers):
+  - **District filter values must match the source exactly.** The source says `Amarawati`, not `Amravati`; our filter would have silently returned 0 rows. `Yavatmal` isn't in the source's list at all, so Akola replaced it. The list also has duplicate spellings (Ahmednagar/Ahilyanagar, Sholapur/Solapur, Jalana/Jalna, Vashim/Washim).
+  - Columns are `Arrival Date`, `Min Price`, `Max Price`, `Modal Price`, … (spaces); the normaliser maps them correctly.
+  - Dates are `dd/mm/yyyy`, which confirms the format we send in `filters[Arrival_Date]`.
+  - Markets are named like `APMC Arvi`; the cleaner strips `APMC`. Tur's third spelling, `Red gram/Arhar/Tur(whole)`, was already in the config.
+- **Lesson:** "Silent zero rows" is the dangerous failure. A wrong filter value doesn't raise an error; it just returns nothing. Always check filter values against the source's own list.
+
 ## 2026-12-04 — Design notes worth explaining in an interview
 
 - **Idempotent loads:** `raw_prices` has a natural primary key and every write is an UPSERT. Re-running a day, or overlapping the daily window by 7 days, can never create duplicates. A test proves it.

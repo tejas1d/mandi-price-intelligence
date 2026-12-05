@@ -22,7 +22,11 @@ PAUSE_BETWEEN_CALLS = 1.0   # seconds; no published rate limit, so be polite
 STATE = "Maharashtra"
 HOME_DISTRICT = "Wardha"
 # Wardha and its neighbours: the big Vidarbha cotton / soybean / tur markets.
-DISTRICTS = ["Wardha", "Nagpur", "Amravati", "Yavatmal", "Chandrapur"]
+# Spelled EXACTLY as the source's district list (checked 2026-12-05): the API
+# filter is an exact match, so "Amravati" would silently return 0 rows.
+# Yavatmal is not in the source's list at all, so Akola (a major Vidarbha
+# cotton/soybean market) takes its place.
+DISTRICTS = ["Wardha", "Nagpur", "Amarawati", "Akola", "Chandrapur"]
 
 # Canonical crop -> every spelling seen in the source (matching ignores case/spaces).
 CROPS = {

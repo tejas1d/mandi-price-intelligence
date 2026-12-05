@@ -27,7 +27,7 @@ flowchart LR
 
 | Stage | What it does | Key idea |
 |---|---|---|
-| **Extract** ([mandi/api.py](mandi/api.py), [mandi/ingest.py](mandi/ingest.py)) | Pages through the API for 5 Vidarbha districts; retries 429/5xx with exponential backoff; saves untouched responses to `data/raw/`. | Raw data is never edited, so cleaning can always be re-run. |
+| **Extract** ([mandi/api.py](mandi/api.py), [mandi/ingest.py](mandi/ingest.py)) | Pages through the API for 5 Vidarbha districts (or imports website CSVs when the API is down); retries 429/5xx with exponential backoff; saves untouched responses to `data/raw/`. | Raw data is never edited, so cleaning can always be re-run. |
 | **Load** ([mandi/db.py](mandi/db.py)) | `INSERT … ON CONFLICT DO UPDATE` on `(date, district, market, commodity, variety, grade)`. | Idempotency: re-running a day never duplicates rows. The daily job re-fetches 7 days to fill gaps left by outages. |
 | **Transform** ([mandi/clean.py](mandi/clean.py)) | Merges name variants (`Arhar (Tur/Red Gram)(Whole)` vs `Arhar(Tur/Red Gram)(Whole)`), fixes prices typed per kg, repairs swapped min/max, drops implausible values and trailing-median outliers, then takes one median price per day and market plus a regional series. | The outlier filter only looks **backwards**, so no future information leaks into training data. |
 | **Forecast** ([mandi/models.py](mandi/models.py), [mandi/backtest.py](mandi/backtest.py)) | Naive, 7-day moving average, LightGBM (lag, volatility and seasonality features; log-return target; quantile bands) and Prophet. | Rolling-origin backtest: 12 cutoffs, train only on the past, score MAE, MAPE, 80 % band coverage and **skill vs naive**. |
@@ -87,7 +87,8 @@ Copy-Item .env.example .env      # then paste your data.gov.in key into .env
 .venv\Scripts\streamlit.exe run app/dashboard.py
 
 # 3. Real data
-.venv\Scripts\python.exe -m mandi.pipeline backfill     # one-off history
+.venv\Scripts\python.exe -m mandi.pipeline backfill     # one-off history via the API
+.venv\Scripts\python.exe -m mandi.pipeline import-csv data\import   # or: CSVs downloaded from the website
 .venv\Scripts\python.exe -m mandi.pipeline transform    # clean + backtest + forecast
 .venv\Scripts\python.exe -m mandi.pipeline run          # what the daily job runs
 

@@ -2,10 +2,10 @@
 
 Daily cotton / soybean / tur prices for mandis around Wardha (Vidarbha): collect → store → clean → forecast 1–2 weeks ahead → dashboard → Telegram "sell or hold" alert → run daily.
 
-## Status (2026-12-04)
+## Status (2026-12-05)
 
-All stages are built, 12 tests pass, and the full pipeline runs end-to-end on **synthetic** data (`python -m mandi.pipeline demo`, ~7 min). The dashboard was checked headlessly and in a browser.
-**Real data has not been loaded yet**: every keyed data.gov.in request returned HTTP 502 after ~60 s all day (see BUILD_LOG). As soon as the API answers, run `backfill` then `transform`.
+All stages are built, 15 tests pass, and the full pipeline runs end-to-end on **synthetic** data (`python -m mandi.pipeline demo`, ~7 min). It's on GitHub, and the daily job is a Windows scheduled task.
+**Real data is not loaded yet.** Our key is valid, but the public API server (`api.data.gov.in`) returns 502 after authorisation, while the website serves the same data fine (see BUILD_LOG 2026-12-05). Workaround: download CSVs from the website and run `import-csv`, then `transform`.
 
 ## Decisions (and why)
 
@@ -14,7 +14,8 @@ All stages are built, 12 tests pass, and the full pipeline runs end-to-end on **
 | 2026-12-04 | Source: data.gov.in **"Variety-wise Daily Market Prices Data of Commodity"** (`35985678-0d79-46b4-9ed6-6f13308a1d24`) | Official API with an `Arrival_Date` filter, so one source serves both backfill and daily updates. |
 | 2026-12-04 | Not the "Current Daily Price" resource (`9ef84268-…`), not scraping Agmarknet 2.0 | The first has no history; the second has no documented API, and scrapers break. |
 | 2026-12-04 | Python 3.12, project at `C:\dev\mandi-price-intelligence` | 3.12 has wheels for Prophet/LightGBM; a long path broke pip (MAX_PATH). |
-| 2026-12-04 | Scope: Wardha + Nagpur, Amravati, Yavatmal, Chandrapur districts | The farmer's home mandis plus the big neighbouring Vidarbha markets that set prices. Easy to change in `mandi/config.py`. |
+| 2026-12-05 | Scope: Wardha + Nagpur, Amarawati, Akola, Chandrapur districts (was Amravati/Yavatmal) | Filter values must match the source exactly: it spells `Amarawati` and has no Yavatmal. |
+| 2026-12-04 | ~~Scope: Wardha + Nagpur, Amravati, Yavatmal, Chandrapur districts~~ | The farmer's home mandis plus the big neighbouring Vidarbha markets that set prices. Easy to change in `mandi/config.py`. |
 | 2026-12-04 | **SQLite** (not DuckDB / PostgreSQL) | Built into Python, zero setup, one file the GitHub Action can commit. Data is small (thousands of rows/year). Move to PostgreSQL only if many users write at once. |
 | 2026-12-04 | Raw table + UPSERT on natural key `(date, district, market, commodity, variety, grade)` | Idempotent pipeline: re-running or overlapping fetches never duplicate rows. Raw is never edited; all derived tables are rebuilt from it. |
 | 2026-12-04 | Daily job re-fetches the **last 7 days** | Catches late uploads and days missed while the API was down. |
@@ -31,8 +32,8 @@ All stages are built, 12 tests pass, and the full pipeline runs end-to-end on **
 ## Open questions / risks
 
 - **API reliability**: 502s all of 2026-12-04. Retry logic and the 7-day overlap handle short outages; long ones need a manual `backfill`.
-- **Date filter format**: we send `dd/mm/yyyy` for `filters[Arrival_Date]`, which is unverified until the API works. If daily fetches return 0 rows while backfill works, this is the first suspect.
-- **Field names**: `normalize_record` accepts several known spellings; check the first real response.
+- ~~Date filter format~~ resolved: the source uses `dd/mm/yyyy`.
+- ~~Field names~~ resolved: `Arrival Date`, `Commodity`, `Commodity Code`, `District`, `Grade`, `Market`, `Max Price`, `Min Price`, `Modal Price`, `State`, `Variety` (covered by a test).
 - **Geo-blocking (confirmed for GitHub runners)**: the schedule depends on the home PC being on; `-StartWhenAvailable` catches up after downtime. Alternative: a GitHub self-hosted runner on the same PC.
 - **History depth**: unknown until backfill. If it's shorter than ~1 year, consider a CEDA (Ashoka) backfill (non-commercial, credit required).
 
