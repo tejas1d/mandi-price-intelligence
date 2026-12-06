@@ -121,6 +121,16 @@ Correction: on 2026-12-04 I wrote that Yavatmal "isn't in the source's district 
 
 ---
 
+## 2026-12-06 — CI hung for 6 hours on every push (fork + OpenMP deadlock)
+
+- **Symptom:** The README badge said "tests failing". Since the commit that added parallel modelling, every GitHub Actions run sat in `python -m pytest` until GitHub's 6-hour limit cancelled it. Locally on Windows, the same 24 tests passed in 12 s.
+- **Hypothesis:** Only the OS differs. `ProcessPoolExecutor` starts workers with `fork` on Linux and `spawn` on Windows. Earlier tests had already run LightGBM in the main process, which starts an OpenMP thread pool. `fork` copies the process but not its threads, so a child can inherit a lock that a now-missing thread was holding, and it waits forever.
+- **Evidence:** The step log showed the job stuck in the pytest step. The hangs began exactly with the commit that added `test_parallel_run_matches_serial`, the first test to create a process pool after LightGBM had run.
+- **Fix:** `ProcessPoolExecutor(..., mp_context=multiprocessing.get_context("spawn"))` on every OS, plus `timeout-minutes: 15` on the CI job so a future hang fails in minutes, not hours.
+- **Lesson:** "Works on my machine" across OSes often means a different default. With threads plus `fork`, choose `spawn` explicitly, and always give CI a timeout.
+
+---
+
 ## 2026-12-04 — Design notes worth explaining in an interview
 
 - **Idempotent loads:** `raw_prices` has a natural primary key and every write is an UPSERT. Re-running a day, or overlapping the daily window by 7 days, can never create duplicates. A test proves it.

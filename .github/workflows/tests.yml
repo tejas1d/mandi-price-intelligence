@@ -7,6 +7,7 @@ on:
 jobs:
   pytest:
     runs-on: ubuntu-latest
+    timeout-minutes: 15         # a hang should fail fast, not after GitHub's 6 h limit
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

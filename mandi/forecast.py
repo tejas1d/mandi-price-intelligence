@@ -1,6 +1,7 @@
 """Backtest every model on every eligible series, forecast with all of them,
 and turn the best *proven* model's forecast into a SELL / HOLD signal."""
 
+import multiprocessing
 import os
 from concurrent.futures import ProcessPoolExecutor
 
@@ -133,7 +134,12 @@ def run(clean: pd.DataFrame, use_prophet: bool | None = None, verbose: bool = Tr
     if n_jobs == 1 or len(jobs) <= 1:
         results = [_model_one(j) for j in jobs]
     else:
+        # "spawn" (fresh interpreter) on every OS, never "fork": a forked child
+        # inherits LightGBM's OpenMP thread pool from the parent in a half-locked
+        # state and can wait forever. Linux defaults to fork; this hung CI for
+        # 6 h per run while Windows (always spawn) passed.
         with ProcessPoolExecutor(max_workers=min(n_jobs, len(jobs)),
+                                 mp_context=multiprocessing.get_context("spawn"),
                                  initializer=_worker_init) as pool:
             results = list(pool.map(_model_one, jobs))
 
