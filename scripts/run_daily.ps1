@@ -4,9 +4,11 @@
 # Register it once (PowerShell, no admin needed):
 #   $a = New-ScheduledTaskAction -Execute "powershell.exe" -Argument "-NoProfile -ExecutionPolicy Bypass -File C:\dev\mandi-price-intelligence\scripts\run_daily.ps1"
 #   $t = New-ScheduledTaskTrigger -Daily -At 10:00
-#   $s = New-ScheduledTaskSettingsSet -StartWhenAvailable
+#   $s = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
 #   Register-ScheduledTask -TaskName "MandiDaily" -Action $a -Trigger $t -Settings $s
-# (-StartWhenAvailable: if the PC was off at 10:00, run as soon as it's back on.)
+# (-StartWhenAvailable: if the PC was off at 10:00, run as soon as it's back on.
+#  The battery flags matter on a laptop: by default Windows silently skips the
+#  run when unplugged, and the task shows "has not run".)
 #
 # What it does: fetch -> clean -> forecast -> alert, then publish the small
 # result tables (data/published/*.csv + summary.md) and push them to GitHub.
