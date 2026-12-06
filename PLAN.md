@@ -2,7 +2,7 @@
 
 Daily cotton / soybean / tur prices for mandis around Wardha (Vidarbha): collect → store → clean → forecast 1–2 weeks ahead → dashboard → Telegram "sell or hold" alert → run daily.
 
-## Status (2026-12-05)
+## Status (2026-12-06)
 
 **Running on real data.** Full history for 6 districts (2001 → 2026-12-04) was imported from website CSVs. 121 series are backtested and forecast in ~6 min (parallel), and results are in the README and `data/published/`. Headline: no model beats naive on the median, and 7 of 121 series get HOLD today (Wardha: SELL for all three crops). 22 tests pass.
 **Still open:** the public API (`api.data.gov.in`) returns 502 for valid keys, so the daily job can't add new days yet. Until it recovers, refresh by downloading CSVs (README → "Getting the history").
@@ -23,6 +23,8 @@ Daily cotton / soybean / tur prices for mandis around Wardha (Vidarbha): collect
 | 2026-12-05 | Prophet **anchored** to today's price (uses its predicted change, not its curve level) | Unanchored, it sat ~20 % below the market after a rally (skill −663 %). Still judged against naive in the backtest. |
 | 2026-12-05 | Model series in parallel processes (`N_JOBS` = cores − 1; LightGBM 1 thread each) | Series are independent: 25 min → 6 min on 16 cores. A test checks parallel output equals serial. |
 | 2026-12-05 | Model only the last 10 years (`MODEL_HISTORY_YEARS`) | Older prices are a different regime (MSP, export rules) and slow every fit. Cleaning keeps all history. |
+| 2026-12-06 | **Choose each series' model on the older 12 backtest cutoffs, judge it (and gate HOLD) on the newer 12** | Choosing and scoring on the same cutoffs flattered the winner: chosen cotton models went from +16 % to −6 % skill once held out. Newer half for scoring, since it is closest to today. |
+| 2026-12-06 | Dashboard reads `data/published/` (incl. last 3 years of prices) when there is no database; hosted on Streamlit Community Cloud with a slim `app/requirements.txt` | The cloud app has no 60 MB DB and no need for LightGBM/Prophet. The daily job's push redeploys it with fresh results. |
 | 2026-12-05 | **Stop committing `data/mandi.db`**; publish `data/published/*.csv` + `summary.md` daily | The DB is 60+ MB of raw history: committed daily it adds GBs/year and nears GitHub's 100 MB file limit. Small CSVs diff well in git. |
 | 2026-12-04 | ~~Scope: Wardha + Nagpur, Amravati, Yavatmal, Chandrapur districts~~ | The farmer's home mandis plus the big neighbouring Vidarbha markets that set prices. Easy to change in `mandi/config.py`. |
 | 2026-12-04 | **SQLite** (not DuckDB / PostgreSQL) | Built into Python, zero setup, one file. Data is modest (~275 k rows for 25 years × 6 districts × 3 crops). Move to PostgreSQL only if many users write at once. |
@@ -69,6 +71,6 @@ Daily cotton / soybean / tur prices for mandis around Wardha (Vidarbha): collect
 2. ~~GitHub repo + secret~~ done: https://github.com/tejas1d/mandi-price-intelligence (tests green). `MandiDaily` scheduled task registered 2026-12-05 (10:00 daily, runs when logged in, catches up after downtime). Check `data/logs/` after the first run.
 3. Telegram bot via @BotFather; add the token and chat id.
 4. Deploy the dashboard on Streamlit Community Cloud: make it read `data/published/` (plus a published recent-prices CSV) when `data/mandi.db` is absent.
-5. **Fix the winner's curse:** pick each series' model on the older 12 cutoffs and report skill / gate HOLD on the newer 12, so a lucky model can't trigger HOLD.
+5. ~~Fix the winner's curse~~ done 2026-12-06: models are chosen on the older 12 cutoffs and judged on the newer 12.
 6. Backtest weekly, forecast daily: backtest results barely change day to day.
 7. Ideas: pool LightGBM across markets; add arrivals volume and MSP as features; per-crop thresholds.

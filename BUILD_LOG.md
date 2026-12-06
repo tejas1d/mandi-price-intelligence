@@ -102,6 +102,25 @@ Also decided: model only the last **10 years** (`MODEL_HISTORY_YEARS`). Older pr
 
 Correction: on 2026-12-04 I wrote that Yavatmal "isn't in the source's district list". It is (as of today), so it is back in `DISTRICTS`.
 
+## 2026-12-06 — The winner's curse: "best model" skill that was mostly luck
+
+- **Symptom:** 49 of 121 series had a model ≥ 5 % better than naive, yet no model beat naive on the median. Seven series said HOLD.
+- **Hypothesis:** Each series picks the lowest-error model out of 4, and that same error is then quoted as its skill. With noisy errors, the minimum of 4 is biased downwards: the winner is partly the luckiest, so its skill is overstated.
+- **Test:** Split the 24 backtest cutoffs in time. Choose the model on the older 12, then score that model on the newer 12, which the choice never saw.
+- **Evidence:**
+
+  | Crop | Chosen models' skill, where chosen | Same models, held out |
+  |---|---|---|
+  | cotton | +16.3 % | −5.8 % |
+  | soybean | +7.2 % | −8.3 % |
+  | tur | +11.4 % | +6.4 % |
+
+  Wardha cotton (Prophet): +19 % when chosen, −13 % held out.
+- **Fix:** `backtest.split_cutoffs` / `summarize_split` and `forecast.choose_model`. The signal and the dashboard's "track record" use only the held-out skill. A test builds a model that is great on old cutoffs and bad on new ones, and checks that it gets chosen but can't trigger HOLD. HOLD went from 7 to 6.
+- **Lesson:** Selecting on a score and reporting the same score is the same mistake as tuning on the test set. Any "pick the best" step needs a held-out evaluation after it.
+
+---
+
 ## 2026-12-04 — Design notes worth explaining in an interview
 
 - **Idempotent loads:** `raw_prices` has a natural primary key and every write is an UPSERT. Re-running a day, or overlapping the daily window by 7 days, can never create duplicates. A test proves it.

@@ -31,7 +31,7 @@ REGION_LABEL = "All Vidarbha (typical price)"
 RANGES = {"1 month": 30, "3 months": 91, "6 months": 182, "1 year": 365,
           "3 years": 1095, "All": None}
 
-# Reference palette (dataviz skill), light and dark steps of the same hues.
+# Colour palette: light and dark steps of the same hues (checked for colour-blind contrast).
 # Colour follows the market, never its rank: slot 1 is always "your market".
 DARK = getattr(getattr(st.context, "theme", None), "type", "light") == "dark"
 SERIES = (["#338ced", "#e76624", "#00a888", "#9887ef"] if DARK
@@ -60,19 +60,26 @@ def market_label(m: str) -> str:
     return REGION_LABEL if m == config.REGION_MARKET else m
 
 
+HELD_OUT = "in the last 6 months of tests (which weren't used to choose it)"
+
+
 def trust(skill: float, model: str) -> tuple[str, str]:
-    """Plain-language track record of the best model on this market."""
-    if model == "naive" or skill <= 0:
-        return "None", ("No forecast here has beaten simply assuming today's price "
-                        "stays the same. Treat any prediction as a guess.")
+    """Plain-language track record of the chosen model on this market, measured
+    on backtests that were NOT used to choose it (no winner's curse)."""
+    if model == "naive":
+        return "None", ("No forecasting method has beaten simply assuming today's price "
+                        "stays the same here. Treat any prediction as a guess.")
+    if skill <= 0:
+        return "None", ("The chosen method did no better than assuming today's price "
+                        f"stays the same {HELD_OUT}. Treat any prediction as a guess.")
     if skill < config.MIN_SKILL:
-        return "Weak", (f"Forecasts were only {skill:.0%} more accurate than assuming "
-                        "today's price stays the same.")
+        return "Weak", (f"The chosen method was only {skill:.0%} more accurate than "
+                        f"assuming today's price stays the same, {HELD_OUT}.")
     if skill < 0.10:
-        return "Some", (f"Forecasts were {skill:.0%} more accurate than assuming "
-                        "today's price stays the same.")
-    return "Good", (f"Forecasts were {skill:.0%} more accurate than assuming "
-                    "today's price stays the same.")
+        return "Some", (f"The chosen method was {skill:.0%} more accurate than assuming "
+                        f"today's price stays the same, {HELD_OUT}.")
+    return "Good", (f"The chosen method was {skill:.0%} more accurate than assuming "
+                    f"today's price stays the same, {HELD_OUT}.")
 
 
 def advice(sig: pd.Series) -> tuple[str, str]:
@@ -121,9 +128,29 @@ def load(path: str, _mtime: float) -> dict[str, pd.DataFrame]:
     return d
 
 
+@st.cache_data(ttl=600)
+def load_published(folder: str, _mtime: float) -> dict[str, pd.DataFrame]:
+    """Same tables as load(), from the small CSVs the daily job publishes to
+    data/published/ (what the hosted app reads: it has no database)."""
+    d = {}
+    for f in Path(folder).glob("*.csv"):
+        name = "prices_clean" if f.stem == "prices" else f.stem
+        d[name] = pd.read_csv(f)
+    d["prices_clean"]["date"] = pd.to_datetime(d["prices_clean"]["date"])
+    for t, cols in (("signals", ["as_of"]), ("forecasts", ["as_of", "target_date"])):
+        if t in d:
+            for col in cols:
+                d[t][col] = pd.to_datetime(d[t][col])
+    return d
+
+
+PUBLISHED = config.DATA_DIR / "published"
 sources = {}
 if has_data(config.DB_PATH):
     sources["Real prices (data.gov.in)"] = config.DB_PATH
+if (PUBLISHED / "prices.csv").exists() and (PUBLISHED / "signals.csv").exists():
+    sources["Real prices (published daily)" if not sources
+            else "Published results (as on GitHub)"] = PUBLISHED
 if has_data(config.DEMO_DB_PATH):
     sources["Synthetic demo"] = config.DEMO_DB_PATH
 if not sources:
@@ -145,7 +172,10 @@ with st.sidebar:
                "data.gov.in, in ₹ per quintal (100 kg).")
 
 path = sources[src_name]
-d = load(str(path), path.stat().st_mtime)
+if path.is_dir():
+    d = load_published(str(path), (path / "signals.csv").stat().st_mtime)
+else:
+    d = load(str(path), path.stat().st_mtime)
 prices = d["prices_clean"]
 signals = d.get("signals", pd.DataFrame())
 fc = d.get("forecasts", pd.DataFrame())
@@ -539,13 +569,24 @@ with tab_acc:
     if b.empty:
         st.write("No backtest for this market.")
     else:
+        # Held-out score when available: the method is chosen on the older 12 tests,
+        # so only the newer 12 say honestly how good it is.
+        held = "skill_test" in b and b["skill_test"].notna().any()
         st.markdown(
             "We pretended to be in the past **24 times over the last year**: each time "
             "we hid everything after that day, made a forecast, then checked it against "
             "what really happened. A good method must beat the simplest guess, "
             "*\"the price stays the same\"*. **Bars to the right beat that guess; bars "
-            "to the left did worse.**")
-        b["Method"] = b["model"].map(MODEL_LABEL)
+            "to the left did worse.**"
+            + ("\n\nThe method is **chosen on the older 12 tests**; the bars show the "
+               "**newer 12**, which the choice never saw. (Scoring a method on the same "
+               "tests it won would flatter it: the winner is partly just the luckiest.)"
+               if held else ""))
+        if held:
+            b["skill_all"] = b["skill"]
+            b["skill"] = b["skill_test"]
+        b["Method"] = b["model"].map(MODEL_LABEL) + b["model"].map(
+            lambda m: " ★ chosen" if m == sig["best_model"] else "")
         b["Better than baseline"] = b["skill"]
         b["Typical error"] = b["mae"]
         b["Horizon"] = b["horizon"].map(lambda h: f"{h} days ahead")
@@ -554,9 +595,10 @@ with tab_acc:
         for h in sorted(b["horizon"].unique()):
             bh = b[b["horizon"] == h].assign(
                 verdict=lambda x: x["skill"].map(
-                    lambda s: f"{s:+.0%} {'better' if s > 0 else 'worse'}"))
+                    lambda s: f"{abs(s):.0%} {'better' if s > 0 else 'worse'}"))
             st.markdown(f"**{h} days ahead**")
-            y = alt.Y("Method:N", title=None, sort=list(MODEL_LABEL.values()),
+            y = alt.Y("Method:N", title=None, sort=sorted(b["Method"].unique(), key=lambda
+                      t: list(MODEL_LABEL.values()).index(t.replace(" ★ chosen", ""))),
                       scale=alt.Scale(paddingInner=0.35),
                       axis=alt.Axis(labelLimit=260, labelFontSize=13, ticks=False))
             # Same symmetric domain on both charts: zero sits in the middle, so
@@ -586,7 +628,8 @@ with tab_acc:
                        "ahead. Across all 121 markets, no method beats it on the "
                        "median, which is why the advice is cautious.")
         with st.expander("Full numbers"):
-            show = b[["Method", "horizon", "mae", "mape", "coverage", "skill", "n"]]
+            show = b[["Method", "horizon", "mae", "mape", "coverage", "skill", "n"]
+                     + (["skill_select", "skill_all"] if held else [])]
             st.dataframe(show.sort_values(["horizon", "mae"]), hide_index=True,
                          width="stretch", column_config={
                              "horizon": "Days ahead",
@@ -597,7 +640,12 @@ with tab_acc:
                              "coverage": st.column_config.NumberColumn(
                                  "Range caught real price", format="percent"),
                              "skill": st.column_config.NumberColumn(
-                                 "Better than baseline", format="percent"),
+                                 "Better than baseline" + (" (newer 12 tests)" if held
+                                                           else ""), format="percent"),
+                             "skill_select": st.column_config.NumberColumn(
+                                 "Older 12 (used to choose)", format="percent"),
+                             "skill_all": st.column_config.NumberColumn(
+                                 "All 24", format="percent"),
                              "n": "Tests"})
 
 # ================================================================ 5. about
@@ -618,11 +666,13 @@ from 2001 to **{nice_date(latest_day)}**.
 - removed **{num('dropped_duplicates')}** duplicates and **{num('dropped_out_of_range')}** impossible values;
 - merged market names spelled several ways (e.g. *APMC Amarawati* = *Amarawati*).
 
-**How the advice is made.** For each crop and market we try four forecasting methods,
-test each one 24 times on the past year, and keep the most accurate. The advice is
-**"wait"** only if that method beat *"price stays the same"* by at least
-{config.MIN_SKILL:.0%} **and** it expects a rise of at least {config.HOLD_THRESHOLD:.0%}
-in 14 days (enough to cover storage and interest). Otherwise: **sell now**.
+**How the advice is made.** For each crop and market we try four forecasting methods
+and test each one 24 times on the past year. We **choose** the method that did best on
+the older 12 tests, then **judge** it only on the newer 12, so a method that just got
+lucky can't fool us. The advice is **"wait"** only if, on those newer tests, it beat
+*"price stays the same"* by at least {config.MIN_SKILL:.0%} **and** it expects a rise
+of at least {config.HOLD_THRESHOLD:.0%} in 14 days (enough to cover storage and
+interest). Otherwise: **sell now**.
 
 **Limits.** Over 1–2 weeks, mandi prices are close to unpredictable, so most advice is
 "sell now". The modal price is a daily typical price; your lot's quality matters. This is

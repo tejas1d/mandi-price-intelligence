@@ -1,122 +1,122 @@
-crop,market,district,as_of,last_price,horizon,best_model,forecast_price,expected_change,skill,mape,signal,reason
-cotton,Akola,Akola,2026-12-04,9500.0000,14,naive,9500.0000,0.0000,0.0000,2.4287,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-cotton,Akot,Akola,2026-12-03,9800.0000,14,naive,9800.0000,0.0000,0.0000,6.4458,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-cotton,Amravati,Amravati,2026-12-04,9200.0000,14,naive,9200.0000,0.0000,0.0000,2.5756,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-cotton,Arvi,Wardha,2026-12-04,9300.0000,14,moving_avg_7,9295.7143,-0.0005,0.0483,3.8289,SELL,"Best model (moving_avg_7) was only 4.83% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-cotton,Ashti,Wardha,2026-12-03,9350.0000,14,lightgbm,9633.9764,0.0304,0.1237,10.4655,HOLD,+3.0% expected in 14 days; lightgbm was 12.4% more accurate than naive in backtests.
-cotton,Bhadrawati,Chandrapur,2026-12-03,9075.0000,14,moving_avg_7,9145.7143,0.0078,0.0925,4.2732,SELL,+0.8% expected: smaller than the ~3% cost of holding for 14 days.
-cotton,Bhiwapur,Nagpur,2026-12-03,9225.0000,14,lightgbm,9149.7595,-0.0082,0.0893,3.1613,SELL,-0.8% expected: smaller than the ~3% cost of holding for 14 days.
-cotton,Chimur,Chandrapur,2026-12-04,9100.0000,14,lightgbm,9226.2763,0.0139,0.0919,10.6300,SELL,+1.4% expected: smaller than the ~3% cost of holding for 14 days.
-cotton,Dhamngaon-Railway,Amravati,2026-12-04,9290.0000,14,moving_avg_7,9370.0000,0.0086,0.0969,5.3357,SELL,+0.9% expected: smaller than the ~3% cost of holding for 14 days.
-cotton,Dharni,Amravati,2026-12-03,8550.0000,14,lightgbm,8664.7528,0.0134,0.0551,7.5355,SELL,+1.3% expected: smaller than the ~3% cost of holding for 14 days.
-cotton,Ghatanji,Yavatmal,2026-12-04,9250.0000,14,moving_avg_7,9342.8571,0.0100,0.0526,3.6337,SELL,+1.0% expected: smaller than the ~3% cost of holding for 14 days.
-cotton,Hinganghat,Wardha,2026-12-04,9200.0000,14,naive,9200.0000,0.0000,0.0000,2.6979,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-cotton,Kalmeshwar,Nagpur,2026-12-03,9100.0000,14,lightgbm,9167.4930,0.0074,0.1212,2.2059,SELL,+0.7% expected: smaller than the ~3% cost of holding for 14 days.
-cotton,Katol,Nagpur,2026-12-04,9150.0000,14,lightgbm,9221.5643,0.0078,0.0801,2.7797,SELL,+0.8% expected: smaller than the ~3% cost of holding for 14 days.
-cotton,Korpana,Chandrapur,2026-12-03,8800.0000,14,moving_avg_7,8928.5714,0.0146,0.0635,3.9047,SELL,+1.5% expected: smaller than the ~3% cost of holding for 14 days.
-cotton,Mahagaon,Yavatmal,2026-11-30,9200.0000,14,lightgbm,9317.4911,0.0128,0.0549,7.5811,SELL,+1.3% expected: smaller than the ~3% cost of holding for 14 days.
-cotton,Mandhal,Nagpur,2026-12-04,9275.0000,14,naive,9275.0000,0.0000,0.0000,4.2426,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-cotton,Ner Parasopant,Yavatmal,2026-12-03,9100.0000,14,lightgbm,8288.9026,-0.0891,0.2182,7.9736,SELL,-8.9% expected in 14 days; lightgbm was 21.8% more accurate than naive in backtests.
-cotton,Parshiwani,Nagpur,2026-12-04,9150.0000,14,naive,9150.0000,0.0000,0.0000,2.9114,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-cotton,Pulgaon,Wardha,2026-12-04,9325.0000,14,prophet,9201.3602,-0.0133,0.0336,4.3634,SELL,"Best model (prophet) was only 3.36% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-cotton,Ralegaon,Yavatmal,2026-12-04,9250.0000,14,naive,9250.0000,0.0000,0.0000,5.5201,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-cotton,Samudrapur,Wardha,2026-12-03,9200.0000,14,naive,9200.0000,0.0000,0.0000,3.9167,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-cotton,Savner,Nagpur,2026-12-04,9300.0000,14,naive,9300.0000,0.0000,0.0000,2.3995,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-cotton,Sindi,Wardha,2026-12-04,9260.0000,14,naive,9260.0000,0.0000,0.0000,5.1542,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-cotton,Sindi(Selu),Wardha,2026-12-04,9300.0000,14,naive,9300.0000,0.0000,0.0000,3.0013,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-cotton,Umared,Nagpur,2026-12-04,9260.0000,14,naive,9260.0000,0.0000,0.0000,3.9591,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-cotton,Varora,Chandrapur,2026-12-04,9100.0000,14,moving_avg_7,9100.0000,0.0000,0.1520,3.7287,SELL,+0.0% expected: smaller than the ~3% cost of holding for 14 days.
-cotton,Vidarbha (median),All,2026-12-04,9260.0000,14,moving_avg_7,9251.4286,-0.0009,0.0082,3.3939,SELL,"Best model (moving_avg_7) was only 0.82% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-cotton,Wardha,Wardha,2026-12-04,9275.0000,14,moving_avg_7,9276.4286,0.0002,0.1105,2.4026,SELL,+0.0% expected: smaller than the ~3% cost of holding for 14 days.
-cotton,ZariZamini,Yavatmal,2026-12-03,9015.0000,14,lightgbm,9086.0502,0.0079,0.0345,3.8559,SELL,"Best model (lightgbm) was only 3.45% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-soybean,Aarni,Yavatmal,2026-12-03,7400.0000,14,naive,7400.0000,0.0000,0.0000,7.5928,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Achalpur,Amravati,2026-12-04,7350.0000,14,naive,7350.0000,0.0000,0.0000,4.9476,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Akola,Akola,2026-12-04,7500.0000,14,naive,7500.0000,0.0000,0.0000,5.8556,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Akot,Akola,2026-12-03,7600.0000,14,naive,7600.0000,0.0000,0.0000,6.2025,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Amravati,Amravati,2026-12-04,7425.0000,14,moving_avg_7,7425.0000,0.0000,0.0121,6.4611,SELL,"Best model (moving_avg_7) was only 1.21% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-soybean,Anajngaon,Amravati,2026-11-29,5500.0000,14,moving_avg_7,5557.1429,0.0104,0.0424,4.5438,SELL,"Best model (moving_avg_7) was only 4.24% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-soybean,Arvi,Wardha,2026-12-04,7200.0000,14,naive,7200.0000,0.0000,0.0000,6.3146,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Ashti,Wardha,2026-12-04,7400.0000,14,naive,7400.0000,0.0000,0.0000,7.1140,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Ashti(Karanja),Wardha,2026-12-04,7300.0000,14,moving_avg_7,7400.0000,0.0137,0.1077,8.3031,SELL,+1.4% expected: smaller than the ~3% cost of holding for 14 days.
-soybean,Babhulgaon,Yavatmal,2026-12-04,7351.0000,14,lightgbm,7329.4622,-0.0029,0.0140,7.3190,SELL,"Best model (lightgbm) was only 1.40% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-soybean,Balapur,Akola,2026-11-29,7600.0000,14,naive,7600.0000,0.0000,0.0000,7.6017,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Barshi Takli,Akola,2026-12-01,7250.0000,14,lightgbm,7103.0876,-0.0203,0.1850,8.5259,SELL,-2.0% expected: smaller than the ~3% cost of holding for 14 days.
-soybean,Bhadrawati,Chandrapur,2026-11-30,7500.0000,14,lightgbm,7740.4940,0.0321,0.1402,22.4090,HOLD,+3.2% expected in 14 days; lightgbm was 14.0% more accurate than naive in backtests.
-soybean,Bhiwapur,Nagpur,2026-12-02,7265.0000,14,lightgbm,7257.7662,-0.0010,0.0219,6.8631,SELL,"Best model (lightgbm) was only 2.19% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-soybean,Bori Arab,Yavatmal,2026-12-02,7380.0000,14,lightgbm,7392.3353,0.0017,0.0373,16.5466,SELL,"Best model (lightgbm) was only 3.73% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-soybean,Chandrapur,Chandrapur,2026-12-04,7600.0000,14,lightgbm,7557.0879,-0.0056,0.0257,7.9437,SELL,"Best model (lightgbm) was only 2.57% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-soybean,Chandur Bazar,Amravati,2026-12-04,7350.0000,14,naive,7350.0000,0.0000,0.0000,7.1455,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Chandur Railway,Amravati,2026-12-04,7300.0000,14,naive,7300.0000,0.0000,0.0000,7.3087,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Chimur,Chandrapur,2026-12-03,4500.0000,14,naive,4500.0000,0.0000,0.0000,7.3243,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Daryapur,Amravati,2026-12-04,7400.0000,14,lightgbm,7320.6698,-0.0107,0.0222,7.5724,SELL,"Best model (lightgbm) was only 2.22% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-soybean,Dhamngaon-Railway,Amravati,2026-12-04,7550.0000,14,moving_avg_7,7645.7143,0.0127,0.0900,7.4176,SELL,+1.3% expected: smaller than the ~3% cost of holding for 14 days.
-soybean,Digras,Yavatmal,2026-12-04,7585.0000,14,moving_avg_7,7599.2857,0.0019,0.0587,9.0994,SELL,+0.2% expected: smaller than the ~3% cost of holding for 14 days.
-soybean,Ghatanji,Yavatmal,2026-12-04,7350.0000,14,naive,7350.0000,0.0000,0.0000,7.4341,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Hinganghat,Wardha,2026-12-04,7000.0000,14,moving_avg_7,7071.4286,0.0102,0.0065,8.3296,SELL,"Best model (moving_avg_7) was only 0.65% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-soybean,Kalamb,Yavatmal,2026-11-25,7600.0000,14,lightgbm,7947.8754,0.0458,0.1409,6.8035,HOLD,+4.6% expected in 14 days; lightgbm was 14.1% more accurate than naive in backtests.
-soybean,Kalmeshwar,Nagpur,2026-12-02,7200.0000,14,naive,7200.0000,0.0000,0.0000,8.1718,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Katol,Nagpur,2026-12-04,7190.0000,14,naive,7190.0000,0.0000,0.0000,7.0174,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Kisan Market Yard,Yavatmal,2026-12-03,7622.0000,14,naive,7622.0000,0.0000,0.0000,7.5570,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,"Mahesh Krushi Utpanna Bazar, Digras",Yavatmal,2026-12-04,7427.0000,14,naive,7427.0000,0.0000,0.0000,7.0028,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Mandhal,Nagpur,2026-12-03,7300.0000,14,moving_avg_7,7482.1429,0.0250,0.0117,9.8743,SELL,"Best model (moving_avg_7) was only 1.17% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-soybean,Morshi,Amravati,2026-12-03,7375.0000,14,naive,7375.0000,0.0000,0.0000,9.7201,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Murtizapur,Akola,2026-12-04,7335.0000,14,naive,7335.0000,0.0000,0.0000,5.8866,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Nagpur,Nagpur,2026-12-04,7462.0000,14,lightgbm,7483.2935,0.0029,0.0410,7.1854,SELL,"Best model (lightgbm) was only 4.10% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-soybean,Nandgaon Khandeshwar,Amravati,2026-12-04,7400.0000,14,lightgbm,7320.0824,-0.0108,0.0616,8.6500,SELL,-1.1% expected: smaller than the ~3% cost of holding for 14 days.
-soybean,Ner Parasopant,Yavatmal,2026-12-03,7345.0000,14,naive,7345.0000,0.0000,0.0000,7.4518,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Pandhakawada,Yavatmal,2026-12-03,7450.0000,14,lightgbm,7713.1143,0.0353,0.1455,7.9660,HOLD,+3.5% expected in 14 days; lightgbm was 14.6% more accurate than naive in backtests.
-soybean,Patur,Akola,2026-11-28,7690.0000,14,naive,7690.0000,0.0000,0.0000,10.5282,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Pulgaon,Wardha,2026-12-04,7300.0000,14,moving_avg_7,7437.8571,0.0189,0.2222,5.8802,SELL,+1.9% expected: smaller than the ~3% cost of holding for 14 days.
-soybean,Pusad,Yavatmal,2026-12-04,7490.0000,14,naive,7490.0000,0.0000,0.0000,9.0857,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Rajura,Chandrapur,2026-12-04,7410.0000,14,naive,7410.0000,0.0000,0.0000,5.5631,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Ralegaon,Yavatmal,2026-12-04,7400.0000,14,moving_avg_7,7510.0000,0.0149,0.0000,23.6682,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Savner,Nagpur,2026-12-04,7400.0000,14,lightgbm,7482.8617,0.0112,0.0177,7.6636,SELL,"Best model (lightgbm) was only 1.77% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-soybean,Sindi,Wardha,2026-12-04,7360.0000,14,prophet,7215.5965,-0.0196,0.0382,6.5441,SELL,"Best model (prophet) was only 3.82% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-soybean,Sindi(Selu),Wardha,2026-12-04,7200.0000,14,prophet,7101.1010,-0.0137,0.0579,7.3787,SELL,-1.4% expected: smaller than the ~3% cost of holding for 14 days.
-soybean,Telhara,Akola,2026-12-03,7580.0000,14,naive,7580.0000,0.0000,0.0000,7.1739,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Umared,Nagpur,2026-12-03,7200.0000,14,moving_avg_7,7230.0000,0.0042,0.0809,6.1679,SELL,+0.4% expected: smaller than the ~3% cost of holding for 14 days.
-soybean,Umarked(Danki),Yavatmal,2026-12-04,7350.0000,14,naive,7350.0000,0.0000,0.0000,4.5464,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Umarkhed,Yavatmal,2026-12-04,7350.0000,14,naive,7350.0000,0.0000,0.0000,4.1748,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Vani,Yavatmal,2026-12-04,7450.0000,14,moving_avg_7,7507.1429,0.0077,0.2104,9.1153,SELL,+0.8% expected: smaller than the ~3% cost of holding for 14 days.
-soybean,Varora,Chandrapur,2026-12-04,7300.0000,14,lightgbm,7391.7729,0.0126,0.0533,17.1049,SELL,+1.3% expected: smaller than the ~3% cost of holding for 14 days.
-soybean,Varud,Amravati,2026-12-02,7494.0000,14,naive,7494.0000,0.0000,0.0000,8.5931,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Varud(Rajura Bazar),Amravati,2026-12-04,7620.0000,14,moving_avg_7,7577.1429,-0.0056,0.1315,9.2335,SELL,-0.6% expected: smaller than the ~3% cost of holding for 14 days.
-soybean,Vidarbha (median),All,2026-12-04,7400.0000,14,naive,7400.0000,0.0000,0.0000,6.0954,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Wardha,Wardha,2026-12-04,7625.0000,14,naive,7625.0000,0.0000,0.0000,5.7296,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-soybean,Yavatmal,Yavatmal,2026-12-04,6807.0000,14,lightgbm,6878.0401,0.0104,0.1234,8.0023,SELL,+1.0% expected: smaller than the ~3% cost of holding for 14 days.
-soybean,ZariZamini,Yavatmal,2026-12-03,7490.0000,14,lightgbm,7387.3085,-0.0137,0.0975,9.7657,SELL,-1.4% expected: smaller than the ~3% cost of holding for 14 days.
-tur,Achalpur,Amravati,2026-11-26,9800.0000,14,moving_avg_7,10142.8571,0.0350,0.0785,4.0761,HOLD,+3.5% expected in 14 days; moving_avg_7 was 7.9% more accurate than naive in backtests.
-tur,Akola,Akola,2026-12-04,9650.0000,14,naive,9650.0000,0.0000,0.0000,3.3353,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-tur,Akot,Akola,2026-12-03,9800.0000,14,naive,9800.0000,0.0000,0.0000,3.8189,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-tur,Amravati,Amravati,2026-12-04,9950.0000,14,lightgbm,10029.8373,0.0080,0.1530,3.3347,SELL,+0.8% expected: smaller than the ~3% cost of holding for 14 days.
-tur,Anajngaon,Amravati,2026-11-29,8200.0000,14,moving_avg_7,8285.7143,0.0105,0.2754,3.3345,SELL,+1.0% expected: smaller than the ~3% cost of holding for 14 days.
-tur,Arvi,Wardha,2026-12-02,9000.0000,14,moving_avg_7,9000.0000,0.0000,0.0492,3.9334,SELL,"Best model (moving_avg_7) was only 4.92% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-tur,Balapur,Akola,2026-11-29,9300.0000,14,naive,9300.0000,0.0000,0.0000,4.4910,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-tur,Chandur Bazar,Amravati,2026-12-04,8175.0000,14,moving_avg_7,9267.8571,0.1337,0.0615,5.5707,HOLD,+13.4% expected in 14 days; moving_avg_7 was 6.1% more accurate than naive in backtests.
-tur,Chandur Railway,Amravati,2026-12-04,9500.0000,14,naive,9500.0000,0.0000,0.0000,4.2735,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-tur,Daryapur,Amravati,2026-12-04,9500.0000,14,lightgbm,9634.3038,0.0141,0.1326,3.7828,SELL,+1.4% expected: smaller than the ~3% cost of holding for 14 days.
-tur,Dhamngaon-Railway,Amravati,2026-12-04,9930.0000,14,moving_avg_7,9744.2857,-0.0187,0.1497,8.5926,SELL,-1.9% expected: smaller than the ~3% cost of holding for 14 days.
-tur,Digras,Yavatmal,2026-12-04,9735.0000,14,naive,9735.0000,0.0000,0.0000,4.6985,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-tur,Hinganghat,Wardha,2026-12-04,9400.0000,14,naive,9400.0000,0.0000,0.0000,3.3452,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-tur,Katol,Nagpur,2026-12-04,9350.0000,14,lightgbm,9388.4979,0.0041,0.1177,4.5709,SELL,+0.4% expected: smaller than the ~3% cost of holding for 14 days.
-tur,Kisan Market Yard,Yavatmal,2026-12-02,9245.0000,14,moving_avg_7,9368.1429,0.0133,0.1281,4.2137,SELL,+1.3% expected: smaller than the ~3% cost of holding for 14 days.
-tur,"Mahesh Krushi Utpanna Bazar, Digras",Yavatmal,2026-12-04,9451.0000,14,moving_avg_7,8966.4286,-0.0513,0.1516,5.3624,SELL,-5.1% expected in 14 days; moving_avg_7 was 15.2% more accurate than naive in backtests.
-tur,Morshi,Amravati,2026-12-03,9350.0000,14,naive,9350.0000,0.0000,0.0000,4.2188,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-tur,Murtizapur,Akola,2026-12-04,9440.0000,14,lightgbm,9240.0901,-0.0212,0.0954,3.8377,SELL,-2.1% expected: smaller than the ~3% cost of holding for 14 days.
-tur,Nagpur,Nagpur,2026-12-04,9087.0000,14,lightgbm,9620.4925,0.0587,0.1782,4.6573,HOLD,+5.9% expected in 14 days; lightgbm was 17.8% more accurate than naive in backtests.
-tur,Nandgaon Khandeshwar,Amravati,2026-12-04,9400.0000,14,lightgbm,9437.9837,0.0040,0.0433,4.6956,SELL,"Best model (lightgbm) was only 4.33% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-tur,Ner Parasopant,Yavatmal,2026-12-03,9245.0000,14,moving_avg_7,9200.0000,-0.0049,0.0128,5.1660,SELL,"Best model (moving_avg_7) was only 1.28% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-tur,Patur,Akola,2026-11-27,8800.0000,14,naive,8800.0000,0.0000,0.0000,5.6691,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-tur,Pusad,Yavatmal,2026-11-28,9670.0000,14,lightgbm,9306.9241,-0.0375,0.1723,4.8418,SELL,-3.8% expected in 14 days; lightgbm was 17.2% more accurate than naive in backtests.
-tur,Savner,Nagpur,2026-12-04,9571.0000,14,lightgbm,9388.6301,-0.0191,0.1140,3.8055,SELL,-1.9% expected: smaller than the ~3% cost of holding for 14 days.
-tur,Sindi,Wardha,2026-11-17,9800.0000,14,naive,9800.0000,0.0000,0.0000,3.9743,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-tur,Sindi(Selu),Wardha,2026-12-03,8700.0000,14,lightgbm,8775.6444,0.0087,0.1392,3.2853,SELL,+0.9% expected: smaller than the ~3% cost of holding for 14 days.
-tur,Telhara,Akola,2026-12-03,9350.0000,14,lightgbm,9599.2901,0.0267,0.0521,3.5678,SELL,+2.7% expected: smaller than the ~3% cost of holding for 14 days.
-tur,Umared,Nagpur,2026-12-03,7910.0000,14,lightgbm,8281.3099,0.0469,0.0413,5.5485,SELL,"Best model (lightgbm) was only 4.13% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
-tur,Vani,Yavatmal,2026-12-03,8800.0000,14,moving_avg_7,8300.0000,-0.0568,0.0907,6.0399,SELL,-5.7% expected in 14 days; moving_avg_7 was 9.1% more accurate than naive in backtests.
-tur,Varud,Amravati,2026-12-02,8700.0000,14,naive,8700.0000,0.0000,0.0000,6.9261,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-tur,Varud(Rajura Bazar),Amravati,2026-12-04,9245.0000,14,naive,9245.0000,0.0000,0.0000,6.1320,SELL,"No model beat 'price stays the same' in backtests, so there is no reliable reason to wait."
-tur,Vidarbha (median),All,2026-12-04,9475.5000,14,lightgbm,9198.4178,-0.0292,0.2434,3.0042,SELL,-2.9% expected: smaller than the ~3% cost of holding for 14 days.
-tur,Wardha,Wardha,2026-12-04,9525.0000,14,lightgbm,9513.8735,-0.0012,0.1258,3.5667,SELL,-0.1% expected: smaller than the ~3% cost of holding for 14 days.
-tur,Yavatmal,Yavatmal,2026-12-04,9500.0000,14,lightgbm,9172.8250,-0.0344,0.1085,4.9828,SELL,-3.4% expected in 14 days; lightgbm was 10.9% more accurate than naive in backtests.
-tur,ZariZamini,Yavatmal,2026-12-03,9530.0000,14,lightgbm,9481.0192,-0.0051,0.0241,20.2759,SELL,"Best model (lightgbm) was only 2.41% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
+crop,market,district,as_of,last_price,horizon,best_model,forecast_price,expected_change,skill,skill_select,mape,signal,reason
+cotton,Akola,Akola,2026-12-04,9500.0000,14,moving_avg_7,9517.8571,0.0019,-0.3255,0.2844,2.9887,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Akot,Akola,2026-12-03,9800.0000,14,lightgbm,10048.9060,0.0254,-0.1429,0.1561,6.6652,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Amravati,Amravati,2026-12-04,9200.0000,14,lightgbm,9726.8573,0.0573,-0.3360,0.1355,2.6525,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Arvi,Wardha,2026-12-04,9300.0000,14,prophet,9186.4551,-0.0122,-0.1376,0.1748,4.1103,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Ashti,Wardha,2026-12-03,9350.0000,14,lightgbm,9633.9764,0.0304,0.0757,0.1272,10.4655,HOLD,+3.0% expected in 14 days; lightgbm was 7.6% more accurate than naive on recent backtests it was not chosen on.
+cotton,Bhadrawati,Chandrapur,2026-12-03,9075.0000,14,moving_avg_7,9145.7143,0.0078,-0.0491,0.3037,4.2732,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Bhiwapur,Nagpur,2026-12-03,9225.0000,14,lightgbm,9149.7595,-0.0082,0.0014,0.1553,3.1613,SELL,"Best model (lightgbm) was only 0.14% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
+cotton,Chimur,Chandrapur,2026-12-04,9100.0000,14,lightgbm,9226.2763,0.0139,0.0282,0.2892,10.6300,SELL,"Best model (lightgbm) was only 2.82% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
+cotton,Dhamngaon-Railway,Amravati,2026-12-04,9290.0000,14,moving_avg_7,9370.0000,0.0086,0.0362,0.2377,5.3357,SELL,"Best model (moving_avg_7) was only 3.62% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
+cotton,Dharni,Amravati,2026-12-03,8550.0000,14,naive,8550.0000,0.0000,0.0000,0.0000,7.6303,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Ghatanji,Yavatmal,2026-12-04,9250.0000,14,lightgbm,9711.1356,0.0499,-0.0262,0.1000,3.6943,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Hinganghat,Wardha,2026-12-04,9200.0000,14,prophet,9058.3622,-0.0154,-0.1302,0.3956,2.6673,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Kalmeshwar,Nagpur,2026-12-03,9100.0000,14,lightgbm,9167.4930,0.0074,-0.0259,0.3240,2.2059,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Katol,Nagpur,2026-12-04,9150.0000,14,lightgbm,9221.5643,0.0078,0.0502,0.1202,2.7797,SELL,+0.8% expected: smaller than the ~3% cost of holding for 14 days.
+cotton,Korpana,Chandrapur,2026-12-03,8800.0000,14,moving_avg_7,8928.5714,0.0146,0.0451,0.1071,3.9047,SELL,"Best model (moving_avg_7) was only 4.51% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
+cotton,Mahagaon,Yavatmal,2026-11-30,9200.0000,14,lightgbm,9317.4911,0.0128,0.0549,,7.5811,SELL,+1.3% expected: smaller than the ~3% cost of holding for 14 days.
+cotton,Mandhal,Nagpur,2026-12-04,9275.0000,14,lightgbm,9452.0920,0.0191,-0.4463,0.1424,4.9584,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Ner Parasopant,Yavatmal,2026-12-03,9100.0000,14,lightgbm,8288.9026,-0.0891,0.0470,0.5321,7.9736,SELL,"Best model (lightgbm) was only 4.70% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
+cotton,Parshiwani,Nagpur,2026-12-04,9150.0000,14,lightgbm,9503.1600,0.0386,-0.1515,0.1509,2.9080,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Pulgaon,Wardha,2026-12-04,9325.0000,14,lightgbm,9425.5762,0.0108,-0.0571,0.2021,4.5439,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Ralegaon,Yavatmal,2026-12-04,9250.0000,14,naive,9250.0000,0.0000,0.0000,0.0000,5.5201,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Samudrapur,Wardha,2026-12-03,9200.0000,14,lightgbm,9008.5535,-0.0208,-0.0921,0.0885,4.0351,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Savner,Nagpur,2026-12-04,9300.0000,14,naive,9300.0000,0.0000,0.0000,0.0000,2.3995,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Sindi,Wardha,2026-12-04,9260.0000,14,prophet,9087.1432,-0.0187,-0.2313,0.8185,6.2629,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Sindi(Selu),Wardha,2026-12-04,9300.0000,14,prophet,9153.0565,-0.0158,-0.1309,0.2307,2.9970,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Umared,Nagpur,2026-12-04,9260.0000,14,lightgbm,10033.9010,0.0836,-0.0580,0.0125,4.0493,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Varora,Chandrapur,2026-12-04,9100.0000,14,naive,9100.0000,0.0000,0.0000,0.0000,4.3605,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Vidarbha (median),All,2026-12-04,9260.0000,14,lightgbm,9372.6405,0.0122,-0.3579,0.1628,4.0385,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,Wardha,Wardha,2026-12-04,9275.0000,14,prophet,9224.3831,-0.0055,-0.1287,0.1854,2.7382,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+cotton,ZariZamini,Yavatmal,2026-12-03,9015.0000,14,moving_avg_7,9027.8571,0.0014,-0.0141,0.0000,4.0383,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Aarni,Yavatmal,2026-12-03,7400.0000,14,moving_avg_7,7528.5714,0.0174,-0.6888,0.0000,9.6042,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Achalpur,Amravati,2026-12-04,7350.0000,14,naive,7350.0000,0.0000,0.0000,0.0000,4.9476,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Akola,Akola,2026-12-04,7500.0000,14,naive,7500.0000,0.0000,0.0000,0.0000,5.8556,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Akot,Akola,2026-12-03,7600.0000,14,naive,7600.0000,0.0000,0.0000,0.0000,6.2025,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Amravati,Amravati,2026-12-04,7425.0000,14,moving_avg_7,7425.0000,0.0000,-0.0843,0.1044,6.4611,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Anajngaon,Amravati,2026-11-29,5500.0000,14,naive,5500.0000,0.0000,0.0000,0.0000,4.7274,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Arvi,Wardha,2026-12-04,7200.0000,14,lightgbm,7015.7937,-0.0256,-0.2354,0.1090,6.6065,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Ashti,Wardha,2026-12-04,7400.0000,14,moving_avg_7,7536.4286,0.0184,-0.2579,0.0236,7.5645,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Ashti(Karanja),Wardha,2026-12-04,7300.0000,14,lightgbm,7446.9485,0.0201,-0.0142,0.0776,8.9335,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Babhulgaon,Yavatmal,2026-12-04,7351.0000,14,lightgbm,7329.4622,-0.0029,-0.1030,0.1109,7.3190,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Balapur,Akola,2026-11-29,7600.0000,14,naive,7600.0000,0.0000,0.0000,0.0000,7.6017,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Barshi Takli,Akola,2026-12-01,7250.0000,14,lightgbm,7103.0876,-0.0203,0.0973,0.3417,8.5259,SELL,-2.0% expected: smaller than the ~3% cost of holding for 14 days.
+soybean,Bhadrawati,Chandrapur,2026-11-30,7500.0000,14,lightgbm,7740.4940,0.0321,0.0783,0.3025,22.4090,HOLD,+3.2% expected in 14 days; lightgbm was 7.8% more accurate than naive on recent backtests it was not chosen on.
+soybean,Bhiwapur,Nagpur,2026-12-02,7265.0000,14,naive,7265.0000,0.0000,0.0000,0.0000,7.0323,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Bori Arab,Yavatmal,2026-12-02,7380.0000,14,moving_avg_7,7090.0000,-0.0393,0.0000,0.0092,16.8351,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Chandrapur,Chandrapur,2026-12-04,7600.0000,14,moving_avg_7,7400.0000,-0.0263,-0.1615,0.1233,8.2522,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Chandur Bazar,Amravati,2026-12-04,7350.0000,14,lightgbm,7562.8965,0.0290,-0.3221,0.0590,8.1769,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Chandur Railway,Amravati,2026-12-04,7300.0000,14,lightgbm,7246.7905,-0.0073,-0.2259,0.0447,7.9441,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Chimur,Chandrapur,2026-12-03,4500.0000,14,naive,4500.0000,0.0000,0.0000,0.0000,7.3243,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Daryapur,Amravati,2026-12-04,7400.0000,14,naive,7400.0000,0.0000,0.0000,0.0000,7.8244,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Dhamngaon-Railway,Amravati,2026-12-04,7550.0000,14,lightgbm,7851.2261,0.0399,-0.1857,0.0186,8.6642,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Digras,Yavatmal,2026-12-04,7585.0000,14,lightgbm,7450.0894,-0.0178,-0.4546,0.0939,10.4504,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Ghatanji,Yavatmal,2026-12-04,7350.0000,14,naive,7350.0000,0.0000,0.0000,0.0000,7.4341,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Hinganghat,Wardha,2026-12-04,7000.0000,14,lightgbm,6986.1010,-0.0020,-0.1334,0.0213,8.7812,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Kalamb,Yavatmal,2026-11-25,7600.0000,14,lightgbm,7947.8754,0.0458,0.2361,0.0724,6.8035,HOLD,+4.6% expected in 14 days; lightgbm was 23.6% more accurate than naive on recent backtests it was not chosen on.
+soybean,Kalmeshwar,Nagpur,2026-12-02,7200.0000,14,lightgbm,7001.8058,-0.0275,-0.1038,0.0159,8.6181,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Katol,Nagpur,2026-12-04,7190.0000,14,naive,7190.0000,0.0000,0.0000,0.0000,7.0174,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Kisan Market Yard,Yavatmal,2026-12-03,7622.0000,14,lightgbm,7456.9699,-0.0217,-0.0827,0.0086,7.8946,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,"Mahesh Krushi Utpanna Bazar, Digras",Yavatmal,2026-12-04,7427.0000,14,moving_avg_7,7478.0000,0.0069,-0.3456,0.0850,7.6834,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Mandhal,Nagpur,2026-12-03,7300.0000,14,moving_avg_7,7482.1429,0.0250,0.0214,0.0000,9.8743,SELL,"Best model (moving_avg_7) was only 2.14% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
+soybean,Morshi,Amravati,2026-12-03,7375.0000,14,naive,7375.0000,0.0000,0.0000,0.0000,9.7201,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Murtizapur,Akola,2026-12-04,7335.0000,14,naive,7335.0000,0.0000,0.0000,0.0000,5.8866,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Nagpur,Nagpur,2026-12-04,7462.0000,14,lightgbm,7483.2935,0.0029,-0.0540,0.1473,7.1854,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Nandgaon Khandeshwar,Amravati,2026-12-04,7400.0000,14,moving_avg_7,7442.8571,0.0058,-0.0521,0.0247,9.2661,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Ner Parasopant,Yavatmal,2026-12-03,7345.0000,14,moving_avg_7,7322.1429,-0.0031,-0.3310,0.1575,7.8801,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Pandhakawada,Yavatmal,2026-12-03,7450.0000,14,lightgbm,7713.1143,0.0353,0.1255,0.7362,7.9660,HOLD,+3.5% expected in 14 days; lightgbm was 12.6% more accurate than naive on recent backtests it was not chosen on.
+soybean,Patur,Akola,2026-11-28,7690.0000,14,naive,7690.0000,0.0000,0.0000,0.0000,10.5282,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Pulgaon,Wardha,2026-12-04,7300.0000,14,moving_avg_7,7437.8571,0.0189,0.1813,0.4030,5.8802,SELL,+1.9% expected: smaller than the ~3% cost of holding for 14 days.
+soybean,Pusad,Yavatmal,2026-12-04,7490.0000,14,naive,7490.0000,0.0000,0.0000,0.0000,9.0857,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Rajura,Chandrapur,2026-12-04,7410.0000,14,naive,7410.0000,0.0000,0.0000,0.0000,5.5631,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Ralegaon,Yavatmal,2026-12-04,7400.0000,14,moving_avg_7,7510.0000,0.0149,0.0000,0.0000,23.6682,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Savner,Nagpur,2026-12-04,7400.0000,14,lightgbm,7482.8617,0.0112,-0.0050,0.0398,7.6636,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Sindi,Wardha,2026-12-04,7360.0000,14,prophet,7215.5965,-0.0196,0.0354,0.0437,6.5441,SELL,"Best model (prophet) was only 3.54% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
+soybean,Sindi(Selu),Wardha,2026-12-04,7200.0000,14,prophet,7101.1010,-0.0137,0.0607,0.0545,7.3787,SELL,-1.4% expected: smaller than the ~3% cost of holding for 14 days.
+soybean,Telhara,Akola,2026-12-03,7580.0000,14,moving_avg_7,7477.1429,-0.0136,-0.1556,0.1038,7.3910,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Umared,Nagpur,2026-12-03,7200.0000,14,moving_avg_7,7230.0000,0.0042,0.1333,0.0366,6.1679,SELL,+0.4% expected: smaller than the ~3% cost of holding for 14 days.
+soybean,Umarked(Danki),Yavatmal,2026-12-04,7350.0000,14,naive,7350.0000,0.0000,0.0000,0.0000,4.5464,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Umarkhed,Yavatmal,2026-12-04,7350.0000,14,naive,7350.0000,0.0000,0.0000,0.0000,4.1748,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Vani,Yavatmal,2026-12-04,7450.0000,14,moving_avg_7,7507.1429,0.0077,0.2676,0.1168,9.1153,SELL,+0.8% expected: smaller than the ~3% cost of holding for 14 days.
+soybean,Varora,Chandrapur,2026-12-04,7300.0000,14,moving_avg_7,7435.7143,0.0186,-0.0495,0.1267,17.8836,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Varud,Amravati,2026-12-02,7494.0000,14,naive,7494.0000,0.0000,0.0000,0.0000,8.5931,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Varud(Rajura Bazar),Amravati,2026-12-04,7620.0000,14,lightgbm,7718.2629,0.0129,-0.1913,0.3580,9.5089,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Vidarbha (median),All,2026-12-04,7400.0000,14,lightgbm,7377.1142,-0.0031,-0.3449,0.0086,6.9211,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Wardha,Wardha,2026-12-04,7625.0000,14,naive,7625.0000,0.0000,0.0000,0.0000,5.7296,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+soybean,Yavatmal,Yavatmal,2026-12-04,6807.0000,14,lightgbm,6878.0401,0.0104,0.0874,0.1551,8.0023,SELL,+1.0% expected: smaller than the ~3% cost of holding for 14 days.
+soybean,ZariZamini,Yavatmal,2026-12-03,7490.0000,14,moving_avg_7,7369.2857,-0.0161,-0.4859,0.0285,12.1402,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+tur,Achalpur,Amravati,2026-11-26,9800.0000,14,moving_avg_7,10142.8571,0.0350,0.0738,0.0845,4.0761,HOLD,+3.5% expected in 14 days; moving_avg_7 was 7.4% more accurate than naive on recent backtests it was not chosen on.
+tur,Akola,Akola,2026-12-04,9650.0000,14,naive,9650.0000,0.0000,0.0000,0.0000,3.3353,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+tur,Akot,Akola,2026-12-03,9800.0000,14,moving_avg_7,9914.2857,0.0117,-0.4662,0.2064,4.1374,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+tur,Amravati,Amravati,2026-12-04,9950.0000,14,lightgbm,10029.8373,0.0080,0.2464,0.0630,3.3347,SELL,+0.8% expected: smaller than the ~3% cost of holding for 14 days.
+tur,Anajngaon,Amravati,2026-11-29,8200.0000,14,moving_avg_7,8285.7143,0.0105,0.3369,0.1335,3.3345,SELL,+1.0% expected: smaller than the ~3% cost of holding for 14 days.
+tur,Arvi,Wardha,2026-12-02,9000.0000,14,moving_avg_7,9000.0000,0.0000,0.0360,0.0688,3.9334,SELL,"Best model (moving_avg_7) was only 3.60% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
+tur,Balapur,Akola,2026-11-29,9300.0000,14,naive,9300.0000,0.0000,0.0000,0.0000,4.4910,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+tur,Chandur Bazar,Amravati,2026-12-04,8175.0000,14,moving_avg_7,9267.8571,0.1337,0.0292,0.0955,5.5707,SELL,"Best model (moving_avg_7) was only 2.92% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
+tur,Chandur Railway,Amravati,2026-12-04,9500.0000,14,lightgbm,9487.3414,-0.0013,-0.2366,0.1259,4.4820,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+tur,Daryapur,Amravati,2026-12-04,9500.0000,14,lightgbm,9634.3038,0.0141,0.2555,0.0339,3.7828,SELL,+1.4% expected: smaller than the ~3% cost of holding for 14 days.
+tur,Dhamngaon-Railway,Amravati,2026-12-04,9930.0000,14,moving_avg_7,9744.2857,-0.0187,0.1803,0.0484,8.5926,SELL,-1.9% expected: smaller than the ~3% cost of holding for 14 days.
+tur,Digras,Yavatmal,2026-12-04,9735.0000,14,moving_avg_7,9702.8571,-0.0033,-0.2368,0.1056,4.8793,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+tur,Hinganghat,Wardha,2026-12-04,9400.0000,14,naive,9400.0000,0.0000,0.0000,0.0000,3.3452,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+tur,Katol,Nagpur,2026-12-04,9350.0000,14,lightgbm,9388.4979,0.0041,0.1393,0.0955,4.5709,SELL,+0.4% expected: smaller than the ~3% cost of holding for 14 days.
+tur,Kisan Market Yard,Yavatmal,2026-12-02,9245.0000,14,moving_avg_7,9368.1429,0.0133,0.1409,0.1141,4.2137,SELL,+1.3% expected: smaller than the ~3% cost of holding for 14 days.
+tur,"Mahesh Krushi Utpanna Bazar, Digras",Yavatmal,2026-12-04,9451.0000,14,moving_avg_7,8966.4286,-0.0513,0.1605,0.1358,5.3624,SELL,-5.1% expected in 14 days; moving_avg_7 was 16.0% more accurate than naive on recent backtests it was not chosen on.
+tur,Morshi,Amravati,2026-12-03,9350.0000,14,moving_avg_7,9416.8571,0.0072,-0.0741,0.0710,4.2194,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+tur,Murtizapur,Akola,2026-12-04,9440.0000,14,lightgbm,9240.0901,-0.0212,0.0476,0.1461,3.8377,SELL,"Best model (lightgbm) was only 4.76% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."
+tur,Nagpur,Nagpur,2026-12-04,9087.0000,14,lightgbm,9620.4925,0.0587,0.1765,0.1806,4.6573,HOLD,+5.9% expected in 14 days; lightgbm was 17.7% more accurate than naive on recent backtests it was not chosen on.
+tur,Nandgaon Khandeshwar,Amravati,2026-12-04,9400.0000,14,naive,9400.0000,0.0000,0.0000,0.0000,4.8341,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+tur,Ner Parasopant,Yavatmal,2026-12-03,9245.0000,14,naive,9245.0000,0.0000,0.0000,0.0000,5.0940,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+tur,Patur,Akola,2026-11-27,8800.0000,14,naive,8800.0000,0.0000,0.0000,0.0000,5.6691,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+tur,Pusad,Yavatmal,2026-11-28,9670.0000,14,naive,9670.0000,0.0000,0.0000,0.0000,5.8038,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+tur,Savner,Nagpur,2026-12-04,9571.0000,14,lightgbm,9388.6301,-0.0191,0.1550,0.0593,3.8055,SELL,-1.9% expected: smaller than the ~3% cost of holding for 14 days.
+tur,Sindi,Wardha,2026-11-17,9800.0000,14,naive,9800.0000,0.0000,0.0000,0.0000,3.9743,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+tur,Sindi(Selu),Wardha,2026-12-03,8700.0000,14,lightgbm,8775.6444,0.0087,0.0534,0.1922,3.2853,SELL,+0.9% expected: smaller than the ~3% cost of holding for 14 days.
+tur,Telhara,Akola,2026-12-03,9350.0000,14,naive,9350.0000,0.0000,0.0000,0.0000,3.6463,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+tur,Umared,Nagpur,2026-12-03,7910.0000,14,lightgbm,8281.3099,0.0469,-0.0641,0.2161,5.5485,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+tur,Vani,Yavatmal,2026-12-03,8800.0000,14,moving_avg_7,8300.0000,-0.0568,0.0737,0.1108,6.0399,SELL,-5.7% expected in 14 days; moving_avg_7 was 7.4% more accurate than naive on recent backtests it was not chosen on.
+tur,Varud,Amravati,2026-12-02,8700.0000,14,moving_avg_7,8830.2857,0.0150,-0.2734,0.0544,7.6924,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+tur,Varud(Rajura Bazar),Amravati,2026-12-04,9245.0000,14,moving_avg_7,7757.8571,-0.1609,-0.1851,0.1296,6.4124,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+tur,Vidarbha (median),All,2026-12-04,9475.5000,14,lightgbm,9198.4178,-0.0292,0.1713,0.3225,3.0042,SELL,-2.9% expected: smaller than the ~3% cost of holding for 14 days.
+tur,Wardha,Wardha,2026-12-04,9525.0000,14,lightgbm,9513.8735,-0.0012,0.1153,0.1365,3.5667,SELL,-0.1% expected: smaller than the ~3% cost of holding for 14 days.
+tur,Yavatmal,Yavatmal,2026-12-04,9500.0000,14,lightgbm,9172.8250,-0.0344,-0.0011,0.1834,4.9828,SELL,"No model beat 'price stays the same' on recent backtests, so there is no reliable reason to wait."
+tur,ZariZamini,Yavatmal,2026-12-03,9530.0000,14,lightgbm,9481.0192,-0.0051,0.0241,,20.2759,SELL,"Best model (lightgbm) was only 2.41% more accurate than 'price stays the same' (needs 5.0%), too weak to justify waiting."

@@ -272,10 +272,18 @@ def test_publish_writes_small_text_files(tmp_path):
         [{"crop": "cotton", "market": "Wardha", "model": "naive", "horizon": 14,
           "mae": 100.0, "mape": 1.4, "coverage": 0.0, "n": 24, "skill": 0.0}]))
     db.replace_table(conn, "cleaning_report", pd.DataFrame({"key": ["raw_rows"], "value": ["1"]}))
+    db.replace_table(conn, "prices_clean", pd.DataFrame(
+        {"date": ["2020-01-01", "2026-12-01"], "crop": "cotton", "district": "Wardha",
+         "market": "Wardha", "modal_price": [5000.0, 7200.0], "min_price": 0.0,
+         "max_price": 0.0, "n_rows": 1}))
     conn.close()
     out = tmp_path / "published"
     names = {p.name for p in report.publish(tmp_path / "m.db", out)}
-    assert names == {"signals.csv", "backtest.csv", "summary.md"}   # missing tables skipped
+    assert names == {"signals.csv", "backtest.csv", "cleaning_report.csv", "prices.csv",
+                     "summary.md"}                                 # missing tables skipped
+    prices = pd.read_csv(out / "prices.csv")                       # what the hosted app charts
+    assert prices["date"].tolist() == ["2026-12-01"]               # only the last 3 years
+    assert prices.columns.tolist() == report.PRICE_COLUMNS
     assert "SELL" in (out / "signals.csv").read_text()
     assert "| cotton | 14d | naive |" in (out / "summary.md").read_text(encoding="utf-8")
 
@@ -293,6 +301,30 @@ def test_parallel_run_matches_serial():
     for a, b in zip(serial, parallel):
         pd.testing.assert_frame_equal(a, b)
     assert len(serial[2]) == 2                      # one signal per series
+
+
+def test_model_is_judged_on_cutoffs_it_was_not_picked_on():
+    # "lucky" is great on the 2 older cutoffs and bad on the 2 newer ones. Picked
+    # and scored on the same cutoffs it would look proven; held out, it is not.
+    from mandi.backtest import split_cutoffs, summarize_split
+    from mandi.forecast import choose_model
+    cut = pd.to_datetime(["2026-01-01", "2026-01-15", "2026-02-01", "2026-02-15"])
+    rows = []
+    for i, c in enumerate(cut):
+        rows.append({"model": "naive", "horizon": 14, "cutoff": c,
+                     "yhat": 7100.0, "lo": 0, "hi": 1e9, "actual": 7000.0})
+        err = 10.0 if i < 2 else 300.0
+        rows.append({"model": "lucky", "horizon": 14, "cutoff": c,
+                     "yhat": 7000.0 + err, "lo": 0, "hi": 1e9, "actual": 7000.0})
+    bt = pd.DataFrame(rows)
+    select, test = split_cutoffs(bt)
+    assert select["cutoff"].max() < test["cutoff"].min()          # older picks, newer scores
+    summ = summarize_split(bt)
+    best, honest = choose_model(summ, 14)
+    assert best["model"] == "lucky"                               # chosen on the old half
+    assert best["skill_select"] == pytest.approx(0.9)             # looked 90 % better...
+    assert honest == pytest.approx(-2.0)                          # ...but is 200 % worse
+    assert decide(7000, 7500, best["model"], honest)[0] == "SELL"
 
 
 # ---------- signal ----------

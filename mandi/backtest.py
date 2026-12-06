@@ -67,3 +67,29 @@ def summarize(bt: pd.DataFrame) -> pd.DataFrame:
     naive = s[s["model"] == "naive"].set_index("horizon")["mae"]
     s["skill"] = 1 - s["mae"] / s["horizon"].map(naive)
     return s
+
+
+def split_cutoffs(bt: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Older half of the cutoffs (to PICK a model) and newer half (to SCORE it).
+
+    Picking the model with the lowest error and then quoting that same error
+    flatters it: with four models and noisy errors, the winner is partly the
+    luckiest (the "winner's curse"). Scoring on cutoffs the choice never saw
+    gives an honest estimate. Newer half for scoring: it is closest to today.
+    """
+    cuts = sorted(bt["cutoff"].unique()) if not bt.empty else []
+    old = set(cuts[:len(cuts) // 2])
+    mask = bt["cutoff"].isin(old) if not bt.empty else pd.Series(dtype=bool)
+    return bt[mask], bt[~mask]
+
+
+def summarize_split(bt: pd.DataFrame) -> pd.DataFrame:
+    """summarize() over all cutoffs, plus mae/skill on the selection half
+    (`*_select`) and on the held-out newer half (`*_test`)."""
+    s = summarize(bt)
+    select, test = split_cutoffs(bt)
+    for tag, part in (("select", select), ("test", test)):
+        p = summarize(part)[["model", "horizon", "mae", "skill"]].rename(
+            columns={"mae": f"mae_{tag}", "skill": f"skill_{tag}"})
+        s = s.merge(p, on=["model", "horizon"], how="left")
+    return s

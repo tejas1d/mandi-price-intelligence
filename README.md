@@ -67,19 +67,28 @@ flowchart LR
 | tur | 14d | prophet | 6 | 5.49 % | -17% | 0% |
 | tur | 14d | lightgbm | 35 | 5.56 % | -0% | 49% |
 
+Model choice (14-day horizon): each series picks its model on the older half of the cutoffs and is scored on the newer half.
+
+| Crop | Series | Picked a model over naive | Median skill where picked | Same models on held-out cutoffs | Still ≥ 5% held out |
+|---|---|---|---|---|---|
+| cotton | 30 | 26 | +16.3% | -5.8% | 3 |
+| soybean | 56 | 37 | +7.2% | -8.3% | 9 |
+| tur | 35 | 26 | +11.4% | +6.4% | 14 |
+
 Backtest: 24 rolling cutoffs, 14 days apart, per series.
-Signals today: {'SELL': 114, 'HOLD': 7}.
+Signals today: {'SELL': 115, 'HOLD': 6}.
 Cleaning: raw_rows=275475, dropped_other_commodity=0, dropped_missing_or_zero=0, fixed_per_kg_units=12, dropped_out_of_range=6, fixed_min_max_swapped=1, dropped_duplicates=2231, dropped_outliers=1957, clean_rows=291529.
 
-**How to read it.** *Skill* = how much lower a model's error is than naive ("the price stays the same"), on the same series and cutoffs. Mean MAPE isn't comparable across rows with different series counts: Prophet only runs on Wardha markets and the regional series.
+**How to read it.** *Skill* = how much lower a model's error is than naive ("the price stays the same"), on the same series and cutoffs. The first table scores every model on all 24 cutoffs. The second shows how each series' model was **chosen on the older 12 cutoffs and judged on the newer 12**. Mean MAPE isn't comparable across rows with different series counts: Prophet only runs on Wardha markets and the regional series.
 
 **What it shows:**
 - **No model beats naive on the median, for any crop or horizon.** Over 1–2 weeks, mandi prices behave close to a random walk, so "today's price" is very hard to beat. This is the expected result, and the reason the signal rule is conservative.
 - **Models do help on some markets.** LightGBM beats naive on 13–49 % of series (best: tur at 14 days, 49 %). 49 of the 121 series have a model at least 5 % better than naive.
-- **Today: 7 HOLD, 114 SELL.** A HOLD needs that market's best model to beat naive by ≥ 5 % *and* to expect a ≥ 3 % rise in 14 days. For **Wardha** itself, all three crops are SELL: cotton and tur models expect roughly flat prices, and no soybean model beats naive.
+- **The winner's curse is real and large.** The model chosen per series looked 16 % (cotton), 7 % (soybean) and 11 % (tur) better than naive on the cutoffs it was chosen on. On the newer cutoffs it never saw, the same models scored −6 %, −8 % and +6 %. Picking the best of 4 noisy scores mostly picks luck. Only tur's advantage partly survives (14 of 26 chosen models stay ≥ 5 % better).
+- **Today: 6 HOLD, 115 SELL.** A HOLD needs the chosen model to beat naive by ≥ 5 % **on the held-out cutoffs** *and* to expect a ≥ 3 % rise in 14 days. For **Wardha** itself, all three crops are SELL. The cotton model (Prophet) looked 19 % better than naive when chosen but was 13 % worse held out. Soybean stays with naive. The tur model holds up (+12 %) but expects too small a rise.
 
 **Honest caveats:**
-- *Winner's curse:* the best of 4 models is chosen per series on the same backtest that measures its skill, so some "≥ 5 % skill" winners are luck. The fix is to choose the model on older cutoffs and measure skill on newer ones (see PLAN.md).
+- *Small held-out sample:* each series' honest score rests on 12 forecasts, so a single market's number is still noisy. The rule (≥ 5 % held-out skill *and* ≥ 3 % expected rise) is deliberately strict for that reason.
 - The first real run exposed five bugs that synthetic data never could. These include LightGBM silently falling back to naive on 97 of 121 series, and Prophet sitting 20 % below the market. All are fixed and tested; the stories are in [BUILD_LOG.md](BUILD_LOG.md).
 
 <details><summary>Pipeline check on synthetic data (before real data was available)</summary>
@@ -114,7 +123,7 @@ Copy-Item .env.example .env      # then paste your data.gov.in key into .env
 
 **Automation:** register the daily task once (commands at the top of [scripts/run_daily.ps1](scripts/run_daily.ps1)). It runs at 10:00 IST, or as soon as the PC is on, and pushes `data/published/` (signals, backtest, forecasts, summary) to GitHub. The database itself stays local: it holds the full raw history (60+ MB), which is too big to commit daily. Tests run on GitHub Actions on every push. The `daily-pipeline` workflow (needs the `DATA_GOV_IN_API_KEY` repository secret) is kept as a manual button in case GitHub's runners can reach the API again.
 
-**Dashboard:** runs locally against `data/mandi.db`. Pick a crop and market, and the five tabs answer: what should I do today, how has the price moved, which market pays best, and how far can the forecasts be trusted. Charts zoom with the mouse wheel and show values on hover; clicking a market in *Compare markets* switches to it. (Hosting it on Streamlit Community Cloud needs it to read `data/published/` instead; see PLAN.md.)
+**Dashboard:** runs locally against `data/mandi.db`. Without the database (e.g. on Streamlit Community Cloud) it reads the published CSVs in `data/published/`, including the last 3 years of clean prices, so the daily push also refreshes the hosted app. Cloud installs only `app/requirements.txt` (no LightGBM/Prophet). Pick a crop and market, and the five tabs answer: what should I do today, how has the price moved, which market pays best, and how far can the forecasts be trusted. Charts zoom with the mouse wheel and show values on hover; clicking a market in *Compare markets* switches to it.
 
 ## Project structure
 

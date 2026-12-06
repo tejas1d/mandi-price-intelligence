@@ -21,7 +21,12 @@ import pandas as pd
 from . import config, db
 
 PUBLISHED_DIR = config.DATA_DIR / "published"
-PUBLISHED_TABLES = ("signals", "backtest", "forecasts", "run_info")
+PUBLISHED_TABLES = ("signals", "backtest", "forecasts", "run_info", "cleaning_report")
+# The hosted dashboard (Streamlit Cloud) has no database, so it also needs recent
+# clean prices for its charts: 3 years is ~49k rows (~2 MB) and changes by only a
+# few rows a day, so git stores the daily update as a small diff.
+PUBLISHED_PRICE_YEARS = 3
+PRICE_COLUMNS = ["date", "crop", "district", "market", "modal_price"]
 
 
 def summary_markdown(db_path: Path) -> str:
@@ -41,12 +46,33 @@ def summary_markdown(db_path: Path) -> str:
     for r in g.sort_values(["crop", "horizon", "mape"]).itertuples():
         lines.append(f"| {r.crop} | {r.horizon}d | {r.model} | {r.series} | "
                      f"{r.mape:.2f} % | {r.median_skill:+.0%} | {r.beats_naive:.0%} |")
+    lines += winners_curse_table(sig)
     counts = sig["signal"].value_counts().to_dict() if len(sig) else {}
     lines += ["",
               f"Backtest: {config.BACKTEST_FOLDS} rolling cutoffs, {config.BACKTEST_STEP_DAYS} days apart, per series.",
               f"Signals today: {counts}.",
               "Cleaning: " + ", ".join(f"{k}={v}" for k, v in rep.items()) + "."]
     return "\n".join(lines)
+
+
+def winners_curse_table(sig: pd.DataFrame) -> list[str]:
+    """How much the chosen model's skill shrinks once it is scored on backtest
+    cutoffs it was not chosen on (signals.skill_select vs signals.skill)."""
+    if sig.empty or "skill_select" not in sig:
+        return []
+    picked = sig[sig["best_model"] != "naive"]
+    lines = ["", f"Model choice ({config.SIGNAL_HORIZON}-day horizon): each series picks its "
+             "model on the older half of the cutoffs and is scored on the newer half.", "",
+             "| Crop | Series | Picked a model over naive | Median skill where picked | "
+             "Same models on held-out cutoffs | Still ≥ " f"{config.MIN_SKILL:.0%} held out |",
+             "|---|---|---|---|---|---|"]
+    for crop, g in sig.groupby("crop"):
+        p = picked[picked["crop"] == crop]
+        lines.append(
+            f"| {crop} | {len(g)} | {len(p)} | "
+            + (f"{p['skill_select'].median():+.1%} | {p['skill'].median():+.1%} | "
+               f"{(p['skill'] >= config.MIN_SKILL).sum()} |" if len(p) else "– | – | 0 |"))
+    return lines
 
 
 def publish(db_path: Path, out_dir: Path = PUBLISHED_DIR) -> list[Path]:
@@ -60,6 +86,15 @@ def publish(db_path: Path, out_dir: Path = PUBLISHED_DIR) -> list[Path]:
                 continue
             path = out_dir / f"{table}.csv"
             df.to_csv(path, index=False, float_format="%.4f", lineterminator="\n")
+            written.append(path)
+        prices = db.read_table(c, "prices_clean")
+        if not prices.empty:
+            since = (pd.to_datetime(prices["date"]).max()
+                     - pd.DateOffset(years=PUBLISHED_PRICE_YEARS)).date().isoformat()
+            prices = prices[prices["date"] >= since][PRICE_COLUMNS].sort_values(
+                ["crop", "market", "date"])
+            path = out_dir / "prices.csv"
+            prices.to_csv(path, index=False, float_format="%.1f", lineterminator="\n")
             written.append(path)
     if written:
         path = out_dir / "summary.md"

@@ -1,0 +1,10 @@
+key,value
+raw_rows,275475
+dropped_other_commodity,0
+dropped_missing_or_zero,0
+fixed_per_kg_units,12
+dropped_out_of_range,6
+fixed_min_max_swapped,1
+dropped_duplicates,2231
+dropped_outliers,1957
+clean_rows,291529
