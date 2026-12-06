@@ -10,7 +10,7 @@ __pycache__/
 
 # --- Data ---
 # Raw API dumps are regenerated; the synthetic demo DB is rebuilt by `pipeline demo`.
-# data/mandi.db IS committed: it is the project's database, updated by the daily job.
+# data/mandi.db is NOT committed (see below); results go to data/published/.
 data/raw/
 data/demo.db
 data/logs/
@@ -28,3 +28,7 @@ data/import/
 # The working database: full raw history, 60+ MB, rebuilt from data/import or the API.
 # Results are published as small text files in data/published/ instead (see mandi/report.py).
 data/mandi.db
+
+# Telegram subscribers: chat ids and first names (personal data, kept local)
+data/subscribers.json
+data/subscribers.tmp

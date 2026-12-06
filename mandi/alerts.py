@@ -3,10 +3,15 @@
 Setup (once): talk to @BotFather on Telegram -> /newbot -> copy the token.
 Send your bot any message, then open
 https://api.telegram.org/bot<TOKEN>/getUpdates to find your chat id.
-Put TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in .env (and in GitHub secrets).
+Put TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in .env.
+
+Recipients: the owner (TELEGRAM_CHAT_ID) plus everyone who sent the bot /start
+(data/subscribers.json, kept by mandi/bot.py; git-ignored: chat ids are
+personal data).
 """
 
 import html
+import json
 import os
 
 import pandas as pd
@@ -68,24 +73,63 @@ def build_message(signals: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
-def send(text: str) -> bool:
+SUBSCRIBERS_PATH = config.DATA_DIR / "subscribers.json"
+
+
+def token() -> str:
     load_dotenv(config.ROOT / ".env")
-    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
-    chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
-    if not token or not chat_id:
+    return os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+
+
+def load_subscribers(path=None) -> dict[str, str]:
+    """{chat_id: first name} of everyone subscribed via /start."""
+    path = path or SUBSCRIBERS_PATH
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
+def save_subscribers(subs: dict[str, str], path=None) -> None:
+    path = path or SUBSCRIBERS_PATH
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(subs, indent=1, ensure_ascii=False), encoding="utf-8")
+    tmp.replace(path)          # atomic: the daily job never reads a half-written file
+
+
+def recipients(owner: str, subs: dict[str, str]) -> list[str]:
+    """Owner first, then subscribers; each chat once."""
+    out = [owner] if owner else []
+    return out + [c for c in subs if c not in out]
+
+
+def post(tok: str, chat_id: str, text: str) -> bool:
+    """One message to one chat. Never raises; errors are printed with the token hidden."""
+    try:
+        r = requests.post(f"https://api.telegram.org/bot{tok}/sendMessage",
+                          json={"chat_id": chat_id, "text": text, "parse_mode": "HTML",
+                                "disable_web_page_preview": True}, timeout=30)
+        if r.status_code != 200:
+            print(f"Telegram error HTTP {r.status_code} for chat {chat_id}: "
+                  f"{redact(r.text[:300], tok)}")
+            return False
+        return True
+    except requests.RequestException as e:
+        print(f"Telegram request failed: {redact(str(e), tok)}")
+        return False
+
+
+def send(text: str) -> bool:
+    """Send the daily alert to the owner and every subscriber."""
+    tok = token()
+    owner = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    to = recipients(owner, load_subscribers())
+    if not tok or not to:
         print("Telegram not configured (TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID); "
               "message below was not sent:\n")
         print(text)
         return False
-    try:
-        r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
-                          json={"chat_id": chat_id, "text": text, "parse_mode": "HTML"},
-                          timeout=30)
-        if r.status_code != 200:
-            print(f"Telegram error HTTP {r.status_code}: {redact(r.text[:300], token)}")
-            return False
-    except requests.RequestException as e:
-        print(f"Telegram request failed: {redact(str(e), token)}")
-        return False
-    print("Telegram alert sent.")
-    return True
+    ok = sum(post(tok, c, text) for c in to)
+    print(f"Telegram alert sent to {ok} of {len(to)} chats.")
+    return ok > 0

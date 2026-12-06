@@ -127,10 +127,20 @@ Copy-Item .env.example .env      # then paste your data.gov.in key into .env
 
 **Dashboard:** runs locally against `data/mandi.db`. Without the database (e.g. on Streamlit Community Cloud) it reads the published CSVs in `data/published/`, including the last 3 years of clean prices, so the daily push also refreshes the hosted app. Cloud installs only `app/requirements.txt` (no LightGBM/Prophet). Pick a crop and market, and the five tabs answer: what should I do today, how has the price moved, which market pays best, and how far can the forecasts be trusted. Charts zoom with the mouse wheel and show values on hover; clicking a market in *Compare markets* switches to it.
 
+**Telegram bot:** create a bot with @BotFather and put `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` (yours) in `.env`. The daily job sends the alert to you and to everyone who sent the bot `/start`. To make the bot *reply*, run `python -m mandi.bot` (it answers `/start`, `/today`, `/stop`, and gives help for anything else). It uses long polling, so it needs no public server. To keep it running, register it to start at logon:
+
+```powershell
+$a = New-ScheduledTaskAction -Execute "$PWD\.venv\Scripts\pythonw.exe" -Argument "-m mandi.bot --log data\logs\bot.log" -WorkingDirectory $PWD
+$s = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1)
+Register-ScheduledTask -TaskName "MandiBot" -Action $a -Trigger (New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME) -Settings $s
+```
+
+Subscribers are kept in `data/subscribers.json` (git-ignored: chat ids are personal data). While the PC is off, messages wait on Telegram's side and are answered when it is back on.
+
 ## Project structure
 
 ```
-mandi/            pipeline package (config, api, ingest, db, clean, models, backtest, forecast, alerts, demo, report, pipeline CLI)
+mandi/            pipeline package (config, api, ingest, db, clean, models, backtest, forecast, alerts, bot, demo, report, pipeline CLI)
 scripts/          run_daily.ps1 for Windows Task Scheduler
 app/dashboard.py  Streamlit app
 tests/            pytest suite (ingest, retries, key redaction, cleaning, leakage, signal rule)

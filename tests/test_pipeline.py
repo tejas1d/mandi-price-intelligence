@@ -348,6 +348,32 @@ def test_alert_is_one_line_per_crop_plus_holds():
     assert len(msg) < 4096                                  # Telegram's message limit
 
 
+def test_bot_commands_subscribe_reply_and_unsubscribe():
+    from mandi import bot
+    alert = lambda: "ALERT"                                       # noqa: E731
+    replies, subs = bot.handle("/start", "42", "Asha", {}, alert)
+    assert subs == {"42": "Asha"} and replies[1] == "ALERT" and "Asha" in replies[0]
+    replies, subs2 = bot.handle("/today@wardha_mandi_bot", "42", "Asha", subs, alert)
+    assert replies == ["ALERT"] and subs2 == subs                # menu form works too
+    replies, subs3 = bot.handle("hello", "42", "Asha", subs, alert)
+    assert "/today" in replies[0] and subs3 == subs              # anything else: help
+    replies, subs4 = bot.handle("/stop", "42", "Asha", subs, alert)
+    assert subs4 == {} and "no more" in replies[0]
+    replies, _ = bot.handle("/start", "<b>", "<b>x</b>", {}, alert)
+    assert "<b>x</b>" not in replies[0]                          # names are HTML-escaped
+
+
+def test_subscribers_file_and_recipients(tmp_path):
+    from mandi import alerts
+    path = tmp_path / "subs.json"
+    assert alerts.load_subscribers(path) == {}                   # missing file: nobody
+    alerts.save_subscribers({"7": "Ravi", "1": "Owner"}, path)
+    assert alerts.load_subscribers(path) == {"7": "Ravi", "1": "Owner"}
+    assert alerts.recipients("1", alerts.load_subscribers(path)) == ["1", "7"]   # no duplicates
+    path.write_text("{broken", encoding="utf-8")
+    assert alerts.load_subscribers(path) == {}                   # corrupt file doesn't crash
+
+
 # ---------- signal ----------
 def test_decide_rules():
     assert decide(7000, 7500, "lightgbm", 0.20)[0] == "HOLD"
