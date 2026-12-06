@@ -327,6 +327,27 @@ def test_model_is_judged_on_cutoffs_it_was_not_picked_on():
     assert decide(7000, 7500, best["model"], honest)[0] == "SELL"
 
 
+def test_alert_is_one_line_per_crop_plus_holds():
+    from mandi import alerts
+    def row(crop, market, price, signal="SELL", days_old=0, district="Wardha"):
+        return {"crop": crop, "market": market, "district": district, "signal": signal,
+                "as_of": pd.Timestamp("2026-12-04") - pd.Timedelta(days=days_old),
+                "last_price": price, "forecast_price": price * 1.05, "horizon": 14,
+                "expected_change": 0.05, "skill": 0.12, "best_model": "lightgbm",
+                "reason": "x"}
+    sig = pd.DataFrame([
+        row("cotton", "Wardha", 9275), row("cotton", "Ashti", 9350, "HOLD"),
+        row("cotton", "Arvi", 9900, days_old=40),           # stale: not "best today"
+        row("cotton", "Akola", 9999, district="Akola"),     # other district: left out
+        row("tur", "Arvi", 9500)])
+    msg = alerts.build_message(sig)
+    assert "<b>Cotton</b>: ₹9,275 at Wardha · best Ashti ₹9,350 · 🟡 wait at 1 of 3" in msg
+    assert "<b>Tur</b>: ₹9,500 typical · best Arvi ₹9,500 · 🟢 sell now" in msg
+    assert "• Cotton · Ashti: ₹9,350 → ₹9,818 (+5.0%)" in msg
+    assert "Akola" not in msg and "9,900" not in msg
+    assert len(msg) < 4096                                  # Telegram's message limit
+
+
 # ---------- signal ----------
 def test_decide_rules():
     assert decide(7000, 7500, "lightgbm", 0.20)[0] == "HOLD"
