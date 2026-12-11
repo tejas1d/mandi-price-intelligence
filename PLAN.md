@@ -5,7 +5,7 @@ Daily cotton / soybean / tur prices for mandis around Wardha (Vidarbha): collect
 ## Status (2026-12-06)
 
 **Running on real data.** Full history for 6 districts (2001 → 2026-12-04) was imported from website CSVs. 121 series are backtested and forecast in ~6 min (parallel), and results are in the README and `data/published/`. Headline: no model beats naive on the median, and 7 of 121 series get HOLD today (Wardha: SELL for all three crops). 22 tests pass.
-**Still open:** the public API (`api.data.gov.in`) returns 502 for valid keys, so the daily job can't add new days yet. Until it recovers, refresh by downloading CSVs (README → "Getting the history").
+**Update 2026-12-11:** the API "outage" was the gateway rejecting the `python-requests` User-Agent (BUILD_LOG). With a plain client name the API answers in under a second, and the daily job fetches new days on its own again; CSV downloads are only needed for a fresh full history.
 
 ## Decisions (and why)
 

@@ -121,6 +121,17 @@ Correction: on 2026-12-04 I wrote that Yavatmal "isn't in the source's district 
 
 ---
 
+## 2026-12-11 — The week-long "API outage" was our User-Agent
+
+- **Symptom:** From 4 to 11 December every request to `api.data.gov.in` got HTTP 502 after ~61 s: with our key, with a fake key, with no key. It looked like the API was down, so the daily job added nothing for a week.
+- **Clue:** A third-party mirror that also reads data.gov.in had Wardha prices for 10 December. So the API was answering *someone*.
+- **Hypothesis 1, IPv6 vs IPv4:** `curl -4` and `curl -6` with our key both returned **200 in 0.4 s**. So the network was not the problem, and neither was the key.
+- **Hypothesis 2, it's the client:** Only Python failed. The same request from `requests` with its default User-Agent (`python-requests/x.y`) got 502 after 60.9 s; with any other client name it got **200 in 0.9 s** (16 Wardha records). The gateway rejects that one User-Agent by stalling it, not with a clear 403.
+- **Fix:** `config.USER_AGENT`, sent on every call by `DataGovClient`. A test asserts the default `python-requests` agent is never used. The next run fetched the missed days on its own (the 7-day overlap did the backfill).
+- **Lesson:** "Down for everyone" needs a control. Compare clients (curl vs Python) before blaming the server. A 502 that arrives after exactly the gateway timeout can be a deliberate block, not an outage. (On 5 December a fake key still got a fast 403 from Python; by 8 December even keyless calls stalled. So the block probably started in between, on top of the backend problems seen on 4–5 December.)
+
+---
+
 ## 2026-12-06 — CI hung for 6 hours on every push (fork + OpenMP deadlock)
 
 - **Symptom:** The README badge said "tests failing". Since the commit that added parallel modelling, every GitHub Actions run sat in `python -m pytest` until GitHub's 6-hour limit cancelled it. Locally on Windows, the same 24 tests passed in 12 s.

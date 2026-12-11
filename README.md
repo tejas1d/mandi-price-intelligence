@@ -153,7 +153,7 @@ PLAN.md           decisions and why · BUILD_LOG.md  problems hit and how they w
 
 - Mandi prices are close to a random walk over 1–2 weeks, so **naive is a hard baseline to beat**. The signal defaults to SELL unless a model has proven skill.
 - Modal price varies with quality (variety/grade); a single daily median hides that.
-- The source API was unreliable during development (HTTP 502 from India), and GitHub's US runners couldn't connect to it at all, so the daily job runs on a PC in India.
+- The source API's gateway stalls requests that carry the default `python-requests` User-Agent (HTTP 502 after 60 s), which looked like a week-long outage; the client now sends its own name. GitHub's US runners couldn't connect to it at all, so the daily job runs on a PC in India.
 - Not financial advice.
 
 ## Data and licence
