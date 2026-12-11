@@ -159,3 +159,8 @@ PLAN.md           decisions and why · BUILD_LOG.md  problems hit and how they w
 ## Data and licence
 
 Prices: Directorate of Marketing & Inspection, Ministry of Agriculture & Farmers Welfare (Agmarknet), via [data.gov.in](https://www.data.gov.in/resource/variety-wise-daily-market-prices-data-commodity), under the Government Open Data License – India.
+
+## Contributors
+
+- [Tejas Dongare (@tejas1d)](https://github.com/tejas1d)
+- [@yashpotdukhe-beep](https://github.com/yashpotdukhe-beep)
