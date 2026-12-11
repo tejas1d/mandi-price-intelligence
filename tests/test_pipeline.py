@@ -55,10 +55,11 @@ class FakeResp:
 
 class FakeSession:
     def __init__(self, responses):
-        self.responses, self.calls = list(responses), 0
+        self.responses, self.calls, self.headers = list(responses), 0, []
 
-    def get(self, url, params, timeout):
+    def get(self, url, params, timeout, headers=None):
         self.calls += 1
+        self.headers.append(headers or {})
         r = self.responses.pop(0)
         if isinstance(r, Exception):
             raise r
@@ -71,6 +72,15 @@ def test_client_retries_then_succeeds():
     c = api.DataGovClient("SECRET", session=s, backoff=0, pause=0)
     assert list(c.iter_records({"State": "Maharashtra"})) == [{"a": 1}]
     assert s.calls == 3
+
+
+def test_client_does_not_send_the_python_requests_user_agent():
+    # The gateway answers "python-requests/x.y" with a slow 502 (BUILD_LOG 2026-12-11).
+    s = FakeSession([FakeResp(200, {"records": []})])
+    c = api.DataGovClient("SECRET", session=s, backoff=0, pause=0)
+    list(c.iter_records({}))
+    ua = s.headers[0].get("User-Agent", "")
+    assert ua and "python-requests" not in ua
 
 
 def test_client_paginates():

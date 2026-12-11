@@ -45,7 +45,8 @@ class DataGovClient:
         problem = ""
         for attempt in range(1, self.max_attempts + 1):
             try:
-                resp = self.session.get(config.API_URL, params=full, timeout=config.TIMEOUT)
+                resp = self.session.get(config.API_URL, params=full, timeout=config.TIMEOUT,
+                                        headers={"User-Agent": config.USER_AGENT})
                 if resp.status_code == 200:
                     return resp.json()
                 if resp.status_code not in RETRY_STATUSES:

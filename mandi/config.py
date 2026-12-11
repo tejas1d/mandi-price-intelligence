@@ -17,6 +17,11 @@ PAGE_SIZE = 1000
 TIMEOUT = (10, 90)          # (connect, read) seconds
 MAX_ATTEMPTS = 4
 PAUSE_BETWEEN_CALLS = 1.0   # seconds; no published rate limit, so be polite
+# The gateway answers requests whose User-Agent is the `requests` default
+# ("python-requests/x.y") with HTTP 502 after ~60 s, and the same call with any
+# other client name in under a second (measured 2026-12-11). That looked like a
+# week-long outage. Send a plain client name of our own instead.
+USER_AGENT = "open-data-client/1.0"
 
 # --- Scope ---
 STATE = "Maharashtra"
