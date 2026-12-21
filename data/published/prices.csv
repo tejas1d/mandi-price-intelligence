@@ -1,5 +1,4 @@
 date,crop,district,market,modal_price
-2023-12-19,cotton,Akola,Akola,6395.0
 2023-12-20,cotton,Akola,Akola,6265.0
 2023-12-21,cotton,Akola,Akola,6870.0
 2023-12-22,cotton,Akola,Akola,6630.0
@@ -798,7 +797,6 @@ date,crop,district,market,modal_price
 2026-12-10,cotton,Amravati,Amravati,9250.0
 2026-12-18,cotton,Amravati,Amravati,9350.0
 2026-12-19,cotton,Amravati,Amravati,9400.0
-2023-12-19,cotton,Wardha,Arvi,6930.0
 2023-12-20,cotton,Wardha,Arvi,6850.0
 2023-12-21,cotton,Wardha,Arvi,6900.0
 2023-12-22,cotton,Wardha,Arvi,6900.0
@@ -1203,7 +1201,6 @@ date,crop,district,market,modal_price
 2026-12-17,cotton,Wardha,Arvi,9300.0
 2026-12-18,cotton,Wardha,Arvi,9300.0
 2026-12-19,cotton,Wardha,Arvi,9300.0
-2023-12-19,cotton,Wardha,Ashti,6750.0
 2023-12-21,cotton,Wardha,Ashti,6600.0
 2023-12-22,cotton,Wardha,Ashti,6650.0
 2023-12-26,cotton,Wardha,Ashti,6600.0
@@ -1444,7 +1441,6 @@ date,crop,district,market,modal_price
 2026-03-10,cotton,Akola,Barshi Takli,8010.0
 2026-03-12,cotton,Akola,Barshi Takli,8010.0
 2026-03-13,cotton,Akola,Barshi Takli,8010.0
-2023-12-19,cotton,Chandrapur,Bhadrawati,6985.0
 2023-12-20,cotton,Chandrapur,Bhadrawati,6935.0
 2023-12-21,cotton,Chandrapur,Bhadrawati,6895.0
 2023-12-22,cotton,Chandrapur,Bhadrawati,6910.0
@@ -2049,7 +2045,6 @@ date,crop,district,market,modal_price
 2026-12-16,cotton,Nagpur,Bhiwapur,9135.0
 2026-12-17,cotton,Nagpur,Bhiwapur,9115.0
 2026-12-19,cotton,Nagpur,Bhiwapur,9200.0
-2023-12-19,cotton,Chandrapur,Chimur,6801.0
 2023-12-20,cotton,Chandrapur,Chimur,6801.0
 2023-12-21,cotton,Chandrapur,Chimur,6861.0
 2023-12-22,cotton,Chandrapur,Chimur,6850.0
@@ -2233,7 +2228,6 @@ date,crop,district,market,modal_price
 2024-02-16,cotton,Yavatmal,Darwha,6850.0
 2024-03-09,cotton,Yavatmal,Darwha,7100.0
 2026-12-15,cotton,Amravati,Daryapur,9500.0
-2023-12-19,cotton,Amravati,Dhamngaon-Railway,6600.0
 2023-12-20,cotton,Amravati,Dhamngaon-Railway,6750.0
 2023-12-23,cotton,Amravati,Dhamngaon-Railway,6500.0
 2024-01-05,cotton,Amravati,Dhamngaon-Railway,6500.0
@@ -2371,6 +2365,7 @@ date,crop,district,market,modal_price
 2026-12-11,cotton,Amravati,Dharni,8850.0
 2026-12-12,cotton,Amravati,Dharni,8850.0
 2026-12-15,cotton,Amravati,Dharni,8850.0
+2026-12-19,cotton,Amravati,Dharni,9050.0
 2024-01-02,cotton,Yavatmal,Ghatanji,6750.0
 2024-01-05,cotton,Yavatmal,Ghatanji,6800.0
 2024-01-06,cotton,Yavatmal,Ghatanji,6800.0
@@ -2576,7 +2571,6 @@ date,crop,district,market,modal_price
 2026-12-16,cotton,Yavatmal,Ghatanji,9350.0
 2026-12-17,cotton,Yavatmal,Ghatanji,9250.0
 2026-12-18,cotton,Yavatmal,Ghatanji,9250.0
-2023-12-19,cotton,Wardha,Hinganghat,6500.0
 2023-12-20,cotton,Wardha,Hinganghat,6500.0
 2023-12-21,cotton,Wardha,Hinganghat,6500.0
 2023-12-22,cotton,Wardha,Hinganghat,6500.0
@@ -3047,7 +3041,6 @@ date,crop,district,market,modal_price
 2026-12-17,cotton,Wardha,Hinganghat,9315.0
 2026-12-18,cotton,Wardha,Hinganghat,9340.0
 2026-12-19,cotton,Wardha,Hinganghat,9350.0
-2023-12-19,cotton,Nagpur,Hingna,6600.0
 2023-12-20,cotton,Nagpur,Hingna,6150.0
 2023-12-21,cotton,Nagpur,Hingna,5600.0
 2023-12-22,cotton,Nagpur,Hingna,6625.0
@@ -3624,7 +3617,7 @@ date,crop,district,market,modal_price
 2026-12-16,cotton,Yavatmal,"Jagdamba Agrocare Pvt Ltd, Pandharkawada",9200.0
 2026-12-17,cotton,Yavatmal,"Jagdamba Agrocare Pvt Ltd, Pandharkawada",9200.0
 2026-12-18,cotton,Yavatmal,"Jagdamba Agrocare Pvt Ltd, Pandharkawada",9175.0
-2023-12-19,cotton,Nagpur,Kalmeshwar,6820.0
+2026-12-19,cotton,Yavatmal,"Jagdamba Agrocare Pvt Ltd, Pandharkawada",9100.0
 2023-12-20,cotton,Nagpur,Kalmeshwar,6900.0
 2023-12-21,cotton,Nagpur,Kalmeshwar,6810.0
 2023-12-22,cotton,Nagpur,Kalmeshwar,6900.0
@@ -4068,7 +4061,7 @@ date,crop,district,market,modal_price
 2026-12-16,cotton,Nagpur,Kalmeshwar,9100.0
 2026-12-17,cotton,Nagpur,Kalmeshwar,9100.0
 2026-12-18,cotton,Nagpur,Kalmeshwar,9100.0
-2023-12-19,cotton,Nagpur,Katol,6700.0
+2026-12-19,cotton,Nagpur,Kalmeshwar,9000.0
 2023-12-20,cotton,Nagpur,Katol,6700.0
 2023-12-21,cotton,Nagpur,Katol,6700.0
 2023-12-22,cotton,Nagpur,Katol,6550.0
@@ -4476,6 +4469,7 @@ date,crop,district,market,modal_price
 2026-12-16,cotton,Nagpur,Katol,9150.0
 2026-12-17,cotton,Nagpur,Katol,9150.0
 2026-12-18,cotton,Nagpur,Katol,9150.0
+2026-12-20,cotton,Nagpur,Katol,9200.0
 2024-10-18,cotton,Yavatmal,Kisan Market Yard,7043.0
 2024-10-19,cotton,Yavatmal,Kisan Market Yard,6589.0
 2024-10-21,cotton,Yavatmal,Kisan Market Yard,6710.0
@@ -4625,7 +4619,6 @@ date,crop,district,market,modal_price
 2026-12-15,cotton,Yavatmal,Kisan Market Yard,8850.0
 2026-12-16,cotton,Yavatmal,Kisan Market Yard,9075.0
 2026-12-17,cotton,Yavatmal,Kisan Market Yard,9018.0
-2023-12-19,cotton,Chandrapur,Korpana,6700.0
 2023-12-20,cotton,Chandrapur,Korpana,6650.0
 2023-12-21,cotton,Chandrapur,Korpana,6700.0
 2023-12-22,cotton,Chandrapur,Korpana,6650.0
@@ -4865,6 +4858,7 @@ date,crop,district,market,modal_price
 2026-12-15,cotton,Chandrapur,Korpana,8950.0
 2026-12-16,cotton,Chandrapur,Korpana,8900.0
 2026-12-17,cotton,Chandrapur,Korpana,8900.0
+2026-12-19,cotton,Chandrapur,Korpana,8962.5
 2026-10-21,cotton,Akola,Late Vasantraoji Dandale Khajgi Krushi Bazar,8000.0
 2026-10-22,cotton,Akola,Late Vasantraoji Dandale Khajgi Krushi Bazar,9400.0
 2026-10-23,cotton,Akola,Late Vasantraoji Dandale Khajgi Krushi Bazar,9400.0
@@ -5262,6 +5256,7 @@ date,crop,district,market,modal_price
 2026-12-17,cotton,Nagpur,Mandhal,9200.0
 2026-12-18,cotton,Nagpur,Mandhal,9250.0
 2026-12-19,cotton,Nagpur,Mandhal,9250.0
+2026-12-20,cotton,Nagpur,Mandhal,9300.0
 2024-01-23,cotton,Yavatmal,Maregoan,6750.0
 2024-02-05,cotton,Yavatmal,Maregoan,6750.0
 2024-02-06,cotton,Yavatmal,Maregoan,6750.0
@@ -5471,7 +5466,6 @@ date,crop,district,market,modal_price
 2026-12-10,cotton,Nagpur,Mauda,9080.0
 2026-12-14,cotton,Nagpur,Mauda,9200.0
 2026-12-17,cotton,Nagpur,Mauda,9100.0
-2023-12-19,cotton,Nagpur,Narkhed,6500.0
 2023-12-21,cotton,Nagpur,Narkhed,5500.0
 2023-12-22,cotton,Nagpur,Narkhed,6600.0
 2023-12-27,cotton,Nagpur,Narkhed,6400.0
@@ -5766,7 +5760,6 @@ date,crop,district,market,modal_price
 2026-12-07,cotton,Yavatmal,Ner Parasopant,8950.0
 2026-12-09,cotton,Yavatmal,Ner Parasopant,8900.0
 2026-12-10,cotton,Yavatmal,Ner Parasopant,8950.0
-2023-12-19,cotton,Yavatmal,Pandhakawada,6700.0
 2023-12-22,cotton,Yavatmal,Pandhakawada,7000.0
 2023-12-23,cotton,Yavatmal,Pandhakawada,6700.0
 2023-12-29,cotton,Yavatmal,Pandhakawada,6700.0
@@ -5873,7 +5866,6 @@ date,crop,district,market,modal_price
 2025-02-28,cotton,Yavatmal,Pandhakawada,7272.0
 2025-03-07,cotton,Yavatmal,Pandhakawada,7272.0
 2025-03-08,cotton,Yavatmal,Pandhakawada,7272.0
-2023-12-19,cotton,Nagpur,Parshiwani,6650.0
 2023-12-20,cotton,Nagpur,Parshiwani,6640.0
 2023-12-21,cotton,Nagpur,Parshiwani,6630.0
 2023-12-22,cotton,Nagpur,Parshiwani,6650.0
@@ -6252,7 +6244,6 @@ date,crop,district,market,modal_price
 2026-12-15,cotton,Nagpur,Parshiwani,9150.0
 2026-12-16,cotton,Nagpur,Parshiwani,9175.0
 2026-12-18,cotton,Nagpur,Parshiwani,9125.0
-2023-12-19,cotton,Wardha,Pulgaon,6950.0
 2023-12-20,cotton,Wardha,Pulgaon,6850.0
 2023-12-21,cotton,Wardha,Pulgaon,6900.0
 2023-12-22,cotton,Wardha,Pulgaon,6900.0
@@ -6835,6 +6826,7 @@ date,crop,district,market,modal_price
 2026-12-16,cotton,Yavatmal,Renukadevi Private Market Yard,9167.0
 2026-12-17,cotton,Yavatmal,Renukadevi Private Market Yard,9134.0
 2026-12-18,cotton,Yavatmal,Renukadevi Private Market Yard,9177.0
+2026-12-19,cotton,Yavatmal,Renukadevi Private Market Yard,9241.0
 2026-11-05,cotton,Wardha,Sai Agro Infratrade Pvt Agri Market,8990.0
 2026-11-06,cotton,Wardha,Sai Agro Infratrade Pvt Agri Market,8900.0
 2026-11-07,cotton,Wardha,Sai Agro Infratrade Pvt Agri Market,8900.0
@@ -6876,6 +6868,8 @@ date,crop,district,market,modal_price
 2026-12-16,cotton,Wardha,Sai Agro Infratrade Pvt Agri Market,9284.0
 2026-12-17,cotton,Wardha,Sai Agro Infratrade Pvt Agri Market,9319.0
 2026-12-18,cotton,Wardha,Sai Agro Infratrade Pvt Agri Market,9309.0
+2026-12-19,cotton,Wardha,Sai Agro Infratrade Pvt Agri Market,9345.0
+2026-12-20,cotton,Wardha,Sai Agro Infratrade Pvt Agri Market,9365.0
 2023-12-22,cotton,Wardha,Samudrapur,6800.0
 2023-12-23,cotton,Wardha,Samudrapur,6800.0
 2023-12-26,cotton,Wardha,Samudrapur,6800.0
@@ -7287,7 +7281,6 @@ date,crop,district,market,modal_price
 2026-12-17,cotton,Wardha,Samudrapur,9200.0
 2026-12-18,cotton,Wardha,Samudrapur,9200.0
 2026-12-19,cotton,Wardha,Samudrapur,9200.0
-2023-12-19,cotton,Nagpur,Savner,6625.0
 2023-12-20,cotton,Nagpur,Savner,6650.0
 2023-12-21,cotton,Nagpur,Savner,6675.0
 2023-12-22,cotton,Nagpur,Savner,6675.0
@@ -7902,7 +7895,6 @@ date,crop,district,market,modal_price
 2026-12-17,cotton,Wardha,Sindi,9280.0
 2026-12-18,cotton,Wardha,Sindi,9300.0
 2026-12-19,cotton,Wardha,Sindi,9380.0
-2023-12-19,cotton,Wardha,Sindi(Selu),6950.0
 2023-12-20,cotton,Wardha,Sindi(Selu),6900.0
 2023-12-21,cotton,Wardha,Sindi(Selu),6850.0
 2023-12-22,cotton,Wardha,Sindi(Selu),6850.0
@@ -8365,7 +8357,6 @@ date,crop,district,market,modal_price
 2026-12-17,cotton,Wardha,Sindi(Selu),9300.0
 2026-12-18,cotton,Wardha,Sindi(Selu),9350.0
 2026-12-19,cotton,Wardha,Sindi(Selu),9200.0
-2023-12-19,cotton,Nagpur,Umared,6600.0
 2023-12-20,cotton,Nagpur,Umared,6550.0
 2023-12-21,cotton,Nagpur,Umared,6650.0
 2023-12-22,cotton,Nagpur,Umared,6650.0
@@ -8947,7 +8938,6 @@ date,crop,district,market,modal_price
 2026-03-10,cotton,Yavatmal,Vani,7890.0
 2026-03-11,cotton,Yavatmal,Vani,7872.0
 2026-03-12,cotton,Yavatmal,Vani,7873.0
-2023-12-19,cotton,Chandrapur,Varora,6700.0
 2023-12-20,cotton,Chandrapur,Varora,6750.0
 2023-12-21,cotton,Chandrapur,Varora,6700.0
 2023-12-22,cotton,Chandrapur,Varora,6700.0
@@ -9428,7 +9418,7 @@ date,crop,district,market,modal_price
 2026-12-17,cotton,Chandrapur,Varora,9100.0
 2026-12-18,cotton,Chandrapur,Varora,9250.0
 2026-12-19,cotton,Chandrapur,Varora,9200.0
-2023-12-19,cotton,All,Vidarbha (median),6700.0
+2026-12-20,cotton,Chandrapur,Varora,9200.0
 2023-12-20,cotton,All,Vidarbha (median),6725.0
 2023-12-21,cotton,All,Vidarbha (median),6700.0
 2023-12-22,cotton,All,Vidarbha (median),6675.0
@@ -10257,8 +10247,8 @@ date,crop,district,market,modal_price
 2026-12-16,cotton,All,Vidarbha (median),9210.0
 2026-12-17,cotton,All,Vidarbha (median),9225.0
 2026-12-18,cotton,All,Vidarbha (median),9250.0
-2026-12-19,cotton,All,Vidarbha (median),9350.0
-2023-12-19,cotton,Wardha,Wardha,6800.0
+2026-12-19,cotton,All,Vidarbha (median),9250.0
+2026-12-20,cotton,All,Vidarbha (median),9250.0
 2023-12-20,cotton,Wardha,Wardha,6820.0
 2023-12-21,cotton,Wardha,Wardha,6850.0
 2023-12-27,cotton,Wardha,Wardha,6850.0
@@ -11128,7 +11118,6 @@ date,crop,district,market,modal_price
 2026-12-16,soybean,Amravati,Achalpur,7100.0
 2026-12-17,soybean,Amravati,Achalpur,7136.0
 2026-12-18,soybean,Amravati,Achalpur,7130.0
-2023-12-19,soybean,Akola,Akola,4690.0
 2023-12-20,soybean,Akola,Akola,4645.0
 2023-12-21,soybean,Akola,Akola,4650.0
 2023-12-22,soybean,Akola,Akola,4625.0
@@ -12039,7 +12028,6 @@ date,crop,district,market,modal_price
 2026-12-12,soybean,Akola,Akot,7350.0
 2026-12-16,soybean,Akola,Akot,7100.0
 2026-12-17,soybean,Akola,Akot,7350.0
-2023-12-19,soybean,Amravati,Amravati,4605.0
 2023-12-20,soybean,Amravati,Amravati,4575.0
 2023-12-21,soybean,Amravati,Amravati,4552.0
 2023-12-22,soybean,Amravati,Amravati,4570.0
@@ -12989,7 +12977,6 @@ date,crop,district,market,modal_price
 2026-12-09,soybean,Amravati,Anajngaon,5600.0
 2026-12-16,soybean,Amravati,Anajngaon,5600.0
 2026-12-18,soybean,Amravati,Anajngaon,5600.0
-2023-12-19,soybean,Wardha,Arvi,4550.0
 2023-12-20,soybean,Wardha,Arvi,4550.0
 2023-12-22,soybean,Wardha,Arvi,4400.0
 2023-12-23,soybean,Wardha,Arvi,4500.0
@@ -13731,7 +13718,6 @@ date,crop,district,market,modal_price
 2026-12-16,soybean,Wardha,Ashti,7140.0
 2026-12-17,soybean,Wardha,Ashti,7160.0
 2026-12-18,soybean,Wardha,Ashti,7200.0
-2023-12-19,soybean,Wardha,Ashti(Karanja),4525.0
 2023-12-21,soybean,Wardha,Ashti(Karanja),4500.0
 2023-12-22,soybean,Wardha,Ashti(Karanja),4525.0
 2023-12-26,soybean,Wardha,Ashti(Karanja),4565.0
@@ -14493,7 +14479,6 @@ date,crop,district,market,modal_price
 2026-11-29,soybean,Akola,Balapur,7600.0
 2026-12-06,soybean,Akola,Balapur,7300.0
 2026-12-13,soybean,Akola,Balapur,7200.0
-2023-12-19,soybean,Akola,Barshi Takli,4800.0
 2023-12-20,soybean,Akola,Barshi Takli,4900.0
 2023-12-21,soybean,Akola,Barshi Takli,4800.0
 2023-12-22,soybean,Akola,Barshi Takli,4700.0
@@ -15475,7 +15460,6 @@ date,crop,district,market,modal_price
 2026-12-16,soybean,Chandrapur,Chandrapur,6900.0
 2026-12-17,soybean,Chandrapur,Chandrapur,6500.0
 2026-12-18,soybean,Chandrapur,Chandrapur,7075.0
-2023-12-19,soybean,Amravati,Chandur Bazar,4600.0
 2023-12-20,soybean,Amravati,Chandur Bazar,4490.0
 2023-12-26,soybean,Amravati,Chandur Bazar,4460.0
 2023-12-27,soybean,Amravati,Chandur Bazar,4630.0
@@ -16269,6 +16253,7 @@ date,crop,district,market,modal_price
 2026-12-16,soybean,Amravati,Chandur Railway,7000.0
 2026-12-17,soybean,Amravati,Chandur Railway,7000.0
 2026-12-18,soybean,Amravati,Chandur Railway,7000.0
+2026-12-19,soybean,Amravati,Chandur Railway,7100.0
 2024-01-08,soybean,Chandrapur,Chimur,4950.0
 2024-01-15,soybean,Chandrapur,Chimur,4500.0
 2024-01-19,soybean,Chandrapur,Chimur,4990.0
@@ -16612,7 +16597,6 @@ date,crop,district,market,modal_price
 2024-10-22,soybean,Yavatmal,Darwha,4055.0
 2024-11-08,soybean,Yavatmal,Darwha,4025.0
 2024-11-13,soybean,Yavatmal,Darwha,3925.0
-2023-12-19,soybean,Amravati,Daryapur,4600.0
 2023-12-20,soybean,Amravati,Daryapur,4650.0
 2023-12-22,soybean,Amravati,Daryapur,4525.0
 2023-12-23,soybean,Amravati,Daryapur,4600.0
@@ -16939,7 +16923,6 @@ date,crop,district,market,modal_price
 2026-12-11,soybean,Amravati,Daryapur,7250.0
 2026-12-14,soybean,Amravati,Daryapur,7400.0
 2026-12-15,soybean,Amravati,Daryapur,7350.0
-2023-12-19,soybean,Amravati,Dhamngaon-Railway,4600.0
 2023-12-20,soybean,Amravati,Dhamngaon-Railway,4600.0
 2023-12-22,soybean,Amravati,Dhamngaon-Railway,4600.0
 2023-12-23,soybean,Amravati,Dhamngaon-Railway,4500.0
@@ -17194,7 +17177,6 @@ date,crop,district,market,modal_price
 2024-11-02,soybean,Amravati,Dharni,3650.0
 2025-07-19,soybean,Amravati,Dharni,3750.0
 2026-10-15,soybean,Amravati,Dharni,5550.0
-2023-12-19,soybean,Yavatmal,Digras,4785.0
 2023-12-21,soybean,Yavatmal,Digras,4645.0
 2023-12-26,soybean,Yavatmal,Digras,4675.0
 2023-12-29,soybean,Yavatmal,Digras,4635.0
@@ -17743,7 +17725,6 @@ date,crop,district,market,modal_price
 2026-12-15,soybean,Yavatmal,Ghatanji,7150.0
 2026-12-16,soybean,Yavatmal,Ghatanji,7050.0
 2026-12-17,soybean,Yavatmal,Ghatanji,7050.0
-2023-12-19,soybean,Wardha,Hinganghat,3700.0
 2023-12-20,soybean,Wardha,Hinganghat,3600.0
 2023-12-21,soybean,Wardha,Hinganghat,3600.0
 2023-12-22,soybean,Wardha,Hinganghat,3600.0
@@ -18749,7 +18730,6 @@ date,crop,district,market,modal_price
 2026-12-11,soybean,Nagpur,Kalmeshwar,7000.0
 2026-12-14,soybean,Nagpur,Kalmeshwar,7200.0
 2026-12-16,soybean,Nagpur,Kalmeshwar,7000.0
-2023-12-19,soybean,Nagpur,Katol,4550.0
 2023-12-20,soybean,Nagpur,Katol,4560.0
 2023-12-21,soybean,Nagpur,Katol,4450.0
 2023-12-22,soybean,Nagpur,Katol,4450.0
@@ -19521,6 +19501,7 @@ date,crop,district,market,modal_price
 2026-12-16,soybean,Nagpur,Katol,6950.0
 2026-12-17,soybean,Nagpur,Katol,7200.0
 2026-12-18,soybean,Nagpur,Katol,7050.0
+2026-12-20,soybean,Nagpur,Katol,7200.0
 2024-03-05,soybean,Yavatmal,Kisan Market Yard,4257.0
 2024-03-07,soybean,Yavatmal,Kisan Market Yard,4222.0
 2024-04-04,soybean,Yavatmal,Kisan Market Yard,4370.0
@@ -20589,6 +20570,7 @@ date,crop,district,market,modal_price
 2026-12-09,soybean,Nagpur,Mandhal,7150.0
 2026-12-10,soybean,Nagpur,Mandhal,7100.0
 2026-12-13,soybean,Nagpur,Mandhal,7150.0
+2026-12-20,soybean,Nagpur,Mandhal,7050.0
 2024-10-16,soybean,Nagpur,Mauda,4215.0
 2024-10-25,soybean,Nagpur,Mauda,4060.0
 2025-10-29,soybean,Nagpur,Mauda,3800.0
@@ -20824,7 +20806,6 @@ date,crop,district,market,modal_price
 2026-12-10,soybean,Amravati,Morshi,7040.0
 2026-12-14,soybean,Amravati,Morshi,7130.0
 2026-12-17,soybean,Amravati,Morshi,7000.0
-2023-12-19,soybean,Akola,Murtizapur,4655.0
 2023-12-20,soybean,Akola,Murtizapur,4650.0
 2023-12-21,soybean,Akola,Murtizapur,4525.0
 2023-12-22,soybean,Akola,Murtizapur,4555.0
@@ -21496,7 +21477,6 @@ date,crop,district,market,modal_price
 2026-12-17,soybean,Akola,Murtizapur,7095.0
 2026-12-18,soybean,Akola,Murtizapur,7240.0
 2026-12-19,soybean,Akola,Murtizapur,7120.0
-2023-12-19,soybean,Nagpur,Nagpur,4660.0
 2023-12-20,soybean,Nagpur,Nagpur,4512.0
 2023-12-21,soybean,Nagpur,Nagpur,4406.0
 2023-12-22,soybean,Nagpur,Nagpur,4511.0
@@ -22193,7 +22173,6 @@ date,crop,district,market,modal_price
 2026-12-17,soybean,Nagpur,Nagpur,7041.0
 2026-12-18,soybean,Nagpur,Nagpur,7025.0
 2026-12-19,soybean,Nagpur,Nagpur,7138.0
-2023-12-19,soybean,Amravati,Nandgaon Khandeshwar,4630.0
 2023-12-20,soybean,Amravati,Nandgaon Khandeshwar,4525.0
 2023-12-21,soybean,Amravati,Nandgaon Khandeshwar,4500.0
 2023-12-26,soybean,Amravati,Nandgaon Khandeshwar,4650.0
@@ -22495,7 +22474,6 @@ date,crop,district,market,modal_price
 2026-12-18,soybean,Amravati,Nandgaon Khandeshwar,7350.0
 2026-12-19,soybean,Amravati,Nandgaon Khandeshwar,7200.0
 2024-10-22,soybean,Nagpur,Narkhed,3850.0
-2023-12-19,soybean,Yavatmal,Ner Parasopant,4599.0
 2023-12-20,soybean,Yavatmal,Ner Parasopant,4531.0
 2023-12-21,soybean,Yavatmal,Ner Parasopant,4551.0
 2023-12-22,soybean,Yavatmal,Ner Parasopant,4529.0
@@ -23278,7 +23256,7 @@ date,crop,district,market,modal_price
 2026-12-05,soybean,Akola,Patur,7398.0
 2026-12-12,soybean,Akola,Patur,7299.0
 2026-12-18,soybean,Akola,Patur,7225.0
-2023-12-19,soybean,Wardha,Pulgaon,4590.0
+2026-12-19,soybean,Akola,Patur,7184.0
 2023-12-20,soybean,Wardha,Pulgaon,4600.0
 2023-12-21,soybean,Wardha,Pulgaon,4550.0
 2023-12-23,soybean,Wardha,Pulgaon,4525.0
@@ -23670,7 +23648,6 @@ date,crop,district,market,modal_price
 2026-12-16,soybean,Wardha,Pulgaon,7215.0
 2026-12-17,soybean,Wardha,Pulgaon,7265.0
 2026-12-18,soybean,Wardha,Pulgaon,7200.0
-2023-12-19,soybean,Yavatmal,Pusad,4705.0
 2023-12-22,soybean,Yavatmal,Pusad,4505.0
 2023-12-25,soybean,Yavatmal,Pusad,4610.0
 2023-12-26,soybean,Yavatmal,Pusad,4575.0
@@ -23756,7 +23733,6 @@ date,crop,district,market,modal_price
 2026-12-14,soybean,Yavatmal,Pusad,7395.0
 2026-12-17,soybean,Yavatmal,Pusad,7180.0
 2026-12-19,soybean,Yavatmal,Pusad,7195.0
-2023-12-19,soybean,Chandrapur,Rajura,4611.0
 2023-12-20,soybean,Chandrapur,Rajura,4555.0
 2023-12-21,soybean,Chandrapur,Rajura,4430.0
 2023-12-22,soybean,Chandrapur,Rajura,4485.0
@@ -24639,7 +24615,6 @@ date,crop,district,market,modal_price
 2026-10-27,soybean,Wardha,Samudrapur,6900.0
 2026-10-28,soybean,Wardha,Samudrapur,7000.0
 2026-11-01,soybean,Wardha,Samudrapur,6800.0
-2023-12-19,soybean,Nagpur,Savner,4530.0
 2023-12-20,soybean,Nagpur,Savner,4300.0
 2023-12-21,soybean,Nagpur,Savner,4370.0
 2023-12-22,soybean,Nagpur,Savner,4290.0
@@ -25838,7 +25813,6 @@ date,crop,district,market,modal_price
 2026-12-16,soybean,Amravati,Shetkari Krushi Utapanna Bazar Roshankheda Tal Varud Dist Amravati,7133.0
 2026-12-17,soybean,Amravati,Shetkari Krushi Utapanna Bazar Roshankheda Tal Varud Dist Amravati,7123.0
 2026-12-18,soybean,Amravati,Shetkari Krushi Utapanna Bazar Roshankheda Tal Varud Dist Amravati,7289.0
-2023-12-19,soybean,Wardha,Sindi,4350.0
 2023-12-20,soybean,Wardha,Sindi,4450.0
 2023-12-26,soybean,Wardha,Sindi,4250.0
 2023-12-29,soybean,Wardha,Sindi,4250.0
@@ -26726,7 +26700,6 @@ date,crop,district,market,modal_price
 2026-12-17,soybean,Wardha,Sindi(Selu),7100.0
 2026-12-18,soybean,Wardha,Sindi(Selu),7200.0
 2026-12-19,soybean,Wardha,Sindi(Selu),7200.0
-2023-12-19,soybean,Akola,Telhara,4630.0
 2023-12-21,soybean,Akola,Telhara,4610.0
 2023-12-23,soybean,Akola,Telhara,4580.0
 2023-12-26,soybean,Akola,Telhara,4620.0
@@ -26923,7 +26896,6 @@ date,crop,district,market,modal_price
 2026-12-15,soybean,Akola,Telhara,7210.0
 2026-12-17,soybean,Akola,Telhara,7240.0
 2026-12-19,soybean,Akola,Telhara,7240.0
-2023-12-19,soybean,Nagpur,Umared,4650.0
 2023-12-21,soybean,Nagpur,Umared,4500.0
 2023-12-23,soybean,Nagpur,Umared,4450.0
 2023-12-26,soybean,Nagpur,Umared,4450.0
@@ -27240,7 +27212,6 @@ date,crop,district,market,modal_price
 2026-12-15,soybean,Nagpur,Umared,7120.0
 2026-12-17,soybean,Nagpur,Umared,7100.0
 2026-12-19,soybean,Nagpur,Umared,7050.0
-2023-12-19,soybean,Yavatmal,Umarked(Danki),4800.0
 2023-12-20,soybean,Yavatmal,Umarked(Danki),4800.0
 2023-12-21,soybean,Yavatmal,Umarked(Danki),4800.0
 2023-12-30,soybean,Yavatmal,Umarked(Danki),4650.0
@@ -27733,7 +27704,6 @@ date,crop,district,market,modal_price
 2026-12-17,soybean,Yavatmal,Umarked(Danki),7100.0
 2026-12-18,soybean,Yavatmal,Umarked(Danki),7150.0
 2026-12-19,soybean,Yavatmal,Umarked(Danki),7100.0
-2023-12-19,soybean,Yavatmal,Umarkhed,4800.0
 2023-12-21,soybean,Yavatmal,Umarkhed,4800.0
 2023-12-22,soybean,Yavatmal,Umarkhed,4800.0
 2023-12-25,soybean,Yavatmal,Umarkhed,4700.0
@@ -28234,7 +28204,6 @@ date,crop,district,market,modal_price
 2026-12-17,soybean,Yavatmal,Umarkhed,7100.0
 2026-12-18,soybean,Yavatmal,Umarkhed,7100.0
 2026-12-19,soybean,Yavatmal,Umarkhed,7100.0
-2023-12-19,soybean,Yavatmal,Vani,4700.0
 2023-12-20,soybean,Yavatmal,Vani,4600.0
 2023-12-21,soybean,Yavatmal,Vani,4600.0
 2023-12-26,soybean,Yavatmal,Vani,4500.0
@@ -28809,7 +28778,6 @@ date,crop,district,market,modal_price
 2026-12-16,soybean,Yavatmal,Vani,7200.0
 2026-12-17,soybean,Yavatmal,Vani,7225.0
 2026-12-18,soybean,Yavatmal,Vani,7250.0
-2023-12-19,soybean,Chandrapur,Varora,4300.0
 2023-12-20,soybean,Chandrapur,Varora,4300.0
 2023-12-21,soybean,Chandrapur,Varora,4300.0
 2023-12-22,soybean,Chandrapur,Varora,4300.0
@@ -29529,7 +29497,6 @@ date,crop,district,market,modal_price
 2026-12-04,soybean,Amravati,Varud(Rajura Bazar),7620.0
 2026-12-12,soybean,Amravati,Varud(Rajura Bazar),5557.5
 2026-12-18,soybean,Amravati,Varud(Rajura Bazar),7260.0
-2023-12-19,soybean,All,Vidarbha (median),4609.0
 2023-12-20,soybean,All,Vidarbha (median),4552.5
 2023-12-21,soybean,All,Vidarbha (median),4539.5
 2023-12-22,soybean,All,Vidarbha (median),4511.0
@@ -30602,8 +30569,8 @@ date,crop,district,market,modal_price
 2026-12-16,soybean,All,Vidarbha (median),7100.0
 2026-12-17,soybean,All,Vidarbha (median),7100.0
 2026-12-18,soybean,All,Vidarbha (median),7200.0
-2026-12-19,soybean,All,Vidarbha (median),7172.5
-2023-12-19,soybean,Wardha,Wardha,4680.0
+2026-12-19,soybean,All,Vidarbha (median),7167.0
+2026-12-20,soybean,All,Vidarbha (median),7125.0
 2023-12-20,soybean,Wardha,Wardha,4525.0
 2023-12-21,soybean,Wardha,Wardha,4520.0
 2023-12-27,soybean,Wardha,Wardha,4300.0
@@ -31156,7 +31123,6 @@ date,crop,district,market,modal_price
 2026-12-16,soybean,Wardha,Wardha,7290.0
 2026-12-17,soybean,Wardha,Wardha,7450.0
 2026-12-18,soybean,Wardha,Wardha,7375.0
-2023-12-19,soybean,Yavatmal,Yavatmal,4607.0
 2023-12-20,soybean,Yavatmal,Yavatmal,4492.0
 2023-12-21,soybean,Yavatmal,Yavatmal,4485.0
 2023-12-22,soybean,Yavatmal,Yavatmal,4400.0
@@ -32202,7 +32168,6 @@ date,crop,district,market,modal_price
 2026-12-15,tur,Amravati,Achalpur,9300.0
 2026-12-17,tur,Amravati,Achalpur,9300.0
 2026-12-18,tur,Amravati,Achalpur,9250.0
-2023-12-19,tur,Akola,Akola,9060.0
 2023-12-20,tur,Akola,Akola,8845.0
 2023-12-21,tur,Akola,Akola,8670.0
 2023-12-22,tur,Akola,Akola,8400.0
@@ -33107,7 +33072,6 @@ date,crop,district,market,modal_price
 2026-12-16,tur,Akola,Akot,9580.0
 2026-12-17,tur,Akola,Akot,9600.0
 2026-12-19,tur,Akola,Akot,10000.0
-2023-12-19,tur,Amravati,Amravati,9250.0
 2023-12-20,tur,Amravati,Amravati,9250.0
 2023-12-21,tur,Amravati,Amravati,8400.0
 2023-12-22,tur,Amravati,Amravati,8450.0
@@ -36639,7 +36603,6 @@ date,crop,district,market,modal_price
 2026-12-08,tur,Yavatmal,Cottoncity Agro Foods Pvt Ltd,9225.0
 2026-12-15,tur,Yavatmal,Cottoncity Agro Foods Pvt Ltd,8620.0
 2026-12-16,tur,Yavatmal,Cottoncity Agro Foods Pvt Ltd,8315.0
-2023-12-19,tur,Amravati,Daryapur,8500.0
 2023-12-20,tur,Amravati,Daryapur,12100.0
 2023-12-22,tur,Amravati,Daryapur,8205.0
 2023-12-23,tur,Amravati,Daryapur,9030.0
@@ -37694,7 +37657,6 @@ date,crop,district,market,modal_price
 2026-06-22,tur,Yavatmal,Ghatanji,6600.0
 2026-06-24,tur,Yavatmal,Ghatanji,6600.0
 2026-06-25,tur,Yavatmal,Ghatanji,6600.0
-2023-12-19,tur,Wardha,Hinganghat,8800.0
 2023-12-21,tur,Wardha,Hinganghat,9000.0
 2023-12-23,tur,Wardha,Hinganghat,9000.0
 2023-12-26,tur,Wardha,Hinganghat,8605.0
@@ -39517,6 +39479,7 @@ date,crop,district,market,modal_price
 2026-12-16,tur,Nagpur,Katol,9150.0
 2026-12-17,tur,Nagpur,Katol,9000.0
 2026-12-18,tur,Nagpur,Katol,9280.0
+2026-12-20,tur,Nagpur,Katol,9200.0
 2024-03-05,tur,Yavatmal,Kisan Market Yard,9640.0
 2024-03-07,tur,Yavatmal,Kisan Market Yard,9789.0
 2024-04-04,tur,Yavatmal,Kisan Market Yard,9217.0
@@ -42783,6 +42746,7 @@ date,crop,district,market,modal_price
 2026-12-05,tur,Akola,Patur,9357.0
 2026-12-12,tur,Akola,Patur,8875.0
 2026-12-18,tur,Akola,Patur,9392.0
+2026-12-19,tur,Akola,Patur,8985.0
 2026-03-31,tur,Chandrapur,Pombhurni,8800.0
 2024-01-04,tur,Wardha,Pulgaon,6900.0
 2024-01-12,tur,Wardha,Pulgaon,8150.0
@@ -45597,7 +45561,6 @@ date,crop,district,market,modal_price
 2026-12-17,tur,Wardha,Sindi(Selu),8600.0
 2026-12-18,tur,Wardha,Sindi(Selu),8700.0
 2026-12-19,tur,Wardha,Sindi(Selu),8650.0
-2023-12-19,tur,Akola,Telhara,9850.0
 2023-12-21,tur,Akola,Telhara,8850.0
 2023-12-23,tur,Akola,Telhara,7950.0
 2024-01-02,tur,Akola,Telhara,6640.0
@@ -47072,7 +47035,6 @@ date,crop,district,market,modal_price
 2026-11-27,tur,Amravati,Varud(Rajura Bazar),7510.0
 2026-12-04,tur,Amravati,Varud(Rajura Bazar),9245.0
 2026-12-18,tur,Amravati,Varud(Rajura Bazar),8401.0
-2023-12-19,tur,All,Vidarbha (median),8930.0
 2023-12-20,tur,All,Vidarbha (median),9047.5
 2023-12-21,tur,All,Vidarbha (median),8760.0
 2023-12-22,tur,All,Vidarbha (median),8572.5
@@ -48117,7 +48079,8 @@ date,crop,district,market,modal_price
 2026-12-16,tur,All,Vidarbha (median),9000.0
 2026-12-17,tur,All,Vidarbha (median),9022.5
 2026-12-18,tur,All,Vidarbha (median),9200.0
-2026-12-19,tur,All,Vidarbha (median),9150.0
+2026-12-19,tur,All,Vidarbha (median),9075.0
+2026-12-20,tur,All,Vidarbha (median),9200.0
 2024-01-09,tur,Wardha,Wardha,8400.0
 2024-01-10,tur,Wardha,Wardha,8500.0
 2024-01-11,tur,Wardha,Wardha,8250.0
@@ -48616,7 +48579,6 @@ date,crop,district,market,modal_price
 2026-12-16,tur,Wardha,Wardha,9305.0
 2026-12-17,tur,Wardha,Wardha,9310.0
 2026-12-18,tur,Wardha,Wardha,9200.0
-2023-12-19,tur,Yavatmal,Yavatmal,7305.0
 2023-12-27,tur,Yavatmal,Yavatmal,7602.0
 2023-12-29,tur,Yavatmal,Yavatmal,8105.0
 2024-01-01,tur,Yavatmal,Yavatmal,7800.0
